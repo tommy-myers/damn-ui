@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,7 +100,10 @@
         <p class="dui-kicker">Docs / Navigation</p>
         <h1>Drop Menu</h1>
         <p class="dui-docs-desc">Responsive drop menu, overflow dropdown and sliding segmented control. Opens with the native popover, so it works without JavaScript.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+        <section class="dui-doc-component" id="menu" aria-labelledby="menu-heading">
+          <h2 id="menu-heading">Drop Menu</h2>
+          <p class="dui-docs-desc">Responsive navigation: inline on desktop, a full-screen drop menu on phones. Opens with the native popover, so it works without JavaScript.</p>
+          <div class="dui-docs-preview" aria-label="Drop Menu preview">
 <header class="dui-header">
   <div class="dui-header-inner">
     <a class="dui-brand" href="#top">
@@ -117,37 +120,17 @@
         <nav class="dui-menu-nav" aria-label="Primary">
           <a href="#showcase" aria-current="page">Showcase</a>
           <a href="#verdict">Verdict</a>
-          <details class="dui-dropdown" data-dui-dropdown>
-            <summary class="dui-dropdown-toggle">
-              More <span class="dui-dropdown-caret" aria-hidden="true">▾</span>
-            </summary>
-            <div class="dui-dropdown-panel" role="menu">
-              <a href="#incidents" role="menuitem">Outage Lists</a>
-              <a href="#tokens" role="menuitem">Design Tokens</a>
-            </div>
-          </details>
+          <a href="#incidents">Outage Lists</a>
         </nav>
-
-        <div class="dui-menu-actions">
-          <div class="dui-menu-action-row">
-            <span class="dui-menu-action-label">Theme Preset</span>
-            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
-              <span class="dui-segmented-indicator" aria-hidden="true"></span>
-              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
-              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
 </header>
-        </section>
-        <div id="example">
+          </div>
 <!-- dui-code:menu -->
         <figure class="dui-code" data-dui-code id="code-menu">
           <figcaption class="dui-code-bar">
-            <span class="dui-code-title">Drop Menu, Dropdown &amp; Segmented Control</span>
+            <span class="dui-code-title">Drop Menu</span>
             <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
               <span class="dui-segmented-indicator" aria-hidden="true"></span>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
@@ -161,36 +144,17 @@
     &lt;/a&gt;
 
     &lt;div class=&quot;dui-menu&quot; data-dui-menu&gt;
-      &lt;button type=&quot;button&quot; class=&quot;dui-menu-toggle&quot; popovertarget=&quot;dui-nav-panel&quot;
-              aria-controls=&quot;dui-nav-panel&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Toggle navigation menu&quot;&gt;
+      &lt;button type=&quot;button&quot; class=&quot;dui-menu-toggle&quot; popovertarget=&quot;dui-menu-panel&quot;
+              aria-controls=&quot;dui-menu-panel&quot; aria-expanded=&quot;false&quot; aria-label=&quot;Toggle navigation menu&quot;&gt;
         &lt;span class=&quot;dui-menu-bars&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;/button&gt;
 
-      &lt;div id=&quot;dui-nav-panel&quot; class=&quot;dui-menu-panel&quot; popover&gt;
+      &lt;div id=&quot;dui-menu-panel&quot; class=&quot;dui-menu-panel&quot; popover&gt;
         &lt;nav class=&quot;dui-menu-nav&quot; aria-label=&quot;Primary&quot;&gt;
           &lt;a href=&quot;#showcase&quot; aria-current=&quot;page&quot;&gt;Showcase&lt;/a&gt;
           &lt;a href=&quot;#verdict&quot;&gt;Verdict&lt;/a&gt;
-          &lt;details class=&quot;dui-dropdown&quot; data-dui-dropdown&gt;
-            &lt;summary class=&quot;dui-dropdown-toggle&quot;&gt;
-              More &lt;span class=&quot;dui-dropdown-caret&quot; aria-hidden=&quot;true&quot;&gt;▾&lt;/span&gt;
-            &lt;/summary&gt;
-            &lt;div class=&quot;dui-dropdown-panel&quot; role=&quot;menu&quot;&gt;
-              &lt;a href=&quot;#incidents&quot; role=&quot;menuitem&quot;&gt;Outage Lists&lt;/a&gt;
-              &lt;a href=&quot;#tokens&quot; role=&quot;menuitem&quot;&gt;Design Tokens&lt;/a&gt;
-            &lt;/div&gt;
-          &lt;/details&gt;
+          &lt;a href=&quot;#incidents&quot;&gt;Outage Lists&lt;/a&gt;
         &lt;/nav&gt;
-
-        &lt;div class=&quot;dui-menu-actions&quot;&gt;
-          &lt;div class=&quot;dui-menu-action-row&quot;&gt;
-            &lt;span class=&quot;dui-menu-action-label&quot;&gt;Theme Preset&lt;/span&gt;
-            &lt;div class=&quot;dui-segmented&quot; role=&quot;group&quot; aria-label=&quot;Theme preset&quot; data-dui-segmented&gt;
-              &lt;span class=&quot;dui-segmented-indicator&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
-              &lt;button type=&quot;button&quot; class=&quot;dui-segmented-btn&quot; data-set-theme=&quot;outage&quot; aria-pressed=&quot;true&quot;&gt;Outage&lt;/button&gt;
-              &lt;button type=&quot;button&quot; class=&quot;dui-segmented-btn&quot; data-set-theme=&quot;caller&quot; aria-pressed=&quot;false&quot;&gt;Caller&lt;/button&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -204,42 +168,111 @@
     &lt;/<span class="dui-tok-tag">a</span>&gt;
 
     &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu&quot;</span> data-dui-menu&gt;
-      &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-toggle&quot;</span> <span class="dui-tok-attr">popovertarget</span>=<span class="dui-tok-string">&quot;dui-nav-panel&quot;</span>
-              <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;dui-nav-panel&quot;</span> <span class="dui-tok-attr">aria-expanded</span>=<span class="dui-tok-string">&quot;false&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Toggle navigation menu&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-toggle&quot;</span> <span class="dui-tok-attr">popovertarget</span>=<span class="dui-tok-string">&quot;dui-menu-panel&quot;</span>
+              <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;dui-menu-panel&quot;</span> <span class="dui-tok-attr">aria-expanded</span>=<span class="dui-tok-string">&quot;false&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Toggle navigation menu&quot;</span>&gt;
         &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-bars&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
       &lt;/<span class="dui-tok-tag">button</span>&gt;
 
-      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;dui-nav-panel&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-panel&quot;</span> popover&gt;
+      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;dui-menu-panel&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-panel&quot;</span> popover&gt;
         &lt;<span class="dui-tok-tag">nav</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-nav&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Primary&quot;</span>&gt;
           &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#showcase&quot;</span> <span class="dui-tok-attr">aria-current</span>=<span class="dui-tok-string">&quot;page&quot;</span>&gt;Showcase&lt;/<span class="dui-tok-tag">a</span>&gt;
           &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#verdict&quot;</span>&gt;Verdict&lt;/<span class="dui-tok-tag">a</span>&gt;
-          &lt;<span class="dui-tok-tag">details</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown&quot;</span> data-dui-dropdown&gt;
-            &lt;<span class="dui-tok-tag">summary</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown-toggle&quot;</span>&gt;
-              More &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown-caret&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;▾&lt;/<span class="dui-tok-tag">span</span>&gt;
-            &lt;/<span class="dui-tok-tag">summary</span>&gt;
-            &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown-panel&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;menu&quot;</span>&gt;
-              &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#incidents&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;menuitem&quot;</span>&gt;Outage Lists&lt;/<span class="dui-tok-tag">a</span>&gt;
-              &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#tokens&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;menuitem&quot;</span>&gt;Design Tokens&lt;/<span class="dui-tok-tag">a</span>&gt;
-            &lt;/<span class="dui-tok-tag">div</span>&gt;
-          &lt;/<span class="dui-tok-tag">details</span>&gt;
+          &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#incidents&quot;</span>&gt;Outage Lists&lt;/<span class="dui-tok-tag">a</span>&gt;
         &lt;/<span class="dui-tok-tag">nav</span>&gt;
-
-        &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-actions&quot;</span>&gt;
-          &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-action-row&quot;</span>&gt;
-            &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-menu-action-label&quot;</span>&gt;Theme Preset&lt;/<span class="dui-tok-tag">span</span>&gt;
-            &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;group&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Theme preset&quot;</span> data-dui-segmented&gt;
-              &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented-indicator&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
-              &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented-btn&quot;</span> <span class="dui-tok-attr">data-set-theme</span>=<span class="dui-tok-string">&quot;outage&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">button</span>&gt;
-              &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented-btn&quot;</span> <span class="dui-tok-attr">data-set-theme</span>=<span class="dui-tok-string">&quot;caller&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;false&quot;</span>&gt;Caller&lt;/<span class="dui-tok-tag">button</span>&gt;
-            &lt;/<span class="dui-tok-tag">div</span>&gt;
-          &lt;/<span class="dui-tok-tag">div</span>&gt;
-        &lt;/<span class="dui-tok-tag">div</span>&gt;
       &lt;/<span class="dui-tok-tag">div</span>&gt;
     &lt;/<span class="dui-tok-tag">div</span>&gt;
   &lt;/<span class="dui-tok-tag">div</span>&gt;
 &lt;/<span class="dui-tok-tag">header</span>&gt;</code></pre>
             <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-comment">// The menu opens with the native popover, so it works without JS.</span>
-<span class="dui-tok-comment">// init() calls bindMenus() and bindSegmented() for the animated states.</span>
+<span class="dui-tok-comment">// init() calls bindMenus() to keep aria-expanded and the close behavior in sync.</span>
+<span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+init();</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:menu -->
+        </section>
+        <section class="dui-doc-component" id="dropdown" aria-labelledby="dropdown-heading">
+          <h2 id="dropdown-heading">Dropdown</h2>
+          <p class="dui-docs-desc">Overflow menu built on native details and summary, so it opens without JavaScript.</p>
+          <div class="dui-docs-preview" aria-label="Dropdown preview">
+<details class="dui-dropdown" data-dui-dropdown>
+  <summary class="dui-dropdown-toggle">
+    More <span class="dui-dropdown-caret" aria-hidden="true">▾</span>
+  </summary>
+  <div class="dui-dropdown-panel" role="menu">
+    <a href="#incidents" role="menuitem">Outage Lists</a>
+    <a href="#tokens" role="menuitem">Design Tokens</a>
+  </div>
+</details>
+          </div>
+<!-- dui-code:dropdown -->
+        <figure class="dui-code" data-dui-code id="code-dropdown">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Dropdown</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;details class=&quot;dui-dropdown&quot; data-dui-dropdown&gt;
+  &lt;summary class=&quot;dui-dropdown-toggle&quot;&gt;
+    More &lt;span class=&quot;dui-dropdown-caret&quot; aria-hidden=&quot;true&quot;&gt;▾&lt;/span&gt;
+  &lt;/summary&gt;
+  &lt;div class=&quot;dui-dropdown-panel&quot; role=&quot;menu&quot;&gt;
+    &lt;a href=&quot;#incidents&quot; role=&quot;menuitem&quot;&gt;Outage Lists&lt;/a&gt;
+    &lt;a href=&quot;#tokens&quot; role=&quot;menuitem&quot;&gt;Design Tokens&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/details&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">details</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown&quot;</span> data-dui-dropdown&gt;
+  &lt;<span class="dui-tok-tag">summary</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown-toggle&quot;</span>&gt;
+    More &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown-caret&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;▾&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">summary</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-dropdown-panel&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;menu&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#incidents&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;menuitem&quot;</span>&gt;Outage Lists&lt;/<span class="dui-tok-tag">a</span>&gt;
+    &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#tokens&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;menuitem&quot;</span>&gt;Design Tokens&lt;/<span class="dui-tok-tag">a</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">details</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:dropdown -->
+        </section>
+        <section class="dui-doc-component" id="segmented" aria-labelledby="segmented-heading">
+          <h2 id="segmented-heading">Segmented Control</h2>
+          <p class="dui-docs-desc">Sliding switch for a small set of options, with the active indicator animated by transform.</p>
+          <div class="dui-docs-preview" aria-label="Segmented Control preview">
+<div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+  <span class="dui-segmented-indicator" aria-hidden="true"></span>
+  <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+  <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+</div>
+          </div>
+<!-- dui-code:segmented -->
+        <figure class="dui-code" data-dui-code id="code-segmented">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Segmented Control</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-segmented&quot; role=&quot;group&quot; aria-label=&quot;Theme preset&quot; data-dui-segmented&gt;
+  &lt;span class=&quot;dui-segmented-indicator&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-segmented-btn&quot; data-set-theme=&quot;outage&quot; aria-pressed=&quot;true&quot;&gt;Outage&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-segmented-btn&quot; data-set-theme=&quot;caller&quot; aria-pressed=&quot;false&quot;&gt;Caller&lt;/button&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;group&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Theme preset&quot;</span> data-dui-segmented&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented-indicator&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented-btn&quot;</span> <span class="dui-tok-attr">data-set-theme</span>=<span class="dui-tok-string">&quot;outage&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-segmented-btn&quot;</span> <span class="dui-tok-attr">data-set-theme</span>=<span class="dui-tok-string">&quot;caller&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;false&quot;</span>&gt;Caller&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-comment">// init() calls bindSegmented() to slide the indicator.</span>
 <span class="dui-tok-keyword">import</span> { init, setTheme } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
 
 init();
@@ -254,13 +287,14 @@ document.querySelectorAll(<span class="dui-tok-string">&quot;[data-set-theme]&qu
 });</code></pre>
           </div>
         </figure>
-        <!-- /dui-code:menu -->
-        </div>
+        <!-- /dui-code:segmented -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#menu">Drop Menu</a>
+        <a href="#dropdown">Dropdown</a>
+        <a href="#segmented">Segmented Control</a>
       </aside>
   </main>
 
@@ -304,6 +338,6 @@ document.querySelectorAll(<span class="dui-tok-string">&quot;[data-set-theme]&qu
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

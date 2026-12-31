@@ -52,10 +52,16 @@ def strip_demo_section_head(preview):
         replacement = '<div class="dui-docs-preview-controls">\n' + '\n'.join(controls) + '\n</div>\n'
     return preview[:start] + replacement + preview[i:]
 
+VIEWERS = (ROOT / "examples/viewers.html").read_text()
+
 def code(id_):
     start = f"<!-- dui-code:{id_} -->"
     end = f"<!-- /dui-code:{id_} -->"
-    return between(start, end) + end
+    a = VIEWERS.find(start)
+    b = VIEWERS.find(end, a)
+    if a < 0 or b < 0:
+        raise SystemExit(f"missing viewer {id_}")
+    return VIEWERS[a:b + len(end)]
 
 STYLE = re.search(r"<style>(.*?)</style>", SRC, re.S).group(1)
 
@@ -289,6 +295,13 @@ demo_css = STYLE + '''
 .dui-feature-card span { color: var(--dui-muted); font-size: 0.92rem; }
 .dui-install-cta { margin: 48px 0 24px; padding: 28px; border: var(--dui-border) solid var(--dui-line); background: var(--dui-surface); }
 @media (max-width: 800px) { .dui-props { grid-template-columns: 1fr; } }
+.dui-doc-component { margin-top: 40px; scroll-margin-top: 80px; }
+.dui-doc-component > h2 { margin: 0 0 6px; font-family: var(--dui-display); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; }
+.dui-doc-component > .dui-docs-desc { margin: 0; }
+.dui-doc-component .dui-docs-preview { margin-top: 16px; padding: 18px; border: var(--dui-border) solid var(--dui-line); background: var(--dui-surface); min-width: 0; overflow-x: auto; }
+.dui-doc-component .dui-code { margin-top: 12px; }
+.dui-example-link { display: inline-block; margin-top: 8px; font-family: var(--dui-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.dui-examples-list { display: grid; gap: 8px; }
 '''
 (ROOT / "demo/demo.css").write_text(demo_css)
 
@@ -364,52 +377,63 @@ toc = '''        <a href="#install">Install</a>
         <a href="#themes">Themes &amp; density</a>'''
 write("docs/index.html", shell(prefix, 1, "/docs/", "Getting Started — Damn UI Docs", "Install damn-ui from npm, a CDN, or vendored files, and set the outage or caller theme and density.", docs_layout(prefix, "docs", docs_main, toc), "docs"))
 
+COMPONENTS = {}
+for e in SNIPPETS.values():
+    COMPONENTS.setdefault(e["page"], []).append(e)
+
+def component_section(e, link=None):
+    preview = e.get("preview") or e["html"]
+    if e["id"] == "footer":
+        preview = preview.replace("<footer", "<div", 1).replace("</footer>", "</div>", 1)
+    parts = [
+        f'        <section class="dui-doc-component" id="{e["id"]}" aria-labelledby="{e["id"]}-heading">',
+        f'          <h2 id="{e["id"]}-heading">{html.escape(e["title"])}</h2>',
+        f'          <p class="dui-docs-desc">{html.escape(e["desc"])}</p>',
+        f'          <div class="dui-docs-preview" aria-label="{html.escape(e["title"])} preview">',
+        preview,
+        "          </div>",
+        code(e["id"]),
+    ]
+    if link:
+        parts.append(f'          <a class="dui-example-link" href="{link}">Open docs page</a>')
+    parts.append("        </section>")
+    return "\n".join(parts)
+
 for p in PAGES:
     prefix = "../../"
-    codes = "\n".join(code(c) for c in p["codes"])
-    if not codes:
-        sn = SNIPPETS[p["slug"]]
-        codes = f'<pre class="dui-code-block" tabindex="0"><code>{html.escape(sn["html"])}</code></pre>'
-    preview = strip_demo_section_head(p["preview"]).strip()
-    preview_block = f'        <section class="dui-docs-preview" id="preview" aria-label="Live preview">\n{preview}\n        </section>' if preview else ""
+    comps = COMPONENTS[p["slug"]]
+    sections = "\n".join(component_section(e) for e in comps)
     main = f'''        <p class="dui-kicker">Docs / {html.escape(p["group"])}</p>
         <h1>{html.escape(p["title"])}</h1>
         <p class="dui-docs-desc">{html.escape(p["desc"])}</p>
-{preview_block}
-        <div id="example">
-{codes}
-        </div>'''
-    toc_links = []
-    if preview:
-        toc_links.append('        <a href="#preview">Preview</a>')
-    toc_links.append('        <a href="#example">Example</a>')
-    body = docs_layout(prefix, p["slug"], main, "\n".join(toc_links))
-    extra = MODAL if p.get("modal") else ""
-    write(f'docs/{p["slug"]}/index.html', shell(prefix, 2, f'/docs/{p["slug"]}/', f'{p["title"]} — Damn UI Docs', p["desc"], body, "docs", extra))
+{sections}'''
+    toc = "\n".join(f'        <a href="#{e["id"]}">{html.escape(e["title"])}</a>' for e in comps)
+    body = docs_layout(prefix, p["slug"], main, toc)
+    write(f'docs/{p["slug"]}/index.html', shell(prefix, 2, f'/docs/{p["slug"]}/', f'{p["title"]} — Damn UI Docs', p["desc"], body, "docs"))
 
 # examples gallery
 prefix = "../"
-cards = []
+sections = []
 for e in SNIPPETS.values():
-    slug = e["id"]
-    href = "../docs/" if slug in ("setup", "themes") else f"../docs/{slug}/"
-    js = f'<pre class="dui-code-block" data-lang="js" tabindex="0"><code>{html.escape(e["js"])}</code></pre>' if e.get("js") else ""
-    cards.append(f'''        <article class="dui-feature-card">
-          <strong>{html.escape(e["title"])}</strong>
-          <pre class="dui-code-block" tabindex="0"><code>{html.escape(e["html"])}</code></pre>
-          {js}
-          <a href="{href}">Open docs page</a>
-        </article>''')
+    if e["page"] == "docs":
+        sections.append(f'''        <section class="dui-doc-component" id="{e["id"]}">
+          <h2>{html.escape(e["title"])}</h2>
+          <p class="dui-docs-desc">{html.escape(e["desc"])}</p>
+{code(e["id"]).replace('class="dui-code"', 'class="dui-code is-code"', 1)}
+          <a class="dui-example-link" href="../docs/">Open docs page</a>
+        </section>''')
+    else:
+        sections.append(component_section(e, f'../docs/{e["page"]}/#{e["id"]}'))
 ex_body = f'''  <main id="main" class="dui-wrap">
     <div class="dui-section-head">
       <div>
         <p class="dui-kicker">Examples</p>
         <h1>Example gallery</h1>
-        <p class="dui-docs-desc">Every damn-ui example, linked to its docs page with a live preview and copyable code.</p>
+        <p class="dui-docs-desc">One section per component: what it is, a live preview, and copyable code for only that component.</p>
       </div>
     </div>
-    <div class="dui-feature-grid">
-{chr(10).join(cards)}
+    <div class="dui-examples-list">
+{chr(10).join(sections)}
     </div>
   </main>'''
 write("examples/index.html", shell(prefix, 1, "/examples/", "Examples — Damn UI", "Gallery of damn-ui component examples with live previews and copyable code.", ex_body, "examples"))

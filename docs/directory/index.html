@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,7 +100,10 @@
         <p class="dui-kicker">Docs / Data Display</p>
         <h1>Directory Rows</h1>
         <p class="dui-docs-desc">Directory and feed rows with a mark, name, metric and status.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+        <section class="dui-doc-component" id="directory" aria-labelledby="directory-heading">
+          <h2 id="directory-heading">Directory Rows</h2>
+          <p class="dui-docs-desc">Directory and feed rows with a mark, name, metric and status.</p>
+          <div class="dui-docs-preview" aria-label="Directory Rows preview">
 <div class="dui-directory">
   <a class="dui-row" href="/status/api">
     <span class="dui-mark">API</span>
@@ -112,9 +115,18 @@
     <span class="dui-stamp" data-status="up">Up</span>
   </a>
 </div>
-        </section>
-        <div id="example">
-<pre class="dui-code-block" tabindex="0"><code>&lt;div class=&quot;dui-directory&quot;&gt;
+          </div>
+<!-- dui-code:directory -->
+        <figure class="dui-code" data-dui-code id="code-directory">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Directory Rows</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-directory&quot;&gt;
   &lt;a class=&quot;dui-row&quot; href=&quot;/status/api&quot;&gt;
     &lt;span class=&quot;dui-mark&quot;&gt;API&lt;/span&gt;
     &lt;span&gt;
@@ -124,13 +136,28 @@
     &lt;span class=&quot;dui-row-metric&quot;&gt;99.98%&lt;/span&gt;
     &lt;span class=&quot;dui-stamp&quot; data-status=&quot;up&quot;&gt;Up&lt;/span&gt;
   &lt;/a&gt;
-&lt;/div&gt;</code></pre>
-        </div>
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-directory&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-row&quot;</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;/status/api&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-mark&quot;</span>&gt;API&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-row-name&quot;</span>&gt;Edge Gateway&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-row-sub&quot;</span>&gt;API · US-East&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-row-metric&quot;</span>&gt;99.98%&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Up&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">a</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:directory -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#directory">Directory Rows</a>
       </aside>
   </main>
 
@@ -174,6 +201,6 @@
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

@@ -127,6 +127,12 @@ function replaceSlot(html, slot, block) {
   return html.slice(0, a + start.length) + "\n" + block + "\n        " + html.slice(b);
 }
 
+// Every viewer, including README-only snippets, for scripts/pages.py.
+fs.writeFileSync(
+  path.join(root, "examples/viewers.html"),
+  examples.map(viewer).join("\n") + "\n"
+);
+
 const slots = {};
 for (const ex of examples) {
   if (ex.slot === "readme") continue;
@@ -155,7 +161,9 @@ const parts = [
   "",
 ];
 for (const ex of examples) {
-  parts.push("### " + ex.title, "", fence("html", ex.html), "");
+  parts.push("### " + ex.title, "");
+  if (ex.desc) parts.push(ex.desc, "");
+  parts.push(fence("html", ex.html), "");
   if (ex.js) parts.push(fence("js", ex.js), "");
 }
 parts.push(rEnd);
@@ -165,4 +173,4 @@ if (ra === -1 || rb === -1) throw new Error("missing README markers");
 readme = readme.slice(0, ra) + parts.join("\n") + readme.slice(rb + rEnd.length);
 fs.writeFileSync(path.join(root, "README.md"), readme);
 
-console.log("Generated demo/source.html and README from examples/snippets.json");
+console.log("Generated demo/source.html, examples/viewers.html and README from examples/snippets.json");

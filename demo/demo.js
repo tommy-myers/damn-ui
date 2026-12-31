@@ -131,7 +131,7 @@
           const v = Number(btn.dataset.setProgress);
           ui.setProgress(prog, v);
           prog.dataset.status = v === 100 ? "up" : "";
-          progLabel.textContent = v + "%";
+          if (progLabel) progLabel.textContent = v + "%";
         });
       });
 

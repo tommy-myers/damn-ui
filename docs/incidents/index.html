@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,35 +100,30 @@
         <p class="dui-kicker">Docs / Telemetry</p>
         <h1>Incident Lists</h1>
         <p class="dui-docs-desc">Hairline telemetry lists with status-colored and pulsing live markers.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<section id="incidents">
-        
-        <div class="dui-card dui-bg-radar">
-          <span class="dui-radar-sweep" aria-hidden="true"></span>
-          <ul class="dui-list dui-incidents">
-            <li data-status="down" data-live="true">
-              <a href="#incidents">US-East API Gateway returning HTTP 503</a>
-              <span class="dui-incident-meta">OUTAGE · LIVE SINCE 14:22 UTC · 3 REGIONS FAILING</span>
-              <span class="dui-incident-desc">Active HTTP probes and crowd reports confirm elevated 503 responses across edge nodes.</span>
-            </li>
-            <li data-status="degraded" data-live="true">
-              <a href="#incidents">Checkout webhooks experiencing 4s latency spikes</a>
-              <span class="dui-incident-meta">DEGRADED · LIVE SINCE 14:40 UTC</span>
-            </li>
-            <li data-status="official">
-              <a href="#incidents">Vendor-acknowledged authentication disruption</a>
-              <span class="dui-incident-meta">NOV 12, 2026 · VENDOR-ACKNOWLEDGED, NOT A CONFIRMED OUTAGE</span>
-              <span class="dui-incident-desc">Hand-reviewed timeline comparing active probe logs against the vendor status page.</span>
-            </li>
-            <li data-status="up">
-              <a href="#incidents">EU-West media CDN recovered</a>
-              <span class="dui-incident-meta">RESOLVED · 18 MIN DURATION</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-        </section>
-        <div id="example">
+        <section class="dui-doc-component" id="incidents" aria-labelledby="incidents-heading">
+          <h2 id="incidents-heading">Incident &amp; Outage Lists</h2>
+          <p class="dui-docs-desc">Hairline telemetry list with status-colored markers and pulsing live markers.</p>
+          <div class="dui-docs-preview" aria-label="Incident &amp; Outage Lists preview">
+<ul class="dui-list dui-incidents">
+  <li data-status="down" data-live="true">
+    <a href="/status/api">US-East API Gateway returning HTTP 503</a>
+    <span class="dui-incident-meta">OUTAGE · LIVE SINCE 14:22 UTC · 3 REGIONS FAILING</span>
+    <span class="dui-incident-desc">Active HTTP probes confirm elevated 503 responses.</span>
+  </li>
+  <li data-status="degraded" data-live="true">
+    <a href="/status/checkout">Checkout webhooks experiencing 4s latency spikes</a>
+    <span class="dui-incident-meta">DEGRADED · LIVE SINCE 14:40 UTC</span>
+  </li>
+  <li data-status="official">
+    <a href="/incidents/auth">Vendor-acknowledged authentication disruption</a>
+    <span class="dui-incident-meta">NOV 12, 2026 · VENDOR-ACKNOWLEDGED</span>
+  </li>
+  <li data-status="up">
+    <a href="/status/cdn">EU-West media CDN recovered</a>
+    <span class="dui-incident-meta">RESOLVED · 18 MIN DURATION</span>
+  </li>
+</ul>
+          </div>
 <!-- dui-code:incidents -->
         <figure class="dui-code" data-dui-code id="code-incidents">
           <figcaption class="dui-code-bar">
@@ -182,12 +177,11 @@
           </div>
         </figure>
         <!-- /dui-code:incidents -->
-        </div>
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#incidents">Incident &amp; Outage Lists</a>
       </aside>
   </main>
 
@@ -231,6 +225,6 @@
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

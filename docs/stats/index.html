@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,32 +100,25 @@
         <p class="dui-kicker">Docs / Telemetry</p>
         <h1>Rolling Stats</h1>
         <p class="dui-docs-desc">Per-digit rolling counters for live stats, with aligned prefixes and suffixes.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<div class="dui-docs-preview-controls">
-<button type="button" class="dui-btn dui-btn-sm" id="tick-numbers" data-dui-spring-press>Simulate Live Tick</button>
+        <section class="dui-doc-component" id="stats" aria-labelledby="stats-heading">
+          <h2 id="stats-heading">Rolling Telemetry Strip (NumberFlow)</h2>
+          <p class="dui-docs-desc">Per-digit rolling counters for live stats, with aligned prefixes and suffixes.</p>
+          <div class="dui-docs-preview" aria-label="Rolling Telemetry Strip (NumberFlow) preview">
+<div class="dui-stats" data-dui-stagger="65">
+  <div class="dui-stat" data-dui-reveal data-dui-glow>
+    <span class="dui-kicker">Reports Tracked</span>
+    <b id="nf-reports" data-dui-number-flow="12840">12,840</b>
+  </div>
+  <div class="dui-stat" data-dui-reveal data-dui-glow>
+    <span class="dui-kicker">Median Latency</span>
+    <b id="nf-latency" data-dui-number-flow="42.6" data-dui-decimals="1" data-dui-suffix=" ms">42.6 ms</b>
+  </div>
+  <div class="dui-stat" data-dui-reveal data-dui-glow>
+    <span class="dui-kicker">30-Day Uptime</span>
+    <b id="nf-uptime" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</b>
+  </div>
 </div>
-
-
-      <div class="dui-stats" data-dui-stagger="65">
-        <div class="dui-stat" data-dui-reveal data-dui-glow>
-          <span class="dui-kicker">Reports Tracked</span>
-          <b id="nf-reports" data-dui-number-flow="12840">12,840</b>
-        </div>
-        <div class="dui-stat" data-dui-reveal data-dui-glow>
-          <span class="dui-kicker">Median Latency</span>
-          <b id="nf-latency" data-dui-number-flow="42.6" data-dui-decimals="1" data-dui-suffix=" ms">42.6 ms</b>
-        </div>
-        <div class="dui-stat" data-dui-reveal data-dui-glow>
-          <span class="dui-kicker">30-Day Uptime</span>
-          <b id="nf-uptime" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</b>
-        </div>
-        <div class="dui-stat" data-dui-reveal data-dui-glow>
-          <span class="dui-kicker">Active Waves</span>
-          <b id="nf-waves" data-dui-number-flow="17">17</b>
-        </div>
-      </div>
-        </section>
-        <div id="example">
+          </div>
 <!-- dui-code:stats -->
         <figure class="dui-code" data-dui-code id="code-stats">
           <figcaption class="dui-code-bar">
@@ -180,12 +173,11 @@ latency.update(38.1);
           </div>
         </figure>
         <!-- /dui-code:stats -->
-        </div>
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#stats">Rolling Telemetry Strip (NumberFlow)</a>
       </aside>
   </main>
 
@@ -229,6 +221,6 @@ latency.update(38.1);
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

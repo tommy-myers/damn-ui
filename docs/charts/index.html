@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,68 +100,28 @@
         <p class="dui-kicker">Docs / Data Display</p>
         <h1>Charts &amp; Sparklines</h1>
         <p class="dui-docs-desc">Pure CSS and SVG bar sparklines and line charts.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<section id="telemetry">
-        
-
-        <div class="dui-split" data-dui-reveal>
-          <figure class="dui-chart-card" style="margin:0;">
-            <div class="dui-chart-head">
-              <h3>24-Hour Report Volume</h3>
-              <span class="dui-meta">Peak: 1,420 / hr</span>
-            </div>
-            <svg class="dui-spark" viewBox="0 0 240 88" role="img" aria-label="24-hour report volume bar sparkline">
-              <rect class="dui-spark-bar" x="2"  y="72" width="7" height="16" />
-              <rect class="dui-spark-bar" x="12" y="68" width="7" height="20" />
-              <rect class="dui-spark-bar" x="22" y="70" width="7" height="18" />
-              <rect class="dui-spark-bar" x="32" y="64" width="7" height="24" />
-              <rect class="dui-spark-bar" x="42" y="74" width="7" height="14" />
-              <rect class="dui-spark-bar-zero" x="52" y="84" width="7" height="4" />
-              <rect class="dui-spark-bar" x="62" y="66" width="7" height="22" />
-              <rect class="dui-spark-bar" x="72" y="60" width="7" height="28" />
-              <rect class="dui-spark-bar" x="82" y="54" width="7" height="34" />
-              <rect class="dui-spark-bar" x="92" y="58" width="7" height="30" />
-              <rect class="dui-spark-bar" x="102" y="48" width="7" height="40" />
-              <rect class="dui-spark-bar" x="112" y="44" width="7" height="44" />
-              <rect class="dui-spark-bar" x="122" y="52" width="7" height="36" />
-              <rect class="dui-spark-bar" x="132" y="40" width="7" height="48" />
-              <rect class="dui-spark-bar" x="142" y="34" width="7" height="54" />
-              <rect class="dui-spark-bar" x="152" y="28" width="7" height="60" />
-              <rect class="dui-spark-bar" data-peak="true" x="162" y="10" width="7" height="78" />
-              <rect class="dui-spark-bar" data-peak="true" x="172" y="6"  width="7" height="82" />
-              <rect class="dui-spark-bar" data-peak="true" x="182" y="18" width="7" height="70" />
-              <rect class="dui-spark-bar" x="192" y="32" width="7" height="56" />
-              <rect class="dui-spark-bar" x="202" y="42" width="7" height="46" />
-              <rect class="dui-spark-bar" x="212" y="48" width="7" height="40" />
-              <rect class="dui-spark-bar" x="222" y="54" width="7" height="34" />
-              <rect class="dui-spark-bar" x="232" y="58" width="7" height="30" />
-            </svg>
-            <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
-          </figure>
-
-          <figure class="dui-chart-card" style="margin:0;">
-            <div class="dui-chart-head">
-              <h3>Signal vs Baseline</h3>
-              <span class="dui-meta">5-Minute Buckets</span>
-            </div>
-            <svg class="dui-spark" viewBox="0 0 240 88" role="img" aria-label="Telemetry line chart against baseline">
-              <polyline class="dui-spark-baseline" points="0,66 40,65 80,67 120,64 160,65 200,66 240,64" />
-              <polyline class="dui-spark-line" points="0,68 24,66 48,62 72,64 96,56 120,48 144,34 168,14 192,22 216,38 240,42" />
-            </svg>
-            <ul class="dui-legend">
-              <li><span class="dui-swatch" style="background:#f4f7ff;box-shadow:0 0 8px #f4f7ff;"></span> Live Signal</li>
-              <li><span class="dui-swatch" style="background:rgba(255,255,255,0.45);"></span> 30-Day Baseline</li>
-            </ul>
-          </figure>
-        </div>
-
-      </section>
-        </section>
-        <div id="example">
+        <section class="dui-doc-component" id="charts" aria-labelledby="charts-heading">
+          <h2 id="charts-heading">Bar Sparkline</h2>
+          <p class="dui-docs-desc">Pure SVG bar sparkline with peak and zero bars, a heading and an axis.</p>
+          <div class="dui-docs-preview" aria-label="Bar Sparkline preview">
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>24-Hour Report Volume</h3>
+    <span class="dui-meta">Peak: 1,420 / hr</span>
+  </div>
+  <svg class="dui-spark" viewBox="0 0 240 88" role="img" aria-label="24-hour report volume bar sparkline">
+    <rect class="dui-spark-bar" x="2" y="72" width="7" height="16" />
+    <rect class="dui-spark-bar" x="12" y="68" width="7" height="20" />
+    <rect class="dui-spark-bar" data-peak="true" x="162" y="10" width="7" height="78" />
+    <rect class="dui-spark-bar-zero" x="52" y="84" width="7" height="4" />
+  </svg>
+  <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
+</figure>
+          </div>
 <!-- dui-code:charts -->
         <figure class="dui-code" data-dui-code id="code-charts">
           <figcaption class="dui-code-bar">
-            <span class="dui-code-title">Charts &amp; Sparklines</span>
+            <span class="dui-code-title">Bar Sparkline</span>
             <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
               <span class="dui-segmented-indicator" aria-hidden="true"></span>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
@@ -180,9 +140,56 @@
     &lt;rect class=&quot;dui-spark-bar-zero&quot; x=&quot;52&quot; y=&quot;84&quot; width=&quot;7&quot; height=&quot;4&quot; /&gt;
   &lt;/svg&gt;
   &lt;div class=&quot;dui-spark-axis&quot;&gt;&lt;span&gt;24h ago&lt;/span&gt;&lt;span&gt;12h ago&lt;/span&gt;&lt;span&gt;Now&lt;/span&gt;&lt;/div&gt;
-&lt;/figure&gt;
-
-&lt;figure class=&quot;dui-chart-card&quot;&gt;
+&lt;/figure&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">h3</span>&gt;24-Hour Report Volume&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;Peak: 1,420 / hr&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">svg</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark&quot;</span> <span class="dui-tok-attr">viewBox</span>=<span class="dui-tok-string">&quot;0 0 240 88&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;img&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;24-hour report volume bar sparkline&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;2&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;72&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;16&quot;</span> /&gt;
+    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;12&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;68&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;20&quot;</span> /&gt;
+    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar&quot;</span> <span class="dui-tok-attr">data-peak</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;162&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;10&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;78&quot;</span> /&gt;
+    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar-zero&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;52&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;84&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;4&quot;</span> /&gt;
+  &lt;/<span class="dui-tok-tag">svg</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-axis&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;24h ago&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;12h ago&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;Now&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">figure</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:charts -->
+        </section>
+        <section class="dui-doc-component" id="line-chart" aria-labelledby="line-chart-heading">
+          <h2 id="line-chart-heading">Line Chart</h2>
+          <p class="dui-docs-desc">Pure SVG line chart drawn against a baseline, with a legend.</p>
+          <div class="dui-docs-preview" aria-label="Line Chart preview">
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Signal vs Baseline</h3>
+    <span class="dui-meta">5-Minute Buckets</span>
+  </div>
+  <svg class="dui-spark" viewBox="0 0 240 88" role="img" aria-label="Telemetry line chart against baseline">
+    <polyline class="dui-spark-baseline" points="0,66 40,65 80,67 120,64 160,65 200,66 240,64" />
+    <polyline class="dui-spark-line" points="0,68 24,66 48,62 72,64 96,56 120,48 144,34 168,14 192,22 216,38 240,42" />
+  </svg>
+  <ul class="dui-legend">
+    <li><span class="dui-swatch" style="background:#f4f7ff;"></span> Live Signal</li>
+    <li><span class="dui-swatch" style="background:rgba(255,255,255,0.45);"></span> 30-Day Baseline</li>
+  </ul>
+</figure>
+          </div>
+<!-- dui-code:line-chart -->
+        <figure class="dui-code" data-dui-code id="code-line-chart">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Line Chart</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;figure class=&quot;dui-chart-card&quot;&gt;
   &lt;div class=&quot;dui-chart-head&quot;&gt;
     &lt;h3&gt;Signal vs Baseline&lt;/h3&gt;
     &lt;span class=&quot;dui-meta&quot;&gt;5-Minute Buckets&lt;/span&gt;
@@ -200,20 +207,6 @@
           <div class="dui-code-sources">
             <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
   &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
-    &lt;<span class="dui-tok-tag">h3</span>&gt;24-Hour Report Volume&lt;/<span class="dui-tok-tag">h3</span>&gt;
-    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;Peak: 1,420 / hr&lt;/<span class="dui-tok-tag">span</span>&gt;
-  &lt;/<span class="dui-tok-tag">div</span>&gt;
-  &lt;<span class="dui-tok-tag">svg</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark&quot;</span> <span class="dui-tok-attr">viewBox</span>=<span class="dui-tok-string">&quot;0 0 240 88&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;img&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;24-hour report volume bar sparkline&quot;</span>&gt;
-    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;2&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;72&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;16&quot;</span> /&gt;
-    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;12&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;68&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;20&quot;</span> /&gt;
-    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar&quot;</span> <span class="dui-tok-attr">data-peak</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;162&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;10&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;78&quot;</span> /&gt;
-    &lt;<span class="dui-tok-tag">rect</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-bar-zero&quot;</span> <span class="dui-tok-attr">x</span>=<span class="dui-tok-string">&quot;52&quot;</span> <span class="dui-tok-attr">y</span>=<span class="dui-tok-string">&quot;84&quot;</span> <span class="dui-tok-attr">width</span>=<span class="dui-tok-string">&quot;7&quot;</span> <span class="dui-tok-attr">height</span>=<span class="dui-tok-string">&quot;4&quot;</span> /&gt;
-  &lt;/<span class="dui-tok-tag">svg</span>&gt;
-  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-axis&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;24h ago&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;12h ago&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;Now&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
-&lt;/<span class="dui-tok-tag">figure</span>&gt;
-
-&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
     &lt;<span class="dui-tok-tag">h3</span>&gt;Signal vs Baseline&lt;/<span class="dui-tok-tag">h3</span>&gt;
     &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;5-Minute Buckets&lt;/<span class="dui-tok-tag">span</span>&gt;
   &lt;/<span class="dui-tok-tag">div</span>&gt;
@@ -228,13 +221,13 @@
 &lt;/<span class="dui-tok-tag">figure</span>&gt;</code></pre>
           </div>
         </figure>
-        <!-- /dui-code:charts -->
-        </div>
+        <!-- /dui-code:line-chart -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#charts">Bar Sparkline</a>
+        <a href="#line-chart">Line Chart</a>
       </aside>
   </main>
 
@@ -278,6 +271,6 @@
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

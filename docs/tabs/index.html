@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,87 +100,27 @@
         <p class="dui-kicker">Docs / Data Display</p>
         <h1>Tabs, Tables &amp; Skeletons</h1>
         <p class="dui-docs-desc">Accessible tabs, data tables and loading skeletons.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<div id="tabs" style="margin-top: 24px;" data-dui-reveal>
-          <div class="dui-tabs" role="tablist" aria-label="Telemetry views">
-            <button type="button" class="dui-tab" role="tab" aria-selected="true" aria-controls="panel-table" id="tab-table">Regional Checks</button>
-            <button type="button" class="dui-tab" role="tab" aria-selected="false" aria-controls="panel-tokens" id="tab-tokens">Color Tokens</button>
-            <button type="button" class="dui-tab" role="tab" aria-selected="false" aria-controls="panel-skeletons" id="tab-skeletons">Skeletons</button>
-          </div>
+        <section class="dui-doc-component" id="tabs" aria-labelledby="tabs-heading">
+          <h2 id="tabs-heading">Tabs</h2>
+          <p class="dui-docs-desc">Accessible tabs that switch panels on click and with the Arrow, Home and End keys.</p>
+          <div class="dui-docs-preview" aria-label="Tabs preview">
+<div class="dui-tabs" role="tablist" aria-label="Telemetry views">
+  <button type="button" class="dui-tab" role="tab" aria-selected="true" aria-controls="panel-regions" id="tab-regions">Regional Checks</button>
+  <button type="button" class="dui-tab" role="tab" aria-selected="false" aria-controls="panel-history" id="tab-history">History</button>
+</div>
 
-          <div class="dui-tabpanel" id="panel-table" role="tabpanel" aria-labelledby="tab-table">
-            <div class="dui-table-wrap">
-              <table class="dui-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Region</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Latency</th>
-                    <th scope="col">Error Rate</th>
-                    <th scope="col">Checked</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>US-East (IAD)</td>
-                    <td><span class="dui-pill" data-status="up">Healthy</span></td>
-                    <td class="dui-num">19 ms</td>
-                    <td class="dui-num">0.02%</td>
-                    <td class="dui-num">10:02:14 ET</td>
-                  </tr>
-                  <tr>
-                    <td>EU-Central (FRA)</td>
-                    <td><span class="dui-pill" data-status="degraded">Degraded</span></td>
-                    <td class="dui-num">312 ms</td>
-                    <td class="dui-num">4.80%</td>
-                    <td class="dui-num">10:02:13 ET</td>
-                  </tr>
-                  <tr data-status="down">
-                    <td>US-West (SJC)</td>
-                    <td><span class="dui-pill" data-status="down">Outage</span></td>
-                    <td class="dui-num">timeout</td>
-                    <td class="dui-num">38.40%</td>
-                    <td class="dui-num">10:02:11 ET</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+<div class="dui-tabpanel" id="panel-regions" role="tabpanel" aria-labelledby="tab-regions">
+  <p>Checks from 4 regions, updated 12s ago.</p>
+</div>
 
-          <div class="dui-tabpanel" id="panel-tokens" role="tabpanel" aria-labelledby="tab-tokens" hidden>
-            <div class="demo-swatch-grid">
-              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#000000"></div><div class="demo-swatch-name">Background</div><div class="demo-swatch-hex">--dui-bg · #000000</div></div>
-              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#070707"></div><div class="demo-swatch-name">Surface</div><div class="demo-swatch-hex">--dui-surface · #070707</div></div>
-              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#7dffa1"></div><div class="demo-swatch-name">Up / Safe</div><div class="demo-swatch-hex">--dui-green · #7dffa1</div></div>
-              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#ffc14d"></div><div class="demo-swatch-name">Degraded</div><div class="demo-swatch-hex">--dui-amber · #ffc14d</div></div>
-              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#ff9a4a"></div><div class="demo-swatch-name">Elevated</div><div class="demo-swatch-hex">--dui-orange · #ff9a4a</div></div>
-              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#ff5b45"></div><div class="demo-swatch-name">Down / Scam</div><div class="demo-swatch-hex">--dui-red · #ff5b45</div></div>
-            </div>
+<div class="dui-tabpanel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
+  <p>No incidents in the last 30 days.</p>
+</div>
           </div>
-
-          <div class="dui-tabpanel" id="panel-skeletons" role="tabpanel" aria-labelledby="tab-skeletons" hidden>
-            <div class="dui-split">
-              <div class="dui-skeleton-card">
-                <div class="dui-skeleton dui-skeleton-title"></div>
-                <div class="dui-skeleton dui-skeleton-line"></div>
-                <div class="dui-skeleton dui-skeleton-line is-medium"></div>
-                <div class="dui-skeleton dui-skeleton-line is-short"></div>
-              </div>
-              <div class="dui-skeleton-card">
-                <div class="dui-skeleton dui-skeleton-title"></div>
-                <div class="dui-skeleton dui-skeleton-line is-medium"></div>
-                <div class="dui-skeleton dui-skeleton-line"></div>
-                <div class="dui-skeleton dui-skeleton-line is-short"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        </section>
-        <div id="example">
 <!-- dui-code:tabs -->
         <figure class="dui-code" data-dui-code id="code-tabs">
           <figcaption class="dui-code-bar">
-            <span class="dui-code-title">Tabs, Tables &amp; Skeletons</span>
+            <span class="dui-code-title">Tabs</span>
             <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
               <span class="dui-segmented-indicator" aria-hidden="true"></span>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
@@ -188,82 +128,30 @@
             </div>
             <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
             <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Telemetry views&quot;&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;panel-table&quot; id=&quot;tab-table&quot;&gt;Regional Checks&lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;panel-skeletons&quot; id=&quot;tab-skeletons&quot;&gt;Skeletons&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;panel-regions&quot; id=&quot;tab-regions&quot;&gt;Regional Checks&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;panel-history&quot; id=&quot;tab-history&quot;&gt;History&lt;/button&gt;
 &lt;/div&gt;
 
-&lt;div class=&quot;dui-tabpanel&quot; id=&quot;panel-table&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-table&quot;&gt;
-  &lt;div class=&quot;dui-table-wrap&quot;&gt;
-    &lt;table class=&quot;dui-table&quot;&gt;
-      &lt;thead&gt;
-        &lt;tr&gt;
-          &lt;th scope=&quot;col&quot;&gt;Region&lt;/th&gt;
-          &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
-          &lt;th scope=&quot;col&quot;&gt;Latency&lt;/th&gt;
-        &lt;/tr&gt;
-      &lt;/thead&gt;
-      &lt;tbody&gt;
-        &lt;tr&gt;
-          &lt;td&gt;US-East (IAD)&lt;/td&gt;
-          &lt;td&gt;&lt;span class=&quot;dui-pill&quot; data-status=&quot;up&quot;&gt;Healthy&lt;/span&gt;&lt;/td&gt;
-          &lt;td class=&quot;dui-num&quot;&gt;19 ms&lt;/td&gt;
-        &lt;/tr&gt;
-        &lt;tr data-status=&quot;down&quot;&gt;
-          &lt;td&gt;US-West (SJC)&lt;/td&gt;
-          &lt;td&gt;&lt;span class=&quot;dui-pill&quot; data-status=&quot;down&quot;&gt;Outage&lt;/span&gt;&lt;/td&gt;
-          &lt;td class=&quot;dui-num&quot;&gt;timeout&lt;/td&gt;
-        &lt;/tr&gt;
-      &lt;/tbody&gt;
-    &lt;/table&gt;
-  &lt;/div&gt;
+&lt;div class=&quot;dui-tabpanel&quot; id=&quot;panel-regions&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-regions&quot;&gt;
+  &lt;p&gt;Checks from 4 regions, updated 12s ago.&lt;/p&gt;
 &lt;/div&gt;
 
-&lt;div class=&quot;dui-tabpanel&quot; id=&quot;panel-skeletons&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-skeletons&quot; hidden&gt;
-  &lt;div class=&quot;dui-skeleton-card&quot;&gt;
-    &lt;div class=&quot;dui-skeleton dui-skeleton-title&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;dui-skeleton dui-skeleton-line&quot;&gt;&lt;/div&gt;
-    &lt;div class=&quot;dui-skeleton dui-skeleton-line is-short&quot;&gt;&lt;/div&gt;
-  &lt;/div&gt;
+&lt;div class=&quot;dui-tabpanel&quot; id=&quot;panel-history&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-history&quot; hidden&gt;
+  &lt;p&gt;No incidents in the last 30 days.&lt;/p&gt;
 &lt;/div&gt;" data-dui-spring-press>Copy</button>
           </figcaption>
           <div class="dui-code-sources">
             <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabs&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tablist&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Telemetry views&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tab&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tab&quot;</span> <span class="dui-tok-attr">aria-selected</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;panel-table&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;tab-table&quot;</span>&gt;Regional Checks&lt;/<span class="dui-tok-tag">button</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tab&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tab&quot;</span> <span class="dui-tok-attr">aria-selected</span>=<span class="dui-tok-string">&quot;false&quot;</span> <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;panel-skeletons&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;tab-skeletons&quot;</span>&gt;Skeletons&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tab&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tab&quot;</span> <span class="dui-tok-attr">aria-selected</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;panel-regions&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;tab-regions&quot;</span>&gt;Regional Checks&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tab&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tab&quot;</span> <span class="dui-tok-attr">aria-selected</span>=<span class="dui-tok-string">&quot;false&quot;</span> <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;panel-history&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;tab-history&quot;</span>&gt;History&lt;/<span class="dui-tok-tag">button</span>&gt;
 &lt;/<span class="dui-tok-tag">div</span>&gt;
 
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabpanel&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;panel-table&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tabpanel&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;tab-table&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-table-wrap&quot;</span>&gt;
-    &lt;<span class="dui-tok-tag">table</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-table&quot;</span>&gt;
-      &lt;<span class="dui-tok-tag">thead</span>&gt;
-        &lt;<span class="dui-tok-tag">tr</span>&gt;
-          &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Region&lt;/<span class="dui-tok-tag">th</span>&gt;
-          &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Status&lt;/<span class="dui-tok-tag">th</span>&gt;
-          &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Latency&lt;/<span class="dui-tok-tag">th</span>&gt;
-        &lt;/<span class="dui-tok-tag">tr</span>&gt;
-      &lt;/<span class="dui-tok-tag">thead</span>&gt;
-      &lt;<span class="dui-tok-tag">tbody</span>&gt;
-        &lt;<span class="dui-tok-tag">tr</span>&gt;
-          &lt;<span class="dui-tok-tag">td</span>&gt;US-East (IAD)&lt;/<span class="dui-tok-tag">td</span>&gt;
-          &lt;<span class="dui-tok-tag">td</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Healthy&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">td</span>&gt;
-          &lt;<span class="dui-tok-tag">td</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-num&quot;</span>&gt;19 ms&lt;/<span class="dui-tok-tag">td</span>&gt;
-        &lt;/<span class="dui-tok-tag">tr</span>&gt;
-        &lt;<span class="dui-tok-tag">tr</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;
-          &lt;<span class="dui-tok-tag">td</span>&gt;US-West (SJC)&lt;/<span class="dui-tok-tag">td</span>&gt;
-          &lt;<span class="dui-tok-tag">td</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">td</span>&gt;
-          &lt;<span class="dui-tok-tag">td</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-num&quot;</span>&gt;timeout&lt;/<span class="dui-tok-tag">td</span>&gt;
-        &lt;/<span class="dui-tok-tag">tr</span>&gt;
-      &lt;/<span class="dui-tok-tag">tbody</span>&gt;
-    &lt;/<span class="dui-tok-tag">table</span>&gt;
-  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabpanel&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;panel-regions&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tabpanel&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;tab-regions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">p</span>&gt;Checks from 4 regions, updated 12s ago.&lt;/<span class="dui-tok-tag">p</span>&gt;
 &lt;/<span class="dui-tok-tag">div</span>&gt;
 
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabpanel&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;panel-skeletons&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tabpanel&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;tab-skeletons&quot;</span> hidden&gt;
-  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton-card&quot;</span>&gt;
-    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-title&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
-    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-line&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
-    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-line is-short&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
-  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabpanel&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;panel-history&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tabpanel&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;tab-history&quot;</span> hidden&gt;
+  &lt;<span class="dui-tok-tag">p</span>&gt;No incidents in the last 30 days.&lt;/<span class="dui-tok-tag">p</span>&gt;
 &lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
             <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
 
@@ -271,12 +159,139 @@ init(); <span class="dui-tok-comment">// bindTabs() switches panels on click and
           </div>
         </figure>
         <!-- /dui-code:tabs -->
-        </div>
+        </section>
+        <section class="dui-doc-component" id="table" aria-labelledby="table-heading">
+          <h2 id="table-heading">Table</h2>
+          <p class="dui-docs-desc">Data table with numeric columns and status pills.</p>
+          <div class="dui-docs-preview" aria-label="Table preview">
+<div class="dui-table-wrap">
+  <table class="dui-table">
+    <thead>
+      <tr>
+        <th scope="col">Region</th>
+        <th scope="col">Status</th>
+        <th scope="col">Latency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>US-East (IAD)</td>
+        <td><span class="dui-pill" data-status="up">Healthy</span></td>
+        <td class="dui-num">19 ms</td>
+      </tr>
+      <tr data-status="down">
+        <td>US-West (SJC)</td>
+        <td><span class="dui-pill" data-status="down">Outage</span></td>
+        <td class="dui-num">timeout</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+          </div>
+<!-- dui-code:table -->
+        <figure class="dui-code" data-dui-code id="code-table">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Table</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-table-wrap&quot;&gt;
+  &lt;table class=&quot;dui-table&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th scope=&quot;col&quot;&gt;Region&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Latency&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;US-East (IAD)&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;dui-pill&quot; data-status=&quot;up&quot;&gt;Healthy&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;dui-num&quot;&gt;19 ms&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr data-status=&quot;down&quot;&gt;
+        &lt;td&gt;US-West (SJC)&lt;/td&gt;
+        &lt;td&gt;&lt;span class=&quot;dui-pill&quot; data-status=&quot;down&quot;&gt;Outage&lt;/span&gt;&lt;/td&gt;
+        &lt;td class=&quot;dui-num&quot;&gt;timeout&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-table-wrap&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">table</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-table&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">thead</span>&gt;
+      &lt;<span class="dui-tok-tag">tr</span>&gt;
+        &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Region&lt;/<span class="dui-tok-tag">th</span>&gt;
+        &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Status&lt;/<span class="dui-tok-tag">th</span>&gt;
+        &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Latency&lt;/<span class="dui-tok-tag">th</span>&gt;
+      &lt;/<span class="dui-tok-tag">tr</span>&gt;
+    &lt;/<span class="dui-tok-tag">thead</span>&gt;
+    &lt;<span class="dui-tok-tag">tbody</span>&gt;
+      &lt;<span class="dui-tok-tag">tr</span>&gt;
+        &lt;<span class="dui-tok-tag">td</span>&gt;US-East (IAD)&lt;/<span class="dui-tok-tag">td</span>&gt;
+        &lt;<span class="dui-tok-tag">td</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Healthy&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">td</span>&gt;
+        &lt;<span class="dui-tok-tag">td</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-num&quot;</span>&gt;19 ms&lt;/<span class="dui-tok-tag">td</span>&gt;
+      &lt;/<span class="dui-tok-tag">tr</span>&gt;
+      &lt;<span class="dui-tok-tag">tr</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;
+        &lt;<span class="dui-tok-tag">td</span>&gt;US-West (SJC)&lt;/<span class="dui-tok-tag">td</span>&gt;
+        &lt;<span class="dui-tok-tag">td</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">td</span>&gt;
+        &lt;<span class="dui-tok-tag">td</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-num&quot;</span>&gt;timeout&lt;/<span class="dui-tok-tag">td</span>&gt;
+      &lt;/<span class="dui-tok-tag">tr</span>&gt;
+    &lt;/<span class="dui-tok-tag">tbody</span>&gt;
+  &lt;/<span class="dui-tok-tag">table</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:table -->
+        </section>
+        <section class="dui-doc-component" id="skeleton" aria-labelledby="skeleton-heading">
+          <h2 id="skeleton-heading">Skeleton</h2>
+          <p class="dui-docs-desc">Loading placeholder blocks for cards that are still fetching.</p>
+          <div class="dui-docs-preview" aria-label="Skeleton preview">
+<div class="dui-skeleton-card">
+  <div class="dui-skeleton dui-skeleton-title"></div>
+  <div class="dui-skeleton dui-skeleton-line"></div>
+  <div class="dui-skeleton dui-skeleton-line is-short"></div>
+</div>
+          </div>
+<!-- dui-code:skeleton -->
+        <figure class="dui-code" data-dui-code id="code-skeleton">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Skeleton</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-skeleton-card&quot;&gt;
+  &lt;div class=&quot;dui-skeleton dui-skeleton-title&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;dui-skeleton dui-skeleton-line&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;dui-skeleton dui-skeleton-line is-short&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton-card&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-title&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-line&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-line is-short&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:skeleton -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#tabs">Tabs</a>
+        <a href="#table">Table</a>
+        <a href="#skeleton">Skeleton</a>
       </aside>
   </main>
 
@@ -320,6 +335,6 @@ init(); <span class="dui-tok-comment">// bindTabs() switches panels on click and
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

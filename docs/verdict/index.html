@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,55 +100,46 @@
         <p class="dui-kicker">Docs / Telemetry</p>
         <h1>Status Verdict</h1>
         <p class="dui-docs-desc">A verdict block with the live radar sweep, status stamp and signal tiles.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<section id="verdict">
-        
-
-        <article class="dui-verdict dui-bg-radar" data-status="down" data-dui-reveal data-dui-glow>
-          <div class="dui-radar-sweep" aria-hidden="true"></div>
-          <div class="dui-verdict-head">
-            <div>
-              <p class="dui-kicker">Primary Assessment · Updated 12s ago</p>
-              <h3 class="dui-verdict-title" id="verdict-title">Elevated Failure Rate Detected</h3>
-            </div>
-            <span class="dui-stamp" data-status="down" data-live="true">Critical</span>
+        <section class="dui-doc-component" id="verdict" aria-labelledby="verdict-heading">
+          <h2 id="verdict-heading">Status Verdict</h2>
+          <p class="dui-docs-desc">Verdict block with a status stamp, summary and signal tiles.</p>
+          <div class="dui-docs-preview" aria-label="Status Verdict preview">
+<article class="dui-verdict" data-status="down" data-dui-reveal data-dui-glow>
+  <div class="dui-verdict-head">
+    <div>
+      <p class="dui-kicker">Primary Assessment · Updated 12s ago</p>
+      <h3 class="dui-verdict-title">Elevated Failure Rate Detected</h3>
+    </div>
+    <span class="dui-stamp" data-status="down" data-live="true">Critical</span>
+  </div>
+  <p class="dui-verdict-summary">
+    Automated checks across 4 regional clusters report elevated error responses.
+  </p>
+  <div class="dui-signals" data-dui-stagger="60">
+    <div class="dui-signal" data-dui-reveal>
+      <span class="dui-kicker">Probe Failures</span>
+      <span class="dui-signal-value" style="color: var(--dui-red)">38%</span>
+      <p>3 of 8 edge regions timing out</p>
+    </div>
+    <div class="dui-signal" data-dui-reveal>
+      <span class="dui-kicker">Confidence</span>
+      <span class="dui-signal-value" style="color: var(--dui-green)">High</span>
+      <p>Multi-source corroboration</p>
+    </div>
+  </div>
+</article>
           </div>
-          <p class="dui-verdict-summary" id="verdict-summary">
-            Automated checks across 4 regional clusters report elevated error responses over the last 15 minutes, corroborated by a 4.2x spike in user submissions.
-          </p>
-          <div class="dui-signals" data-dui-stagger="60">
-            <div class="dui-signal" data-dui-reveal>
-              <span class="dui-kicker">Probe Failures</span>
-              <span class="dui-signal-value" style="color: var(--dui-red)">38%</span>
-              <p>3 of 8 edge regions timing out</p>
-            </div>
-            <div class="dui-signal" data-dui-reveal>
-              <span class="dui-kicker">Reports / 15m</span>
-              <span class="dui-signal-value" style="color: var(--dui-orange)">1,420</span>
-              <p>Baseline average is 340</p>
-            </div>
-            <div class="dui-signal" data-dui-reveal>
-              <span class="dui-kicker">Confidence</span>
-              <span class="dui-signal-value" style="color: var(--dui-green)">High</span>
-              <p>Multi-source corroboration</p>
-            </div>
-          </div>
-        </article>
-      </section>
-        </section>
-        <div id="example">
 <!-- dui-code:verdict -->
         <figure class="dui-code" data-dui-code id="code-verdict">
           <figcaption class="dui-code-bar">
-            <span class="dui-code-title">Status Verdict &amp; Radar Sweep</span>
+            <span class="dui-code-title">Status Verdict</span>
             <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
               <span class="dui-segmented-indicator" aria-hidden="true"></span>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
             </div>
             
-            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;article class=&quot;dui-verdict dui-bg-radar&quot; data-status=&quot;down&quot; data-dui-reveal data-dui-glow&gt;
-  &lt;div class=&quot;dui-radar-sweep&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;article class=&quot;dui-verdict&quot; data-status=&quot;down&quot; data-dui-reveal data-dui-glow&gt;
   &lt;div class=&quot;dui-verdict-head&quot;&gt;
     &lt;div&gt;
       &lt;p class=&quot;dui-kicker&quot;&gt;Primary Assessment · Updated 12s ago&lt;/p&gt;
@@ -174,8 +165,7 @@
 &lt;/article&gt;" data-dui-spring-press>Copy</button>
           </figcaption>
           <div class="dui-code-sources">
-            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">article</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-verdict dui-bg-radar&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span> data-dui-reveal data-dui-glow&gt;
-  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-radar-sweep&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">article</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-verdict&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span> data-dui-reveal data-dui-glow&gt;
   &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-verdict-head&quot;</span>&gt;
     &lt;<span class="dui-tok-tag">div</span>&gt;
       &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-kicker&quot;</span>&gt;Primary Assessment · Updated 12s ago&lt;/<span class="dui-tok-tag">p</span>&gt;
@@ -202,12 +192,45 @@
           </div>
         </figure>
         <!-- /dui-code:verdict -->
-        </div>
+        </section>
+        <section class="dui-doc-component" id="radar" aria-labelledby="radar-heading">
+          <h2 id="radar-heading">Radar Sweep</h2>
+          <p class="dui-docs-desc">Animated radar sweep on a grid background. It sits behind the content of its container.</p>
+          <div class="dui-docs-preview" aria-label="Radar Sweep preview">
+<div class="dui-verdict dui-bg-radar" data-status="up">
+  <div class="dui-radar-sweep" aria-hidden="true"></div>
+  <p class="dui-kicker">Live Radar Sweep</p>
+</div>
+          </div>
+<!-- dui-code:radar -->
+        <figure class="dui-code" data-dui-code id="code-radar">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Radar Sweep</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-verdict dui-bg-radar&quot; data-status=&quot;up&quot;&gt;
+  &lt;div class=&quot;dui-radar-sweep&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;p class=&quot;dui-kicker&quot;&gt;Live Radar Sweep&lt;/p&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-verdict dui-bg-radar&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-radar-sweep&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-kicker&quot;</span>&gt;Live Radar Sweep&lt;/<span class="dui-tok-tag">p</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:radar -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#verdict">Status Verdict</a>
+        <a href="#radar">Radar Sweep</a>
       </aside>
   </main>
 
@@ -251,6 +274,6 @@
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

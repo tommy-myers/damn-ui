@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,105 +100,177 @@
         <p class="dui-kicker">Docs / Controls</p>
         <h1>Switches &amp; Inputs</h1>
         <p class="dui-docs-desc">Bouncy switches, underline inputs and banners.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<section id="forms">
-          <div class="dui-card dui-stack" id="forms" data-dui-reveal>
-            <h3>Bouncy Switches &amp; Underline Inputs</h3>
-            <div>
-              <div class="demo-switch-row">
-                <div>
-                  <div class="dui-row-name" style="font-size:1rem;">Live Radar Sweep</div>
-                  <div class="dui-row-sub">Conic status pulse behind verdict</div>
-                </div>
-                <button type="button" class="dui-switch" role="switch" aria-checked="true" aria-label="Toggle live radar sweep" id="sw-radar"></button>
-              </div>
-              <div class="demo-switch-row">
-                <div>
-                  <div class="dui-row-name" style="font-size:1rem;">Liquid Glass Refraction</div>
-                  <div class="dui-row-sub">SVG feDisplacementMap edge bending</div>
-                </div>
-                <button type="button" class="dui-switch" role="switch" aria-checked="true" aria-label="Toggle liquid glass refraction" id="sw-glass"></button>
-              </div>
-            </div>
-            <div class="dui-field">
-              <label class="dui-label" for="f-target">Target Endpoint</label>
-              <input class="dui-input" id="f-target" type="text" placeholder="API.EXAMPLE.COM" />
-            </div>
-            <div class="dui-banner" data-tone="warn">Scheduled maintenance window begins at 02:00 UTC.</div>
+        <section class="dui-doc-component" id="forms" aria-labelledby="forms-heading">
+          <h2 id="forms-heading">Switch</h2>
+          <p class="dui-docs-desc">Bouncy ARIA switch that fires a dui:change event.</p>
+          <div class="dui-docs-preview" aria-label="Switch preview">
+<button type="button" class="dui-switch" role="switch" aria-checked="true" aria-label="Toggle live radar sweep" id="sw-radar"></button>
           </div>
-      </section>
-        </section>
-        <div id="example">
 <!-- dui-code:forms -->
         <figure class="dui-code" data-dui-code id="code-forms">
           <figcaption class="dui-code-bar">
-            <span class="dui-code-title">Switches, Inputs &amp; Banners</span>
+            <span class="dui-code-title">Switch</span>
             <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
               <span class="dui-segmented-indicator" aria-hidden="true"></span>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
             </div>
             <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
-            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;button type=&quot;button&quot; class=&quot;dui-switch&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; aria-label=&quot;Toggle live radar sweep&quot; id=&quot;sw-radar&quot;&gt;&lt;/button&gt;
-
-&lt;div class=&quot;dui-field&quot;&gt;
-  &lt;label class=&quot;dui-label&quot; for=&quot;f-target&quot;&gt;Target Endpoint&lt;/label&gt;
-  &lt;input class=&quot;dui-input&quot; id=&quot;f-target&quot; type=&quot;text&quot; placeholder=&quot;API.EXAMPLE.COM&quot; /&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;dui-field&quot;&gt;
-  &lt;label class=&quot;dui-label&quot; for=&quot;f-region&quot;&gt;Region&lt;/label&gt;
-  &lt;select class=&quot;dui-select&quot; id=&quot;f-region&quot;&gt;
-    &lt;option&gt;US-East&lt;/option&gt;
-    &lt;option&gt;EU-West&lt;/option&gt;
-  &lt;/select&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;dui-field&quot;&gt;
-  &lt;label class=&quot;dui-label&quot; for=&quot;f-note&quot;&gt;Note&lt;/label&gt;
-  &lt;textarea class=&quot;dui-textarea&quot; id=&quot;f-note&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;
-&lt;/div&gt;
-
-&lt;div class=&quot;dui-banner&quot; data-tone=&quot;warn&quot;&gt;Scheduled maintenance window begins at 02:00 UTC.&lt;/div&gt;" data-dui-spring-press>Copy</button>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;button type=&quot;button&quot; class=&quot;dui-switch&quot; role=&quot;switch&quot; aria-checked=&quot;true&quot; aria-label=&quot;Toggle live radar sweep&quot; id=&quot;sw-radar&quot;&gt;&lt;/button&gt;" data-dui-spring-press>Copy</button>
           </figcaption>
           <div class="dui-code-sources">
-            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-switch&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;switch&quot;</span> <span class="dui-tok-attr">aria-checked</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Toggle live radar sweep&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;sw-radar&quot;</span>&gt;&lt;/<span class="dui-tok-tag">button</span>&gt;
-
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-field&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;f-target&quot;</span>&gt;Target Endpoint&lt;/<span class="dui-tok-tag">label</span>&gt;
-  &lt;<span class="dui-tok-tag">input</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-input&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;f-target&quot;</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;text&quot;</span> <span class="dui-tok-attr">placeholder</span>=<span class="dui-tok-string">&quot;API.EXAMPLE.COM&quot;</span> /&gt;
-&lt;/<span class="dui-tok-tag">div</span>&gt;
-
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-field&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;f-region&quot;</span>&gt;Region&lt;/<span class="dui-tok-tag">label</span>&gt;
-  &lt;<span class="dui-tok-tag">select</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-select&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;f-region&quot;</span>&gt;
-    &lt;<span class="dui-tok-tag">option</span>&gt;US-East&lt;/<span class="dui-tok-tag">option</span>&gt;
-    &lt;<span class="dui-tok-tag">option</span>&gt;EU-West&lt;/<span class="dui-tok-tag">option</span>&gt;
-  &lt;/<span class="dui-tok-tag">select</span>&gt;
-&lt;/<span class="dui-tok-tag">div</span>&gt;
-
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-field&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;f-note&quot;</span>&gt;Note&lt;/<span class="dui-tok-tag">label</span>&gt;
-  &lt;<span class="dui-tok-tag">textarea</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-textarea&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;f-note&quot;</span> <span class="dui-tok-attr">rows</span>=<span class="dui-tok-string">&quot;3&quot;</span>&gt;&lt;/<span class="dui-tok-tag">textarea</span>&gt;
-&lt;/<span class="dui-tok-tag">div</span>&gt;
-
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-banner&quot;</span> <span class="dui-tok-attr">data-tone</span>=<span class="dui-tok-string">&quot;warn&quot;</span>&gt;Scheduled maintenance window begins at 02:00 UTC.&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-switch&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;switch&quot;</span> <span class="dui-tok-attr">aria-checked</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Toggle live radar sweep&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;sw-radar&quot;</span>&gt;&lt;/<span class="dui-tok-tag">button</span>&gt;</code></pre>
             <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
 
 init(); <span class="dui-tok-comment">// bindSwitches() toggles aria-checked</span>
 
 document.getElementById(<span class="dui-tok-string">&quot;sw-radar&quot;</span>).addEventListener(<span class="dui-tok-string">&quot;dui:change&quot;</span>, (e) =&gt; {
-  document.querySelector(<span class="dui-tok-string">&quot;.dui-radar-sweep&quot;</span>).style.display = e.detail.checked ? <span class="dui-tok-string">&quot;&quot;</span> : <span class="dui-tok-string">&quot;none&quot;</span>;
+  console.log(e.detail.checked);
 });</code></pre>
           </div>
         </figure>
         <!-- /dui-code:forms -->
-        </div>
+        </section>
+        <section class="dui-doc-component" id="input" aria-labelledby="input-heading">
+          <h2 id="input-heading">Text Input</h2>
+          <p class="dui-docs-desc">Labeled text field with an underline style.</p>
+          <div class="dui-docs-preview" aria-label="Text Input preview">
+<div class="dui-field">
+  <label class="dui-label" for="f-target">Target Endpoint</label>
+  <input class="dui-input" id="f-target" type="text" placeholder="API.EXAMPLE.COM" />
+</div>
+          </div>
+<!-- dui-code:input -->
+        <figure class="dui-code" data-dui-code id="code-input">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Text Input</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-field&quot;&gt;
+  &lt;label class=&quot;dui-label&quot; for=&quot;f-target&quot;&gt;Target Endpoint&lt;/label&gt;
+  &lt;input class=&quot;dui-input&quot; id=&quot;f-target&quot; type=&quot;text&quot; placeholder=&quot;API.EXAMPLE.COM&quot; /&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-field&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;f-target&quot;</span>&gt;Target Endpoint&lt;/<span class="dui-tok-tag">label</span>&gt;
+  &lt;<span class="dui-tok-tag">input</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-input&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;f-target&quot;</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;text&quot;</span> <span class="dui-tok-attr">placeholder</span>=<span class="dui-tok-string">&quot;API.EXAMPLE.COM&quot;</span> /&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:input -->
+        </section>
+        <section class="dui-doc-component" id="select" aria-labelledby="select-heading">
+          <h2 id="select-heading">Select</h2>
+          <p class="dui-docs-desc">Labeled dropdown field.</p>
+          <div class="dui-docs-preview" aria-label="Select preview">
+<div class="dui-field">
+  <label class="dui-label" for="f-region">Region</label>
+  <select class="dui-select" id="f-region">
+    <option>US-East</option>
+    <option>EU-West</option>
+  </select>
+</div>
+          </div>
+<!-- dui-code:select -->
+        <figure class="dui-code" data-dui-code id="code-select">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Select</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-field&quot;&gt;
+  &lt;label class=&quot;dui-label&quot; for=&quot;f-region&quot;&gt;Region&lt;/label&gt;
+  &lt;select class=&quot;dui-select&quot; id=&quot;f-region&quot;&gt;
+    &lt;option&gt;US-East&lt;/option&gt;
+    &lt;option&gt;EU-West&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-field&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;f-region&quot;</span>&gt;Region&lt;/<span class="dui-tok-tag">label</span>&gt;
+  &lt;<span class="dui-tok-tag">select</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-select&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;f-region&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">option</span>&gt;US-East&lt;/<span class="dui-tok-tag">option</span>&gt;
+    &lt;<span class="dui-tok-tag">option</span>&gt;EU-West&lt;/<span class="dui-tok-tag">option</span>&gt;
+  &lt;/<span class="dui-tok-tag">select</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:select -->
+        </section>
+        <section class="dui-doc-component" id="textarea" aria-labelledby="textarea-heading">
+          <h2 id="textarea-heading">Textarea</h2>
+          <p class="dui-docs-desc">Labeled multi-line text field.</p>
+          <div class="dui-docs-preview" aria-label="Textarea preview">
+<div class="dui-field">
+  <label class="dui-label" for="f-note">Note</label>
+  <textarea class="dui-textarea" id="f-note" rows="3"></textarea>
+</div>
+          </div>
+<!-- dui-code:textarea -->
+        <figure class="dui-code" data-dui-code id="code-textarea">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Textarea</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-field&quot;&gt;
+  &lt;label class=&quot;dui-label&quot; for=&quot;f-note&quot;&gt;Note&lt;/label&gt;
+  &lt;textarea class=&quot;dui-textarea&quot; id=&quot;f-note&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-field&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;f-note&quot;</span>&gt;Note&lt;/<span class="dui-tok-tag">label</span>&gt;
+  &lt;<span class="dui-tok-tag">textarea</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-textarea&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;f-note&quot;</span> <span class="dui-tok-attr">rows</span>=<span class="dui-tok-string">&quot;3&quot;</span>&gt;&lt;/<span class="dui-tok-tag">textarea</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:textarea -->
+        </section>
+        <section class="dui-doc-component" id="banner" aria-labelledby="banner-heading">
+          <h2 id="banner-heading">Banner</h2>
+          <p class="dui-docs-desc">Inline notice in good, warn or bad tones.</p>
+          <div class="dui-docs-preview" aria-label="Banner preview">
+<div class="dui-banner" data-tone="warn">Scheduled maintenance window begins at 02:00 UTC.</div>
+          </div>
+<!-- dui-code:banner -->
+        <figure class="dui-code" data-dui-code id="code-banner">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Banner</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-banner&quot; data-tone=&quot;warn&quot;&gt;Scheduled maintenance window begins at 02:00 UTC.&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-banner&quot;</span> <span class="dui-tok-attr">data-tone</span>=<span class="dui-tok-string">&quot;warn&quot;</span>&gt;Scheduled maintenance window begins at 02:00 UTC.&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:banner -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#forms">Switch</a>
+        <a href="#input">Text Input</a>
+        <a href="#select">Select</a>
+        <a href="#textarea">Textarea</a>
+        <a href="#banner">Banner</a>
       </aside>
   </main>
 
@@ -242,6 +314,6 @@ document.getElementById(<span class="dui-tok-string">&quot;sw-radar&quot;</span>
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

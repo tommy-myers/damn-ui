@@ -4,98 +4,291 @@
     "title": "Install & Setup",
     "slot": "setup",
     "html": "<!doctype html>\n<html lang=\"en\" data-theme=\"outage\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.min.css\" />\n</head>\n<body class=\"dui-bg-grain\">\n  <!-- components go here -->\n  <script src=\"https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.iife.min.js\" defer></script>\n  <script>\n    document.addEventListener(\"DOMContentLoaded\", () => DamnUI.init());\n  </script>\n</body>\n</html>",
-    "js": "// npm i damn-ui\nimport \"damn-ui/css/min\";\nimport { init } from \"damn-ui\";\n\ninit();\n\n// Vendored files work too: copy dist/damn-ui.min.css and\n// dist/damn-ui.iife.min.js into your static assets and link them."
+    "js": "// npm i damn-ui\nimport \"damn-ui/css/min\";\nimport { init } from \"damn-ui\";\n\ninit();\n\n// Vendored files work too: copy dist/damn-ui.min.css and\n// dist/damn-ui.iife.min.js into your static assets and link them.",
+    "page": "docs",
+    "desc": "Load the stylesheet and call init() once."
   },
   {
     "id": "themes",
     "title": "Theme Presets & Density",
     "slot": "setup",
     "html": "<!-- Outage (default) -->\n<html lang=\"en\" data-theme=\"outage\">\n\n<!-- Caller -->\n<html lang=\"en\" data-theme=\"caller\">\n\n<!-- Comfort density: larger type, thicker borders -->\n<html lang=\"en\" data-theme=\"outage\" data-density=\"comfort\">",
-    "js": "import { setTheme, setDensity } from \"damn-ui\";\n\nsetTheme(\"caller\");            // \"outage\" | \"caller\"\nsetDensity(\"comfort\");         // \"default\" | \"comfort\"\n\n// IIFE: DamnUI.setTheme(\"caller\"); DamnUI.setDensity(\"comfort\");"
+    "js": "import { setTheme, setDensity } from \"damn-ui\";\n\nsetTheme(\"caller\");            // \"outage\" | \"caller\"\nsetDensity(\"comfort\");         // \"default\" | \"comfort\"\n\n// IIFE: DamnUI.setTheme(\"caller\"); DamnUI.setDensity(\"comfort\");",
+    "page": "docs",
+    "desc": "Pick a theme preset and density on the html element, or switch them from JavaScript."
   },
   {
     "id": "menu",
-    "title": "Drop Menu, Dropdown & Segmented Control",
+    "title": "Drop Menu",
+    "desc": "Responsive navigation: inline on desktop, a full-screen drop menu on phones. Opens with the native popover, so it works without JavaScript.",
+    "page": "menu",
     "slot": "setup",
-    "html": "<header class=\"dui-header\">\n  <div class=\"dui-header-inner\">\n    <a class=\"dui-brand\" href=\"#top\">\n      <p class=\"dui-brand-name\">Damn UI</p>\n    </a>\n\n    <div class=\"dui-menu\" data-dui-menu>\n      <button type=\"button\" class=\"dui-menu-toggle\" popovertarget=\"dui-nav-panel\"\n              aria-controls=\"dui-nav-panel\" aria-expanded=\"false\" aria-label=\"Toggle navigation menu\">\n        <span class=\"dui-menu-bars\" aria-hidden=\"true\"><span></span><span></span><span></span></span>\n      </button>\n\n      <div id=\"dui-nav-panel\" class=\"dui-menu-panel\" popover>\n        <nav class=\"dui-menu-nav\" aria-label=\"Primary\">\n          <a href=\"#showcase\" aria-current=\"page\">Showcase</a>\n          <a href=\"#verdict\">Verdict</a>\n          <details class=\"dui-dropdown\" data-dui-dropdown>\n            <summary class=\"dui-dropdown-toggle\">\n              More <span class=\"dui-dropdown-caret\" aria-hidden=\"true\">▾</span>\n            </summary>\n            <div class=\"dui-dropdown-panel\" role=\"menu\">\n              <a href=\"#incidents\" role=\"menuitem\">Outage Lists</a>\n              <a href=\"#tokens\" role=\"menuitem\">Design Tokens</a>\n            </div>\n          </details>\n        </nav>\n\n        <div class=\"dui-menu-actions\">\n          <div class=\"dui-menu-action-row\">\n            <span class=\"dui-menu-action-label\">Theme Preset</span>\n            <div class=\"dui-segmented\" role=\"group\" aria-label=\"Theme preset\" data-dui-segmented>\n              <span class=\"dui-segmented-indicator\" aria-hidden=\"true\"></span>\n              <button type=\"button\" class=\"dui-segmented-btn\" data-set-theme=\"outage\" aria-pressed=\"true\">Outage</button>\n              <button type=\"button\" class=\"dui-segmented-btn\" data-set-theme=\"caller\" aria-pressed=\"false\">Caller</button>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</header>",
-    "js": "// The menu opens with the native popover, so it works without JS.\n// init() calls bindMenus() and bindSegmented() for the animated states.\nimport { init, setTheme } from \"damn-ui\";\n\ninit();\n\ndocument.querySelectorAll(\"[data-set-theme]\").forEach((btn) => {\n  btn.addEventListener(\"click\", () => {\n    setTheme(btn.dataset.setTheme);\n    btn.parentElement.querySelectorAll(\"[data-set-theme]\").forEach((b) => {\n      b.setAttribute(\"aria-pressed\", String(b === btn));\n    });\n  });\n});"
+    "html": "<header class=\"dui-header\">\n  <div class=\"dui-header-inner\">\n    <a class=\"dui-brand\" href=\"#top\">\n      <p class=\"dui-brand-name\">Damn UI</p>\n    </a>\n\n    <div class=\"dui-menu\" data-dui-menu>\n      <button type=\"button\" class=\"dui-menu-toggle\" popovertarget=\"dui-menu-panel\"\n              aria-controls=\"dui-menu-panel\" aria-expanded=\"false\" aria-label=\"Toggle navigation menu\">\n        <span class=\"dui-menu-bars\" aria-hidden=\"true\"><span></span><span></span><span></span></span>\n      </button>\n\n      <div id=\"dui-menu-panel\" class=\"dui-menu-panel\" popover>\n        <nav class=\"dui-menu-nav\" aria-label=\"Primary\">\n          <a href=\"#showcase\" aria-current=\"page\">Showcase</a>\n          <a href=\"#verdict\">Verdict</a>\n          <a href=\"#incidents\">Outage Lists</a>\n        </nav>\n      </div>\n    </div>\n  </div>\n</header>",
+    "js": "// The menu opens with the native popover, so it works without JS.\n// init() calls bindMenus() to keep aria-expanded and the close behavior in sync.\nimport { init } from \"damn-ui\";\n\ninit();",
+    "preview": "<header class=\"dui-header\">\n  <div class=\"dui-header-inner\">\n    <a class=\"dui-brand\" href=\"#top\">\n      <p class=\"dui-brand-name\">Damn UI</p>\n    </a>\n\n    <div class=\"dui-menu\" data-dui-menu>\n      <button type=\"button\" class=\"dui-menu-toggle\" popovertarget=\"dui-menu-preview-panel\"\n              aria-controls=\"dui-menu-preview-panel\" aria-expanded=\"false\" aria-label=\"Toggle navigation menu\">\n        <span class=\"dui-menu-bars\" aria-hidden=\"true\"><span></span><span></span><span></span></span>\n      </button>\n\n      <div id=\"dui-menu-preview-panel\" class=\"dui-menu-panel\" popover>\n        <nav class=\"dui-menu-nav\" aria-label=\"Primary\">\n          <a href=\"#showcase\" aria-current=\"page\">Showcase</a>\n          <a href=\"#verdict\">Verdict</a>\n          <a href=\"#incidents\">Outage Lists</a>\n        </nav>\n      </div>\n    </div>\n  </div>\n</header>"
+  },
+  {
+    "id": "dropdown",
+    "title": "Dropdown",
+    "desc": "Overflow menu built on native details and summary, so it opens without JavaScript.",
+    "page": "menu",
+    "slot": "setup",
+    "html": "<details class=\"dui-dropdown\" data-dui-dropdown>\n  <summary class=\"dui-dropdown-toggle\">\n    More <span class=\"dui-dropdown-caret\" aria-hidden=\"true\">▾</span>\n  </summary>\n  <div class=\"dui-dropdown-panel\" role=\"menu\">\n    <a href=\"#incidents\" role=\"menuitem\">Outage Lists</a>\n    <a href=\"#tokens\" role=\"menuitem\">Design Tokens</a>\n  </div>\n</details>"
+  },
+  {
+    "id": "segmented",
+    "title": "Segmented Control",
+    "desc": "Sliding switch for a small set of options, with the active indicator animated by transform.",
+    "page": "menu",
+    "slot": "setup",
+    "html": "<div class=\"dui-segmented\" role=\"group\" aria-label=\"Theme preset\" data-dui-segmented>\n  <span class=\"dui-segmented-indicator\" aria-hidden=\"true\"></span>\n  <button type=\"button\" class=\"dui-segmented-btn\" data-set-theme=\"outage\" aria-pressed=\"true\">Outage</button>\n  <button type=\"button\" class=\"dui-segmented-btn\" data-set-theme=\"caller\" aria-pressed=\"false\">Caller</button>\n</div>",
+    "js": "// init() calls bindSegmented() to slide the indicator.\nimport { init, setTheme } from \"damn-ui\";\n\ninit();\n\ndocument.querySelectorAll(\"[data-set-theme]\").forEach((btn) => {\n  btn.addEventListener(\"click\", () => {\n    setTheme(btn.dataset.setTheme);\n    btn.parentElement.querySelectorAll(\"[data-set-theme]\").forEach((b) => {\n      b.setAttribute(\"aria-pressed\", String(b === btn));\n    });\n  });\n});"
   },
   {
     "id": "hero",
-    "title": "Hero, Search, Install Bar & Liquid Glass",
+    "title": "Hero",
+    "desc": "Full-bleed aurora hero with a kicker, split-text heading and lede.",
+    "page": "hero",
     "slot": "setup",
-    "html": "<section class=\"dui-hero dui-bg-aurora\">\n  <div class=\"dui-wrap\">\n    <p class=\"dui-kicker\" data-dui-typewriter>SPRING PHYSICS · FLIP LAYOUT · LIQUID GLASS</p>\n    <h1 data-dui-split=\"chars\">Built for live signal</h1>\n    <p class=\"dui-lede\">Obsidian surfaces, hairline borders, condensed display type.</p>\n\n    <form class=\"dui-search\" novalidate>\n      <label class=\"dui-sr-only\" for=\"hero-q\">Search</label>\n      <input class=\"dui-input\" id=\"hero-q\" type=\"search\" placeholder=\"Search endpoint, node, or identifier...\" />\n      <button type=\"submit\" class=\"dui-btn dui-btn-solid\" data-dui-magnetic data-dui-glow data-dui-spring-press>Inspect</button>\n    </form>\n\n    <div class=\"dui-install\">\n      <code>npm i damn-ui</code>\n      <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-dui-copy=\"npm i damn-ui\" data-dui-spring-press>Copy</button>\n    </div>\n\n    <aside class=\"dui-glass\" data-dui-liquid=\"true\" data-dui-glow>\n      <span class=\"dui-stamp\" data-status=\"up\" data-live=\"true\">Live</span>\n      <strong class=\"dui-mono\" data-dui-number-flow=\"99.94\" data-dui-decimals=\"2\" data-dui-suffix=\"%\">99.94%</strong>\n    </aside>\n  </div>\n</section>",
-    "js": "import { init } from \"damn-ui\";\n\n// init() wires [data-dui-copy], [data-dui-split], [data-dui-typewriter],\n// [data-dui-magnetic], [data-dui-glow], [data-dui-spring-press],\n// [data-dui-number-flow] and the liquid-glass SVG filter.\ninit();"
+    "html": "<section class=\"dui-hero dui-bg-aurora\">\n  <div class=\"dui-wrap\">\n    <p class=\"dui-kicker\" data-dui-typewriter>SPRING PHYSICS · FLIP LAYOUT · LIQUID GLASS</p>\n    <h1 data-dui-split=\"chars\">Built for live signal</h1>\n    <p class=\"dui-lede\">Obsidian surfaces, hairline borders, condensed display type.</p>\n  </div>\n</section>",
+    "js": "import { init } from \"damn-ui\";\n\n// init() wires [data-dui-split] and [data-dui-typewriter].\ninit();"
+  },
+  {
+    "id": "search",
+    "title": "Search",
+    "desc": "Search field with a submit button.",
+    "page": "hero",
+    "slot": "setup",
+    "html": "<form class=\"dui-search\" novalidate>\n  <label class=\"dui-sr-only\" for=\"hero-q\">Search</label>\n  <input class=\"dui-input\" id=\"hero-q\" type=\"search\" placeholder=\"Search endpoint, node, or identifier...\" />\n  <button type=\"submit\" class=\"dui-btn dui-btn-solid\" data-dui-magnetic data-dui-glow data-dui-spring-press>Inspect</button>\n</form>"
+  },
+  {
+    "id": "install",
+    "title": "Install Bar",
+    "desc": "One-line install command with a copy button.",
+    "page": "hero",
+    "slot": "setup",
+    "html": "<div class=\"dui-install\">\n  <code>npm i damn-ui</code>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-dui-copy=\"npm i damn-ui\" data-dui-spring-press>Copy</button>\n</div>",
+    "js": "import { init } from \"damn-ui\";\n\ninit(); // binds [data-dui-copy]"
+  },
+  {
+    "id": "glass",
+    "title": "Liquid Glass",
+    "desc": "Frosted glass panel with optional SVG liquid edge refraction.",
+    "page": "hero",
+    "slot": "setup",
+    "html": "<aside class=\"dui-glass\" data-dui-liquid=\"true\" data-dui-glow>\n  <span class=\"dui-stamp\" data-status=\"up\" data-live=\"true\">Live</span>\n  <strong class=\"dui-mono\" data-dui-number-flow=\"99.94\" data-dui-decimals=\"2\" data-dui-suffix=\"%\">99.94%</strong>\n</aside>",
+    "js": "import { init } from \"damn-ui\";\n\n// init() applies the liquid-glass SVG filter and [data-dui-number-flow].\ninit();"
   },
   {
     "id": "stats",
     "title": "Rolling Telemetry Strip (NumberFlow)",
     "slot": "stats",
     "html": "<div class=\"dui-stats\" data-dui-stagger=\"65\">\n  <div class=\"dui-stat\" data-dui-reveal data-dui-glow>\n    <span class=\"dui-kicker\">Reports Tracked</span>\n    <b id=\"nf-reports\" data-dui-number-flow=\"12840\">12,840</b>\n  </div>\n  <div class=\"dui-stat\" data-dui-reveal data-dui-glow>\n    <span class=\"dui-kicker\">Median Latency</span>\n    <b id=\"nf-latency\" data-dui-number-flow=\"42.6\" data-dui-decimals=\"1\" data-dui-suffix=\" ms\">42.6 ms</b>\n  </div>\n  <div class=\"dui-stat\" data-dui-reveal data-dui-glow>\n    <span class=\"dui-kicker\">30-Day Uptime</span>\n    <b id=\"nf-uptime\" data-dui-number-flow=\"99.94\" data-dui-decimals=\"2\" data-dui-suffix=\"%\">99.94%</b>\n  </div>\n</div>",
-    "js": "import { init, createNumberFlow } from \"damn-ui\";\n\ninit(); // binds every [data-dui-number-flow]\n\nconst reports = createNumberFlow(document.getElementById(\"nf-reports\"), 12840);\nconst latency = createNumberFlow(document.getElementById(\"nf-latency\"), 42.6, { decimals: 1, suffix: \" ms\" });\n\nreports.update(13120);\nlatency.update(38.1);\n\n// IIFE: const reports = DamnUI.createNumberFlow(el, 12840);"
+    "js": "import { init, createNumberFlow } from \"damn-ui\";\n\ninit(); // binds every [data-dui-number-flow]\n\nconst reports = createNumberFlow(document.getElementById(\"nf-reports\"), 12840);\nconst latency = createNumberFlow(document.getElementById(\"nf-latency\"), 42.6, { decimals: 1, suffix: \" ms\" });\n\nreports.update(13120);\nlatency.update(38.1);\n\n// IIFE: const reports = DamnUI.createNumberFlow(el, 12840);",
+    "desc": "Per-digit rolling counters for live stats, with aligned prefixes and suffixes.",
+    "page": "stats"
   },
   {
     "id": "verdict",
-    "title": "Status Verdict & Radar Sweep",
+    "title": "Status Verdict",
+    "desc": "Verdict block with a status stamp, summary and signal tiles.",
+    "page": "verdict",
     "slot": "verdict",
-    "html": "<article class=\"dui-verdict dui-bg-radar\" data-status=\"down\" data-dui-reveal data-dui-glow>\n  <div class=\"dui-radar-sweep\" aria-hidden=\"true\"></div>\n  <div class=\"dui-verdict-head\">\n    <div>\n      <p class=\"dui-kicker\">Primary Assessment · Updated 12s ago</p>\n      <h3 class=\"dui-verdict-title\">Elevated Failure Rate Detected</h3>\n    </div>\n    <span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Critical</span>\n  </div>\n  <p class=\"dui-verdict-summary\">\n    Automated checks across 4 regional clusters report elevated error responses.\n  </p>\n  <div class=\"dui-signals\" data-dui-stagger=\"60\">\n    <div class=\"dui-signal\" data-dui-reveal>\n      <span class=\"dui-kicker\">Probe Failures</span>\n      <span class=\"dui-signal-value\" style=\"color: var(--dui-red)\">38%</span>\n      <p>3 of 8 edge regions timing out</p>\n    </div>\n    <div class=\"dui-signal\" data-dui-reveal>\n      <span class=\"dui-kicker\">Confidence</span>\n      <span class=\"dui-signal-value\" style=\"color: var(--dui-green)\">High</span>\n      <p>Multi-source corroboration</p>\n    </div>\n  </div>\n</article>"
+    "html": "<article class=\"dui-verdict\" data-status=\"down\" data-dui-reveal data-dui-glow>\n  <div class=\"dui-verdict-head\">\n    <div>\n      <p class=\"dui-kicker\">Primary Assessment · Updated 12s ago</p>\n      <h3 class=\"dui-verdict-title\">Elevated Failure Rate Detected</h3>\n    </div>\n    <span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Critical</span>\n  </div>\n  <p class=\"dui-verdict-summary\">\n    Automated checks across 4 regional clusters report elevated error responses.\n  </p>\n  <div class=\"dui-signals\" data-dui-stagger=\"60\">\n    <div class=\"dui-signal\" data-dui-reveal>\n      <span class=\"dui-kicker\">Probe Failures</span>\n      <span class=\"dui-signal-value\" style=\"color: var(--dui-red)\">38%</span>\n      <p>3 of 8 edge regions timing out</p>\n    </div>\n    <div class=\"dui-signal\" data-dui-reveal>\n      <span class=\"dui-kicker\">Confidence</span>\n      <span class=\"dui-signal-value\" style=\"color: var(--dui-green)\">High</span>\n      <p>Multi-source corroboration</p>\n    </div>\n  </div>\n</article>"
+  },
+  {
+    "id": "radar",
+    "title": "Radar Sweep",
+    "desc": "Animated radar sweep on a grid background. It sits behind the content of its container.",
+    "page": "verdict",
+    "slot": "verdict",
+    "html": "<div class=\"dui-verdict dui-bg-radar\" data-status=\"up\">\n  <div class=\"dui-radar-sweep\" aria-hidden=\"true\"></div>\n  <p class=\"dui-kicker\">Live Radar Sweep</p>\n</div>"
   },
   {
     "id": "incidents",
     "title": "Incident & Outage Lists",
     "slot": "incidents",
-    "html": "<ul class=\"dui-list dui-incidents\">\n  <li data-status=\"down\" data-live=\"true\">\n    <a href=\"/status/api\">US-East API Gateway returning HTTP 503</a>\n    <span class=\"dui-incident-meta\">OUTAGE · LIVE SINCE 14:22 UTC · 3 REGIONS FAILING</span>\n    <span class=\"dui-incident-desc\">Active HTTP probes confirm elevated 503 responses.</span>\n  </li>\n  <li data-status=\"degraded\" data-live=\"true\">\n    <a href=\"/status/checkout\">Checkout webhooks experiencing 4s latency spikes</a>\n    <span class=\"dui-incident-meta\">DEGRADED · LIVE SINCE 14:40 UTC</span>\n  </li>\n  <li data-status=\"official\">\n    <a href=\"/incidents/auth\">Vendor-acknowledged authentication disruption</a>\n    <span class=\"dui-incident-meta\">NOV 12, 2026 · VENDOR-ACKNOWLEDGED</span>\n  </li>\n  <li data-status=\"up\">\n    <a href=\"/status/cdn\">EU-West media CDN recovered</a>\n    <span class=\"dui-incident-meta\">RESOLVED · 18 MIN DURATION</span>\n  </li>\n</ul>"
+    "html": "<ul class=\"dui-list dui-incidents\">\n  <li data-status=\"down\" data-live=\"true\">\n    <a href=\"/status/api\">US-East API Gateway returning HTTP 503</a>\n    <span class=\"dui-incident-meta\">OUTAGE · LIVE SINCE 14:22 UTC · 3 REGIONS FAILING</span>\n    <span class=\"dui-incident-desc\">Active HTTP probes confirm elevated 503 responses.</span>\n  </li>\n  <li data-status=\"degraded\" data-live=\"true\">\n    <a href=\"/status/checkout\">Checkout webhooks experiencing 4s latency spikes</a>\n    <span class=\"dui-incident-meta\">DEGRADED · LIVE SINCE 14:40 UTC</span>\n  </li>\n  <li data-status=\"official\">\n    <a href=\"/incidents/auth\">Vendor-acknowledged authentication disruption</a>\n    <span class=\"dui-incident-meta\">NOV 12, 2026 · VENDOR-ACKNOWLEDGED</span>\n  </li>\n  <li data-status=\"up\">\n    <a href=\"/status/cdn\">EU-West media CDN recovered</a>\n    <span class=\"dui-incident-meta\">RESOLVED · 18 MIN DURATION</span>\n  </li>\n</ul>",
+    "desc": "Hairline telemetry list with status-colored markers and pulsing live markers.",
+    "page": "incidents"
   },
   {
     "id": "sortable",
     "title": "Sortable Incident Cards (FLIP)",
     "slot": "sortable",
     "html": "<div class=\"dui-tickets\" id=\"sortable-grid\" data-dui-sortable data-dui-stagger=\"60\">\n  <div class=\"dui-ticket\" tabindex=\"0\" data-status=\"down\" data-rank=\"1\" data-dui-reveal data-dui-glow>\n    <span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Outage</span>\n    <div>\n      <strong>Edge Gateway</strong>\n      <p>502 responses across US-East and EU-West clusters.</p>\n    </div>\n  </div>\n  <div class=\"dui-ticket\" tabindex=\"0\" data-status=\"degraded\" data-rank=\"3\" data-dui-reveal data-dui-glow>\n    <span class=\"dui-stamp\" data-status=\"degraded\">Degraded</span>\n    <div>\n      <strong>Auth Relay</strong>\n      <p>P95 latency elevated to 920 ms during token refresh.</p>\n    </div>\n  </div>\n  <div class=\"dui-ticket\" tabindex=\"0\" data-status=\"up\" data-rank=\"4\" data-dui-reveal data-dui-glow>\n    <span class=\"dui-stamp\" data-status=\"up\">Operational</span>\n    <div>\n      <strong>Core DNS</strong>\n      <p>All 24 global resolvers responding under 18 ms.</p>\n    </div>\n  </div>\n</div>",
-    "js": "import { init, flipLayout } from \"damn-ui\";\n\ninit(); // binds [data-dui-sortable]: drag, or focus a card and press Arrow keys\n\n// Reorder with a FLIP spring transition\nconst grid = document.getElementById(\"sortable-grid\");\nconst cards = Array.from(grid.children);\nflipLayout(cards, () => {\n  cards\n    .sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank))\n    .forEach((card) => grid.appendChild(card));\n});"
+    "js": "import { init, flipLayout } from \"damn-ui\";\n\ninit(); // binds [data-dui-sortable]: drag, or focus a card and press Arrow keys\n\n// Reorder with a FLIP spring transition\nconst grid = document.getElementById(\"sortable-grid\");\nconst cards = Array.from(grid.children);\nflipLayout(cards, () => {\n  cards\n    .sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank))\n    .forEach((card) => grid.appendChild(card));\n});",
+    "desc": "Drag-to-reorder cards with FLIP spring gliding and keyboard reordering.",
+    "page": "sortable"
   },
   {
     "id": "status",
-    "title": "Status Stamps, Pills & Live Dot",
+    "title": "Status Stamps",
+    "desc": "Status labels colored by state, with an optional pulsing live marker.",
+    "page": "status",
     "slot": "status",
-    "html": "<span class=\"dui-stamp\" data-status=\"up\">Operational / Safe</span>\n<span class=\"dui-stamp\" data-status=\"degraded\">Degraded / Caution</span>\n<span class=\"dui-stamp\" data-status=\"possible\">Possible / Elevated</span>\n<span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Down / Scam</span>\n<span class=\"dui-pill\" data-status=\"info\">API v2</span>\n<span class=\"dui-meta\">\n  <span class=\"dui-pulse-dot\" aria-hidden=\"true\"></span> Live Stream\n</span>"
+    "html": "<span class=\"dui-stamp\" data-status=\"up\">Operational / Safe</span>\n<span class=\"dui-stamp\" data-status=\"degraded\">Degraded / Caution</span>\n<span class=\"dui-stamp\" data-status=\"possible\">Possible / Elevated</span>\n<span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Down / Scam</span>",
+    "preview": "<div class=\"dui-actions\">\n  <span class=\"dui-stamp\" data-status=\"up\">Operational / Safe</span>\n  <span class=\"dui-stamp\" data-status=\"degraded\">Degraded / Caution</span>\n  <span class=\"dui-stamp\" data-status=\"possible\">Possible / Elevated</span>\n  <span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Down / Scam</span>\n</div>"
+  },
+  {
+    "id": "pill",
+    "title": "Pills",
+    "desc": "Small inline label for versions, tags and table statuses.",
+    "page": "status",
+    "slot": "status",
+    "html": "<span class=\"dui-pill\" data-status=\"info\">API v2</span>\n<span class=\"dui-pill\" data-status=\"up\">Healthy</span>\n<span class=\"dui-pill\" data-status=\"down\">Outage</span>",
+    "preview": "<div class=\"dui-actions\">\n  <span class=\"dui-pill\" data-status=\"info\">API v2</span>\n  <span class=\"dui-pill\" data-status=\"up\">Healthy</span>\n  <span class=\"dui-pill\" data-status=\"down\">Outage</span>\n</div>"
+  },
+  {
+    "id": "live-dot",
+    "title": "Live Dot",
+    "desc": "Pulsing dot that marks a live stream. The pulse stops when reduced motion is requested.",
+    "page": "status",
+    "slot": "status",
+    "html": "<span class=\"dui-meta\">\n  <span class=\"dui-pulse-dot\" aria-hidden=\"true\"></span> Live Stream\n</span>"
   },
   {
     "id": "charts",
-    "title": "Charts & Sparklines",
+    "title": "Bar Sparkline",
+    "desc": "Pure SVG bar sparkline with peak and zero bars, a heading and an axis.",
+    "page": "charts",
     "slot": "charts",
-    "html": "<figure class=\"dui-chart-card\">\n  <div class=\"dui-chart-head\">\n    <h3>24-Hour Report Volume</h3>\n    <span class=\"dui-meta\">Peak: 1,420 / hr</span>\n  </div>\n  <svg class=\"dui-spark\" viewBox=\"0 0 240 88\" role=\"img\" aria-label=\"24-hour report volume bar sparkline\">\n    <rect class=\"dui-spark-bar\" x=\"2\" y=\"72\" width=\"7\" height=\"16\" />\n    <rect class=\"dui-spark-bar\" x=\"12\" y=\"68\" width=\"7\" height=\"20\" />\n    <rect class=\"dui-spark-bar\" data-peak=\"true\" x=\"162\" y=\"10\" width=\"7\" height=\"78\" />\n    <rect class=\"dui-spark-bar-zero\" x=\"52\" y=\"84\" width=\"7\" height=\"4\" />\n  </svg>\n  <div class=\"dui-spark-axis\"><span>24h ago</span><span>12h ago</span><span>Now</span></div>\n</figure>\n\n<figure class=\"dui-chart-card\">\n  <div class=\"dui-chart-head\">\n    <h3>Signal vs Baseline</h3>\n    <span class=\"dui-meta\">5-Minute Buckets</span>\n  </div>\n  <svg class=\"dui-spark\" viewBox=\"0 0 240 88\" role=\"img\" aria-label=\"Telemetry line chart against baseline\">\n    <polyline class=\"dui-spark-baseline\" points=\"0,66 40,65 80,67 120,64 160,65 200,66 240,64\" />\n    <polyline class=\"dui-spark-line\" points=\"0,68 24,66 48,62 72,64 96,56 120,48 144,34 168,14 192,22 216,38 240,42\" />\n  </svg>\n  <ul class=\"dui-legend\">\n    <li><span class=\"dui-swatch\" style=\"background:#f4f7ff;\"></span> Live Signal</li>\n    <li><span class=\"dui-swatch\" style=\"background:rgba(255,255,255,0.45);\"></span> 30-Day Baseline</li>\n  </ul>\n</figure>"
+    "html": "<figure class=\"dui-chart-card\">\n  <div class=\"dui-chart-head\">\n    <h3>24-Hour Report Volume</h3>\n    <span class=\"dui-meta\">Peak: 1,420 / hr</span>\n  </div>\n  <svg class=\"dui-spark\" viewBox=\"0 0 240 88\" role=\"img\" aria-label=\"24-hour report volume bar sparkline\">\n    <rect class=\"dui-spark-bar\" x=\"2\" y=\"72\" width=\"7\" height=\"16\" />\n    <rect class=\"dui-spark-bar\" x=\"12\" y=\"68\" width=\"7\" height=\"20\" />\n    <rect class=\"dui-spark-bar\" data-peak=\"true\" x=\"162\" y=\"10\" width=\"7\" height=\"78\" />\n    <rect class=\"dui-spark-bar-zero\" x=\"52\" y=\"84\" width=\"7\" height=\"4\" />\n  </svg>\n  <div class=\"dui-spark-axis\"><span>24h ago</span><span>12h ago</span><span>Now</span></div>\n</figure>"
+  },
+  {
+    "id": "line-chart",
+    "title": "Line Chart",
+    "desc": "Pure SVG line chart drawn against a baseline, with a legend.",
+    "page": "charts",
+    "slot": "charts",
+    "html": "<figure class=\"dui-chart-card\">\n  <div class=\"dui-chart-head\">\n    <h3>Signal vs Baseline</h3>\n    <span class=\"dui-meta\">5-Minute Buckets</span>\n  </div>\n  <svg class=\"dui-spark\" viewBox=\"0 0 240 88\" role=\"img\" aria-label=\"Telemetry line chart against baseline\">\n    <polyline class=\"dui-spark-baseline\" points=\"0,66 40,65 80,67 120,64 160,65 200,66 240,64\" />\n    <polyline class=\"dui-spark-line\" points=\"0,68 24,66 48,62 72,64 96,56 120,48 144,34 168,14 192,22 216,38 240,42\" />\n  </svg>\n  <ul class=\"dui-legend\">\n    <li><span class=\"dui-swatch\" style=\"background:#f4f7ff;\"></span> Live Signal</li>\n    <li><span class=\"dui-swatch\" style=\"background:rgba(255,255,255,0.45);\"></span> 30-Day Baseline</li>\n  </ul>\n</figure>"
   },
   {
     "id": "tabs",
-    "title": "Tabs, Tables & Skeletons",
+    "title": "Tabs",
+    "desc": "Accessible tabs that switch panels on click and with the Arrow, Home and End keys.",
+    "page": "tabs",
     "slot": "tabs",
-    "html": "<div class=\"dui-tabs\" role=\"tablist\" aria-label=\"Telemetry views\">\n  <button type=\"button\" class=\"dui-tab\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-table\" id=\"tab-table\">Regional Checks</button>\n  <button type=\"button\" class=\"dui-tab\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-skeletons\" id=\"tab-skeletons\">Skeletons</button>\n</div>\n\n<div class=\"dui-tabpanel\" id=\"panel-table\" role=\"tabpanel\" aria-labelledby=\"tab-table\">\n  <div class=\"dui-table-wrap\">\n    <table class=\"dui-table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Region</th>\n          <th scope=\"col\">Status</th>\n          <th scope=\"col\">Latency</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td>US-East (IAD)</td>\n          <td><span class=\"dui-pill\" data-status=\"up\">Healthy</span></td>\n          <td class=\"dui-num\">19 ms</td>\n        </tr>\n        <tr data-status=\"down\">\n          <td>US-West (SJC)</td>\n          <td><span class=\"dui-pill\" data-status=\"down\">Outage</span></td>\n          <td class=\"dui-num\">timeout</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n\n<div class=\"dui-tabpanel\" id=\"panel-skeletons\" role=\"tabpanel\" aria-labelledby=\"tab-skeletons\" hidden>\n  <div class=\"dui-skeleton-card\">\n    <div class=\"dui-skeleton dui-skeleton-title\"></div>\n    <div class=\"dui-skeleton dui-skeleton-line\"></div>\n    <div class=\"dui-skeleton dui-skeleton-line is-short\"></div>\n  </div>\n</div>",
+    "html": "<div class=\"dui-tabs\" role=\"tablist\" aria-label=\"Telemetry views\">\n  <button type=\"button\" class=\"dui-tab\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-regions\" id=\"tab-regions\">Regional Checks</button>\n  <button type=\"button\" class=\"dui-tab\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-history\" id=\"tab-history\">History</button>\n</div>\n\n<div class=\"dui-tabpanel\" id=\"panel-regions\" role=\"tabpanel\" aria-labelledby=\"tab-regions\">\n  <p>Checks from 4 regions, updated 12s ago.</p>\n</div>\n\n<div class=\"dui-tabpanel\" id=\"panel-history\" role=\"tabpanel\" aria-labelledby=\"tab-history\" hidden>\n  <p>No incidents in the last 30 days.</p>\n</div>",
     "js": "import { init } from \"damn-ui\";\n\ninit(); // bindTabs() switches panels on click and with Arrow/Home/End keys"
   },
   {
+    "id": "table",
+    "title": "Table",
+    "desc": "Data table with numeric columns and status pills.",
+    "page": "tabs",
+    "slot": "tabs",
+    "html": "<div class=\"dui-table-wrap\">\n  <table class=\"dui-table\">\n    <thead>\n      <tr>\n        <th scope=\"col\">Region</th>\n        <th scope=\"col\">Status</th>\n        <th scope=\"col\">Latency</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td>US-East (IAD)</td>\n        <td><span class=\"dui-pill\" data-status=\"up\">Healthy</span></td>\n        <td class=\"dui-num\">19 ms</td>\n      </tr>\n      <tr data-status=\"down\">\n        <td>US-West (SJC)</td>\n        <td><span class=\"dui-pill\" data-status=\"down\">Outage</span></td>\n        <td class=\"dui-num\">timeout</td>\n      </tr>\n    </tbody>\n  </table>\n</div>"
+  },
+  {
+    "id": "skeleton",
+    "title": "Skeleton",
+    "desc": "Loading placeholder blocks for cards that are still fetching.",
+    "page": "tabs",
+    "slot": "tabs",
+    "html": "<div class=\"dui-skeleton-card\">\n  <div class=\"dui-skeleton dui-skeleton-title\"></div>\n  <div class=\"dui-skeleton dui-skeleton-line\"></div>\n  <div class=\"dui-skeleton dui-skeleton-line is-short\"></div>\n</div>"
+  },
+  {
     "id": "controls",
-    "title": "Buttons, Copy, Progress, Toasts & Modal",
+    "title": "Buttons",
+    "desc": "Outline, solid, ghost and danger buttons with spring press and loading, success and error morphs.",
+    "page": "controls",
     "slot": "forms",
-    "html": "<div class=\"dui-actions\">\n  <button type=\"button\" class=\"dui-btn dui-btn-solid\" id=\"btn-probe\" data-dui-spring-press data-dui-glow>Run Probe</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-danger\" data-dui-spring-press>Run Probe (Error)</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-ghost\" data-dui-copy=\"npm install damn-ui\" data-dui-spring-press>Copy Install</button>\n</div>\n\n<div class=\"dui-progress\" id=\"sync\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"72\" style=\"--dui-progress: 0.72;\">\n  <div class=\"dui-progress-bar\"></div>\n</div>\n\n<div class=\"dui-actions\">\n  <button type=\"button\" class=\"dui-btn dui-btn-sm\" id=\"btn-toast\" data-dui-spring-press>Show Toast</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-solid\" data-dui-modal-open=\"demo-modal\" data-dui-spring-press>Open Modal</button>\n</div>\n\n<dialog class=\"dui-modal\" id=\"demo-modal\" aria-labelledby=\"modal-title\">\n  <div class=\"dui-modal-head\">\n    <h2 id=\"modal-title\">Telemetry Snapshot</h2>\n    <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-dui-modal-close aria-label=\"Close modal\">Close</button>\n  </div>\n  <div class=\"dui-modal-body\">\n    <div class=\"dui-banner\" data-tone=\"good\">All focus management and reduced-motion guards are built in.</div>\n  </div>\n  <div class=\"dui-modal-foot\">\n    <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-solid\" data-dui-modal-close>Acknowledge</button>\n  </div>\n</dialog>",
-    "js": "import { init, setButtonState, setProgress, showToast } from \"damn-ui\";\n\ninit(); // binds [data-dui-copy], [data-dui-modal-open] and [data-dui-modal-close]\n\nconst probe = document.getElementById(\"btn-probe\");\nprobe.addEventListener(\"click\", () => {\n  setButtonState(probe, \"loading\");\n  setTimeout(() => setButtonState(probe, \"success\", \"All Healthy\"), 950);\n  setTimeout(() => setButtonState(probe, \"idle\"), 2950);\n});\n\nsetProgress(document.getElementById(\"sync\"), 100); // 0 to 100\n\ndocument.getElementById(\"btn-toast\").addEventListener(\"click\", () => {\n  showToast(\"All regional probes recovered\", { tone: \"good\" }); // info | good | warn | bad\n});"
+    "html": "<div class=\"dui-actions\">\n  <button type=\"button\" class=\"dui-btn dui-btn-solid\" id=\"btn-morph-ok\" data-dui-spring-press data-dui-glow>Run Probe</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-danger\" id=\"btn-morph-err\" data-dui-spring-press>Run Probe (Error)</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-ghost\" data-dui-spring-press>Ghost Button</button>\n</div>",
+    "js": "import { setButtonState } from \"damn-ui\";\n\nconst probe = document.getElementById(\"btn-morph-ok\");\nprobe.addEventListener(\"click\", () => {\n  setButtonState(probe, \"loading\");\n  setTimeout(() => setButtonState(probe, \"success\", \"All Healthy\"), 950);\n  setTimeout(() => setButtonState(probe, \"idle\"), 2950);\n});"
+  },
+  {
+    "id": "copy",
+    "title": "Copy Button",
+    "desc": "Button that copies text to the clipboard and morphs into a check mark.",
+    "page": "controls",
+    "slot": "forms",
+    "html": "<button type=\"button\" class=\"dui-btn dui-btn-ghost\" data-dui-copy=\"npm install damn-ui\" data-dui-spring-press>Copy Install</button>",
+    "js": "import { init } from \"damn-ui\";\n\ninit(); // binds [data-dui-copy]"
+  },
+  {
+    "id": "progress",
+    "title": "Progress Bar",
+    "desc": "Progress bar driven by a CSS variable, updated with setProgress().",
+    "page": "controls",
+    "slot": "forms",
+    "html": "<div class=\"dui-progress\" id=\"demo-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"72\" style=\"--dui-progress: 0.72;\">\n  <div class=\"dui-progress-bar\"></div>\n</div>\n\n<div class=\"dui-actions\">\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-set-progress=\"25\">25%</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-set-progress=\"72\">72%</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-set-progress=\"100\">100%</button>\n</div>",
+    "js": "import { setProgress } from \"damn-ui\";\n\nconst bar = document.getElementById(\"demo-progress\");\nsetProgress(bar, 100); // 0 to 100\n\ndocument.querySelectorAll(\"[data-set-progress]\").forEach((btn) => {\n  btn.addEventListener(\"click\", () => setProgress(bar, Number(btn.dataset.setProgress)));\n});",
+    "preview": "<div class=\"dui-progress\" id=\"demo-progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"72\" style=\"--dui-progress: 0.72;\">\n  <div class=\"dui-progress-bar\"></div>\n</div>\n<div class=\"dui-actions\" style=\"margin-top:10px;\">\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-set-progress=\"25\">25%</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-set-progress=\"72\">72%</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-set-progress=\"100\">100%</button>\n</div>"
+  },
+  {
+    "id": "toast",
+    "title": "Toast",
+    "desc": "Short notification shown with showToast(), in info, good, warn or bad tones.",
+    "page": "controls",
+    "slot": "forms",
+    "html": "<div class=\"dui-actions\">\n  <button type=\"button\" class=\"dui-btn dui-btn-sm\" id=\"btn-toast-good\" data-dui-spring-press>Toast: Good</button>\n  <button type=\"button\" class=\"dui-btn dui-btn-sm\" id=\"btn-toast-bad\" data-dui-spring-press>Toast: Alert</button>\n</div>",
+    "js": "import { showToast } from \"damn-ui\";\n\ndocument.getElementById(\"btn-toast-good\").addEventListener(\"click\", () => {\n  showToast(\"All regional probes recovered\", { tone: \"good\" }); // info | good | warn | bad\n});"
+  },
+  {
+    "id": "modal",
+    "title": "Modal",
+    "desc": "Native dialog modal with built-in focus handling and reduced-motion guards.",
+    "page": "controls",
+    "slot": "forms",
+    "html": "<button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-solid\" data-dui-modal-open=\"demo-modal\" data-dui-spring-press>Open Modal</button>\n\n<dialog class=\"dui-modal\" id=\"demo-modal\" aria-labelledby=\"modal-title\">\n  <div class=\"dui-modal-head\">\n    <h2 id=\"modal-title\">Telemetry Snapshot</h2>\n    <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-ghost\" data-dui-modal-close aria-label=\"Close modal\">Close</button>\n  </div>\n  <div class=\"dui-modal-body\">\n    <div class=\"dui-banner\" data-tone=\"good\">All focus management and reduced-motion guards are built in.</div>\n  </div>\n  <div class=\"dui-modal-foot\">\n    <button type=\"button\" class=\"dui-btn dui-btn-sm dui-btn-solid\" data-dui-modal-close>Acknowledge</button>\n  </div>\n</dialog>",
+    "js": "import { init } from \"damn-ui\";\n\ninit(); // binds [data-dui-modal-open] and [data-dui-modal-close]"
   },
   {
     "id": "forms",
-    "title": "Switches, Inputs & Banners",
+    "title": "Switch",
+    "desc": "Bouncy ARIA switch that fires a dui:change event.",
+    "page": "forms",
     "slot": "forms",
-    "html": "<button type=\"button\" class=\"dui-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"Toggle live radar sweep\" id=\"sw-radar\"></button>\n\n<div class=\"dui-field\">\n  <label class=\"dui-label\" for=\"f-target\">Target Endpoint</label>\n  <input class=\"dui-input\" id=\"f-target\" type=\"text\" placeholder=\"API.EXAMPLE.COM\" />\n</div>\n\n<div class=\"dui-field\">\n  <label class=\"dui-label\" for=\"f-region\">Region</label>\n  <select class=\"dui-select\" id=\"f-region\">\n    <option>US-East</option>\n    <option>EU-West</option>\n  </select>\n</div>\n\n<div class=\"dui-field\">\n  <label class=\"dui-label\" for=\"f-note\">Note</label>\n  <textarea class=\"dui-textarea\" id=\"f-note\" rows=\"3\"></textarea>\n</div>\n\n<div class=\"dui-banner\" data-tone=\"warn\">Scheduled maintenance window begins at 02:00 UTC.</div>",
-    "js": "import { init } from \"damn-ui\";\n\ninit(); // bindSwitches() toggles aria-checked\n\ndocument.getElementById(\"sw-radar\").addEventListener(\"dui:change\", (e) => {\n  document.querySelector(\".dui-radar-sweep\").style.display = e.detail.checked ? \"\" : \"none\";\n});"
+    "html": "<button type=\"button\" class=\"dui-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"Toggle live radar sweep\" id=\"sw-radar\"></button>",
+    "js": "import { init } from \"damn-ui\";\n\ninit(); // bindSwitches() toggles aria-checked\n\ndocument.getElementById(\"sw-radar\").addEventListener(\"dui:change\", (e) => {\n  console.log(e.detail.checked);\n});"
+  },
+  {
+    "id": "input",
+    "title": "Text Input",
+    "desc": "Labeled text field with an underline style.",
+    "page": "forms",
+    "slot": "forms",
+    "html": "<div class=\"dui-field\">\n  <label class=\"dui-label\" for=\"f-target\">Target Endpoint</label>\n  <input class=\"dui-input\" id=\"f-target\" type=\"text\" placeholder=\"API.EXAMPLE.COM\" />\n</div>"
+  },
+  {
+    "id": "select",
+    "title": "Select",
+    "desc": "Labeled dropdown field.",
+    "page": "forms",
+    "slot": "forms",
+    "html": "<div class=\"dui-field\">\n  <label class=\"dui-label\" for=\"f-region\">Region</label>\n  <select class=\"dui-select\" id=\"f-region\">\n    <option>US-East</option>\n    <option>EU-West</option>\n  </select>\n</div>"
+  },
+  {
+    "id": "textarea",
+    "title": "Textarea",
+    "desc": "Labeled multi-line text field.",
+    "page": "forms",
+    "slot": "forms",
+    "html": "<div class=\"dui-field\">\n  <label class=\"dui-label\" for=\"f-note\">Note</label>\n  <textarea class=\"dui-textarea\" id=\"f-note\" rows=\"3\"></textarea>\n</div>"
+  },
+  {
+    "id": "banner",
+    "title": "Banner",
+    "desc": "Inline notice in good, warn or bad tones.",
+    "page": "forms",
+    "slot": "forms",
+    "html": "<div class=\"dui-banner\" data-tone=\"warn\">Scheduled maintenance window begins at 02:00 UTC.</div>"
   },
   {
     "id": "directory",
     "title": "Directory Rows",
     "slot": "readme",
-    "html": "<div class=\"dui-directory\">\n  <a class=\"dui-row\" href=\"/status/api\">\n    <span class=\"dui-mark\">API</span>\n    <span>\n      <span class=\"dui-row-name\">Edge Gateway</span>\n      <span class=\"dui-row-sub\">API · US-East</span>\n    </span>\n    <span class=\"dui-row-metric\">99.98%</span>\n    <span class=\"dui-stamp\" data-status=\"up\">Up</span>\n  </a>\n</div>"
+    "html": "<div class=\"dui-directory\">\n  <a class=\"dui-row\" href=\"/status/api\">\n    <span class=\"dui-mark\">API</span>\n    <span>\n      <span class=\"dui-row-name\">Edge Gateway</span>\n      <span class=\"dui-row-sub\">API · US-East</span>\n    </span>\n    <span class=\"dui-row-metric\">99.98%</span>\n    <span class=\"dui-stamp\" data-status=\"up\">Up</span>\n  </a>\n</div>",
+    "desc": "Directory and feed rows with a mark, name, metric and status.",
+    "page": "directory"
   },
   {
     "id": "footer",
     "title": "Footer",
     "slot": "readme",
-    "html": "<footer class=\"dui-footer\">\n  <div class=\"dui-wrap\">\n    <div class=\"dui-footer-cols\">\n      <div>\n        <h3>Damn UI</h3>\n        <ul>\n          <li><a href=\"#top\">Overview</a></li>\n          <li><a href=\"#verdict\">Verdict &amp; Radar</a></li>\n        </ul>\n      </div>\n      <div>\n        <h3>License</h3>\n        <ul>\n          <li>MIT License</li>\n          <li>Zero Dependencies</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</footer>"
+    "html": "<footer class=\"dui-footer\">\n  <div class=\"dui-wrap\">\n    <div class=\"dui-footer-cols\">\n      <div>\n        <h3>Damn UI</h3>\n        <ul>\n          <li><a href=\"#top\">Overview</a></li>\n          <li><a href=\"#verdict\">Verdict &amp; Radar</a></li>\n        </ul>\n      </div>\n      <div>\n        <h3>License</h3>\n        <ul>\n          <li>MIT License</li>\n          <li>Zero Dependencies</li>\n        </ul>\n      </div>\n    </div>\n  </div>\n</footer>",
+    "desc": "Site footer with link columns.",
+    "page": "footer"
   }
 ]

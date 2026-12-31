@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,7 +100,10 @@
         <p class="dui-kicker">Docs / Navigation</p>
         <h1>Footer</h1>
         <p class="dui-docs-desc">Site footer with link columns.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+        <section class="dui-doc-component" id="footer" aria-labelledby="footer-heading">
+          <h2 id="footer-heading">Footer</h2>
+          <p class="dui-docs-desc">Site footer with link columns.</p>
+          <div class="dui-docs-preview" aria-label="Footer preview">
 <div class="dui-footer">
   <div class="dui-wrap">
     <div class="dui-footer-cols">
@@ -121,9 +124,18 @@
     </div>
   </div>
 </div>
-        </section>
-        <div id="example">
-<pre class="dui-code-block" tabindex="0"><code>&lt;footer class=&quot;dui-footer&quot;&gt;
+          </div>
+<!-- dui-code:footer -->
+        <figure class="dui-code" data-dui-code id="code-footer">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Footer</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;footer class=&quot;dui-footer&quot;&gt;
   &lt;div class=&quot;dui-wrap&quot;&gt;
     &lt;div class=&quot;dui-footer-cols&quot;&gt;
       &lt;div&gt;
@@ -142,13 +154,37 @@
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&lt;/footer&gt;</code></pre>
-        </div>
+&lt;/footer&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">footer</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-footer&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-wrap&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-footer-cols&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span>&gt;
+        &lt;<span class="dui-tok-tag">h3</span>&gt;Damn UI&lt;/<span class="dui-tok-tag">h3</span>&gt;
+        &lt;<span class="dui-tok-tag">ul</span>&gt;
+          &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#top&quot;</span>&gt;Overview&lt;/<span class="dui-tok-tag">a</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+          &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#verdict&quot;</span>&gt;Verdict &amp;amp; Radar&lt;/<span class="dui-tok-tag">a</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+        &lt;/<span class="dui-tok-tag">ul</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span>&gt;
+        &lt;<span class="dui-tok-tag">h3</span>&gt;License&lt;/<span class="dui-tok-tag">h3</span>&gt;
+        &lt;<span class="dui-tok-tag">ul</span>&gt;
+          &lt;<span class="dui-tok-tag">li</span>&gt;MIT License&lt;/<span class="dui-tok-tag">li</span>&gt;
+          &lt;<span class="dui-tok-tag">li</span>&gt;Zero Dependencies&lt;/<span class="dui-tok-tag">li</span>&gt;
+        &lt;/<span class="dui-tok-tag">ul</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">footer</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:footer -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#footer">Footer</a>
       </aside>
   </main>
 
@@ -192,6 +228,6 @@
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
-  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -100,50 +100,20 @@
         <p class="dui-kicker">Docs / Controls</p>
         <h1>Buttons &amp; Feedback</h1>
         <p class="dui-docs-desc">Spring-pressed buttons, stateful morphs, copy, progress, toasts and the native dialog modal.</p>
-        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
-<section id="motion">
-        
-
-        <div class="dui-split">
-          <div class="dui-card dui-stack" data-dui-reveal>
-            <h3>Morphing Buttons, Copy &amp; Progress</h3>
-            <div class="dui-actions">
-              <button type="button" class="dui-btn dui-btn-solid" id="btn-morph-ok" data-dui-spring-press data-dui-glow>Run Probe (Success)</button>
-              <button type="button" class="dui-btn dui-btn-danger" id="btn-morph-err" data-dui-spring-press>Run Probe (Error)</button>
-              <button type="button" class="dui-btn dui-btn-ghost" data-dui-copy="npm install damn-ui" data-dui-spring-press>Copy Install</button>
-            </div>
-
-            <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="dui-kicker" style="margin:0;">Telemetry Sync Progress</span>
-                <span class="dui-mono" style="font-size:0.82rem;color:var(--dui-muted);" id="progress-label">72%</span>
-              </div>
-              <div class="dui-progress" id="demo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--dui-progress: 0.72;">
-                <div class="dui-progress-bar"></div>
-              </div>
-              <div class="dui-actions" style="margin-top:10px;">
-                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="25">25%</button>
-                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="72">72%</button>
-                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="100">100%</button>
-              </div>
-            </div>
-
-            <div class="dui-actions">
-              <button type="button" class="dui-btn dui-btn-sm" id="btn-toast-good" data-dui-spring-press>Toast: Good</button>
-              <button type="button" class="dui-btn dui-btn-sm" id="btn-toast-bad" data-dui-spring-press>Toast: Alert</button>
-              <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-open="demo-modal" data-dui-spring-press>Open Modal</button>
-              <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" id="btn-replay-split" data-dui-spring-press>Replay Split-Text</button>
-            </div>
+        <section class="dui-doc-component" id="controls" aria-labelledby="controls-heading">
+          <h2 id="controls-heading">Buttons</h2>
+          <p class="dui-docs-desc">Outline, solid, ghost and danger buttons with spring press and loading, success and error morphs.</p>
+          <div class="dui-docs-preview" aria-label="Buttons preview">
+<div class="dui-actions">
+  <button type="button" class="dui-btn dui-btn-solid" id="btn-morph-ok" data-dui-spring-press data-dui-glow>Run Probe</button>
+  <button type="button" class="dui-btn dui-btn-danger" id="btn-morph-err" data-dui-spring-press>Run Probe (Error)</button>
+  <button type="button" class="dui-btn dui-btn-ghost" data-dui-spring-press>Ghost Button</button>
+</div>
           </div>
-
-        </div>
-      </section>
-        </section>
-        <div id="example">
 <!-- dui-code:controls -->
         <figure class="dui-code" data-dui-code id="code-controls">
           <figcaption class="dui-code-bar">
-            <span class="dui-code-title">Buttons, Copy, Progress, Toasts &amp; Modal</span>
+            <span class="dui-code-title">Buttons</span>
             <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
               <span class="dui-segmented-indicator" aria-hidden="true"></span>
               <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
@@ -151,19 +121,179 @@
             </div>
             <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
             <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-actions&quot;&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-solid&quot; id=&quot;btn-probe&quot; data-dui-spring-press data-dui-glow&gt;Run Probe&lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-danger&quot; data-dui-spring-press&gt;Run Probe (Error)&lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-ghost&quot; data-dui-copy=&quot;npm install damn-ui&quot; data-dui-spring-press&gt;Copy Install&lt;/button&gt;
-&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-solid&quot; id=&quot;btn-morph-ok&quot; data-dui-spring-press data-dui-glow&gt;Run Probe&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-danger&quot; id=&quot;btn-morph-err&quot; data-dui-spring-press&gt;Run Probe (Error)&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-ghost&quot; data-dui-spring-press&gt;Ghost Button&lt;/button&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-solid&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-morph-ok&quot;</span> data-dui-spring-press data-dui-glow&gt;Run Probe&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-danger&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-morph-err&quot;</span> data-dui-spring-press&gt;Run Probe (Error)&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-ghost&quot;</span> data-dui-spring-press&gt;Ghost Button&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { setButtonState } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
 
-&lt;div class=&quot;dui-progress&quot; id=&quot;sync&quot; role=&quot;progressbar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;72&quot; style=&quot;--dui-progress: 0.72;&quot;&gt;
+<span class="dui-tok-keyword">const</span> probe = document.getElementById(<span class="dui-tok-string">&quot;btn-morph-ok&quot;</span>);
+probe.addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; {
+  setButtonState(probe, <span class="dui-tok-string">&quot;loading&quot;</span>);
+  setTimeout(() =&gt; setButtonState(probe, <span class="dui-tok-string">&quot;success&quot;</span>, <span class="dui-tok-string">&quot;All Healthy&quot;</span>), 950);
+  setTimeout(() =&gt; setButtonState(probe, <span class="dui-tok-string">&quot;idle&quot;</span>), 2950);
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:controls -->
+        </section>
+        <section class="dui-doc-component" id="copy" aria-labelledby="copy-heading">
+          <h2 id="copy-heading">Copy Button</h2>
+          <p class="dui-docs-desc">Button that copies text to the clipboard and morphs into a check mark.</p>
+          <div class="dui-docs-preview" aria-label="Copy Button preview">
+<button type="button" class="dui-btn dui-btn-ghost" data-dui-copy="npm install damn-ui" data-dui-spring-press>Copy Install</button>
+          </div>
+<!-- dui-code:copy -->
+        <figure class="dui-code" data-dui-code id="code-copy">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Copy Button</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-ghost&quot; data-dui-copy=&quot;npm install damn-ui&quot; data-dui-spring-press&gt;Copy Install&lt;/button&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-dui-copy</span>=<span class="dui-tok-string">&quot;npm install damn-ui&quot;</span> data-dui-spring-press&gt;Copy Install&lt;/<span class="dui-tok-tag">button</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+init(); <span class="dui-tok-comment">// binds [data-dui-copy]</span></code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:copy -->
+        </section>
+        <section class="dui-doc-component" id="progress" aria-labelledby="progress-heading">
+          <h2 id="progress-heading">Progress Bar</h2>
+          <p class="dui-docs-desc">Progress bar driven by a CSS variable, updated with setProgress().</p>
+          <div class="dui-docs-preview" aria-label="Progress Bar preview">
+<div class="dui-progress" id="demo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--dui-progress: 0.72;">
+  <div class="dui-progress-bar"></div>
+</div>
+<div class="dui-actions" style="margin-top:10px;">
+  <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="25">25%</button>
+  <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="72">72%</button>
+  <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="100">100%</button>
+</div>
+          </div>
+<!-- dui-code:progress -->
+        <figure class="dui-code" data-dui-code id="code-progress">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Progress Bar</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-progress&quot; id=&quot;demo-progress&quot; role=&quot;progressbar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;72&quot; style=&quot;--dui-progress: 0.72;&quot;&gt;
   &lt;div class=&quot;dui-progress-bar&quot;&gt;&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;dui-actions&quot;&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm&quot; id=&quot;btn-toast&quot; data-dui-spring-press&gt;Show Toast&lt;/button&gt;
-  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-solid&quot; data-dui-modal-open=&quot;demo-modal&quot; data-dui-spring-press&gt;Open Modal&lt;/button&gt;
-&lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost&quot; data-set-progress=&quot;25&quot;&gt;25%&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost&quot; data-set-progress=&quot;72&quot;&gt;72%&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost&quot; data-set-progress=&quot;100&quot;&gt;100%&lt;/button&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-progress&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;demo-progress&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;progressbar&quot;</span> <span class="dui-tok-attr">aria-valuemin</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">aria-valuemax</span>=<span class="dui-tok-string">&quot;100&quot;</span> <span class="dui-tok-attr">aria-valuenow</span>=<span class="dui-tok-string">&quot;72&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-progress: 0.72;&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-progress-bar&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;
+
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-set-progress</span>=<span class="dui-tok-string">&quot;25&quot;</span>&gt;25%&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-set-progress</span>=<span class="dui-tok-string">&quot;72&quot;</span>&gt;72%&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-set-progress</span>=<span class="dui-tok-string">&quot;100&quot;</span>&gt;100%&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { setProgress } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+<span class="dui-tok-keyword">const</span> bar = document.getElementById(<span class="dui-tok-string">&quot;demo-progress&quot;</span>);
+setProgress(bar, 100); <span class="dui-tok-comment">// 0 to 100</span>
+
+document.querySelectorAll(<span class="dui-tok-string">&quot;[data-set-progress]&quot;</span>).forEach((btn) =&gt; {
+  btn.addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; setProgress(bar, Number(btn.dataset.setProgress)));
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:progress -->
+        </section>
+        <section class="dui-doc-component" id="toast" aria-labelledby="toast-heading">
+          <h2 id="toast-heading">Toast</h2>
+          <p class="dui-docs-desc">Short notification shown with showToast(), in info, good, warn or bad tones.</p>
+          <div class="dui-docs-preview" aria-label="Toast preview">
+<div class="dui-actions">
+  <button type="button" class="dui-btn dui-btn-sm" id="btn-toast-good" data-dui-spring-press>Toast: Good</button>
+  <button type="button" class="dui-btn dui-btn-sm" id="btn-toast-bad" data-dui-spring-press>Toast: Alert</button>
+</div>
+          </div>
+<!-- dui-code:toast -->
+        <figure class="dui-code" data-dui-code id="code-toast">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Toast</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-actions&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm&quot; id=&quot;btn-toast-good&quot; data-dui-spring-press&gt;Toast: Good&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm&quot; id=&quot;btn-toast-bad&quot; data-dui-spring-press&gt;Toast: Alert&lt;/button&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-toast-good&quot;</span> data-dui-spring-press&gt;Toast: Good&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-toast-bad&quot;</span> data-dui-spring-press&gt;Toast: Alert&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { showToast } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+document.getElementById(<span class="dui-tok-string">&quot;btn-toast-good&quot;</span>).addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; {
+  showToast(<span class="dui-tok-string">&quot;All regional probes recovered&quot;</span>, { tone: <span class="dui-tok-string">&quot;good&quot;</span> }); <span class="dui-tok-comment">// info | good | warn | bad</span>
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:toast -->
+        </section>
+        <section class="dui-doc-component" id="modal" aria-labelledby="modal-heading">
+          <h2 id="modal-heading">Modal</h2>
+          <p class="dui-docs-desc">Native dialog modal with built-in focus handling and reduced-motion guards.</p>
+          <div class="dui-docs-preview" aria-label="Modal preview">
+<button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-open="demo-modal" data-dui-spring-press>Open Modal</button>
+
+<dialog class="dui-modal" id="demo-modal" aria-labelledby="modal-title">
+  <div class="dui-modal-head">
+    <h2 id="modal-title">Telemetry Snapshot</h2>
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-modal-close aria-label="Close modal">Close</button>
+  </div>
+  <div class="dui-modal-body">
+    <div class="dui-banner" data-tone="good">All focus management and reduced-motion guards are built in.</div>
+  </div>
+  <div class="dui-modal-foot">
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-close>Acknowledge</button>
+  </div>
+</dialog>
+          </div>
+<!-- dui-code:modal -->
+        <figure class="dui-code" data-dui-code id="code-modal">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Modal</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-solid&quot; data-dui-modal-open=&quot;demo-modal&quot; data-dui-spring-press&gt;Open Modal&lt;/button&gt;
 
 &lt;dialog class=&quot;dui-modal&quot; id=&quot;demo-modal&quot; aria-labelledby=&quot;modal-title&quot;&gt;
   &lt;div class=&quot;dui-modal-head&quot;&gt;
@@ -179,20 +309,7 @@
 &lt;/dialog&gt;" data-dui-spring-press>Copy</button>
           </figcaption>
           <div class="dui-code-sources">
-            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-solid&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-probe&quot;</span> data-dui-spring-press data-dui-glow&gt;Run Probe&lt;/<span class="dui-tok-tag">button</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-danger&quot;</span> data-dui-spring-press&gt;Run Probe (Error)&lt;/<span class="dui-tok-tag">button</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-dui-copy</span>=<span class="dui-tok-string">&quot;npm install damn-ui&quot;</span> data-dui-spring-press&gt;Copy Install&lt;/<span class="dui-tok-tag">button</span>&gt;
-&lt;/<span class="dui-tok-tag">div</span>&gt;
-
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-progress&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;sync&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;progressbar&quot;</span> <span class="dui-tok-attr">aria-valuemin</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">aria-valuemax</span>=<span class="dui-tok-string">&quot;100&quot;</span> <span class="dui-tok-attr">aria-valuenow</span>=<span class="dui-tok-string">&quot;72&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-progress: 0.72;&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-progress-bar&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
-&lt;/<span class="dui-tok-tag">div</span>&gt;
-
-&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-toast&quot;</span> data-dui-spring-press&gt;Show Toast&lt;/<span class="dui-tok-tag">button</span>&gt;
-  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span> <span class="dui-tok-attr">data-dui-modal-open</span>=<span class="dui-tok-string">&quot;demo-modal&quot;</span> data-dui-spring-press&gt;Open Modal&lt;/<span class="dui-tok-tag">button</span>&gt;
-&lt;/<span class="dui-tok-tag">div</span>&gt;
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span> <span class="dui-tok-attr">data-dui-modal-open</span>=<span class="dui-tok-string">&quot;demo-modal&quot;</span> data-dui-spring-press&gt;Open Modal&lt;/<span class="dui-tok-tag">button</span>&gt;
 
 &lt;<span class="dui-tok-tag">dialog</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-modal&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;demo-modal&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;modal-title&quot;</span>&gt;
   &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-modal-head&quot;</span>&gt;
@@ -206,50 +323,23 @@
     &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span> data-dui-modal-close&gt;Acknowledge&lt;/<span class="dui-tok-tag">button</span>&gt;
   &lt;/<span class="dui-tok-tag">div</span>&gt;
 &lt;/<span class="dui-tok-tag">dialog</span>&gt;</code></pre>
-            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init, setButtonState, setProgress, showToast } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
 
-init(); <span class="dui-tok-comment">// binds [data-dui-copy], [data-dui-modal-open] and [data-dui-modal-close]</span>
-
-<span class="dui-tok-keyword">const</span> probe = document.getElementById(<span class="dui-tok-string">&quot;btn-probe&quot;</span>);
-probe.addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; {
-  setButtonState(probe, <span class="dui-tok-string">&quot;loading&quot;</span>);
-  setTimeout(() =&gt; setButtonState(probe, <span class="dui-tok-string">&quot;success&quot;</span>, <span class="dui-tok-string">&quot;All Healthy&quot;</span>), 950);
-  setTimeout(() =&gt; setButtonState(probe, <span class="dui-tok-string">&quot;idle&quot;</span>), 2950);
-});
-
-setProgress(document.getElementById(<span class="dui-tok-string">&quot;sync&quot;</span>), 100); <span class="dui-tok-comment">// 0 to 100</span>
-
-document.getElementById(<span class="dui-tok-string">&quot;btn-toast&quot;</span>).addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; {
-  showToast(<span class="dui-tok-string">&quot;All regional probes recovered&quot;</span>, { tone: <span class="dui-tok-string">&quot;good&quot;</span> }); <span class="dui-tok-comment">// info | good | warn | bad</span>
-});</code></pre>
+init(); <span class="dui-tok-comment">// binds [data-dui-modal-open] and [data-dui-modal-close]</span></code></pre>
           </div>
         </figure>
-        <!-- /dui-code:controls -->
-        </div>
+        <!-- /dui-code:modal -->
+        </section>
       </div>
       <aside class="dui-toc" aria-label="On this page">
         <p class="dui-toc-title">On This Page</p>
-        <a href="#preview">Preview</a>
-        <a href="#example">Example</a>
+        <a href="#controls">Buttons</a>
+        <a href="#copy">Copy Button</a>
+        <a href="#progress">Progress Bar</a>
+        <a href="#toast">Toast</a>
+        <a href="#modal">Modal</a>
       </aside>
   </main>
-  <dialog class="dui-modal" id="demo-modal" aria-labelledby="modal-title">
-    <div class="dui-modal-head">
-      <h2 id="modal-title">Telemetry Snapshot</h2>
-      <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-modal-close aria-label="Close modal">Close</button>
-    </div>
-    <div class="dui-modal-body">
-      <p style="margin-top:0;">
-        Native <code>&lt;dialog&gt;</code> element styled with Damn UI hairline borders, blurred obsidian backdrop, and keyboard Escape handling.
-      </p>
-      <div class="dui-banner" data-tone="good">All focus management and reduced-motion guards are built in.</div>
-    </div>
-    <div class="dui-modal-foot">
-      <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-modal-close>Cancel</button>
-      <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-close>Acknowledge</button>
-    </div>
-  </dialog>
-
 
   <footer class="dui-footer">
     <div class="dui-wrap">
@@ -291,6 +381,6 @@ document.getElementById(<span class="dui-tok-string">&quot;btn-toast&quot;</span
     </div>
   </footer>
   <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
-  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+  <script src="../../demo/demo.js?v=05be032d" defer></script>
 </body>
 </html>
