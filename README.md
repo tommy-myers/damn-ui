@@ -1,4 +1,4 @@
-# Signal UI
+# Damn UI
 
 A dark, cinematic, high-contrast UI framework with aerospace condensed typography, status telemetry components, two theme presets (`outage` and `caller`), SVG liquid-glass panels, animated backgrounds, and a zero-dependency TypeScript motion engine (springs, FLIP layout, NumberFlow-style rolling digits, split-text reveals, drag-to-reorder).
 
@@ -9,24 +9,24 @@ A dark, cinematic, high-contrast UI framework with aerospace condensed typograph
 ## Installation
 
 ```bash
-npm install signal-ui
+npm install damn-ui
 ```
 
 Or load directly via static files from `dist/`:
 
 ```html
-<link rel="stylesheet" href="dist/signal-ui.min.css" />
-<script src="dist/signal-ui.iife.min.js"></script>
+<link rel="stylesheet" href="dist/damn-ui.min.css" />
+<script src="dist/damn-ui.iife.min.js"></script>
 <script>
-  SignalUI.init();
+  DamnUI.init();
 </script>
 ```
 
 ## Quick Start (ESM)
 
 ```ts
-import "signal-ui/css/min";
-import { init, setTheme, createNumberFlow, flipLayout, SPRING_PRESETS } from "signal-ui";
+import "damn-ui/css/min";
+import { init, setTheme, createNumberFlow, flipLayout, SPRING_PRESETS } from "damn-ui";
 
 init();
 setTheme("caller");
@@ -89,10 +89,10 @@ Exported in both CSS (`dist/tokens.css`) and JSON (`tokens/tokens.json`), plus `
 
 | Artifact | Raw | Gzip |
 | --- | --- | --- |
-| `dist/signal-ui.min.css` | 31.22 KB | 6.99 KB |
+| `dist/damn-ui.min.css` | 31.22 KB | 6.99 KB |
 | `dist/tokens.css` | 3.64 KB | 1.13 KB |
-| `dist/signal-ui.min.js` (ESM) | 17.87 KB | 6.16 KB |
-| `dist/signal-ui.iife.min.js` (Browser) | 18.33 KB | 6.36 KB |
+| `dist/damn-ui.min.js` (ESM) | 17.87 KB | 6.16 KB |
+| `dist/damn-ui.iife.min.js` (Browser) | 18.33 KB | 6.36 KB |
 
 ## Development
 

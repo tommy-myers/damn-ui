@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - 2026-12-31
+
+### Changed
+- Renamed repository, npm package, built dist artifacts, IIFE global (`DamnUI`), demo header/title, and documentation from `signal-ui` to `damn-ui` (keeping the `dui-` CSS prefix). Why: Thomas selected `damn-ui` as the official package and repository name.
+
 ## [0.1.0] - 2026-12-31
 
 ### Added

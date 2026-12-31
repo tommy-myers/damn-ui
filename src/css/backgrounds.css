@@ -1,4 +1,4 @@
-/* Signal UI — Animated Backgrounds (Aurora Mesh, Film Grain, Live Signal Radar) */
+/* Damn UI — Animated Backgrounds (Aurora Mesh, Film Grain, Live Signal Radar) */
 
 @keyframes dui-aurora-drift {
   0%   { transform: translate3d(-4%, -3%, 0) scale(1); }

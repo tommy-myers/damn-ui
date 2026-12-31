@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Signal UI — Dark Cinematic Component &amp; Motion Framework</title>
+  <title>Damn UI — Dark Cinematic Component &amp; Motion Framework</title>
   <meta name="description" content="Framework-agnostic dark cinematic UI system with aerospace typography, spring physics, FLIP layout transitions, NumberFlow rolling counters, liquid glass, and zero dependencies." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./dist/signal-ui.min.css" />
+  <link rel="stylesheet" href="./dist/damn-ui.min.css" />
   <style>
     .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .demo-theme-btn[aria-pressed="true"] { background: #ffffff; color: #000000; border-color: #ffffff; }
@@ -31,7 +31,7 @@
     <div class="dui-header-inner">
       <a class="dui-brand" href="#top">
         <p class="dui-brand-kicker">Open-Source Design System · v0.1.0</p>
-        <p class="dui-brand-name">Signal UI</p>
+        <p class="dui-brand-name">Damn UI</p>
       </a>
       <nav class="dui-nav" aria-label="Primary">
         <a href="#verdict" aria-current="page">Verdict</a>
@@ -369,7 +369,7 @@
             <div class="dui-actions">
               <button type="button" class="dui-btn dui-btn-solid" id="btn-morph-ok" data-dui-spring-press data-dui-glow>Run Probe (Success)</button>
               <button type="button" class="dui-btn dui-btn-danger" id="btn-morph-err" data-dui-spring-press>Run Probe (Error)</button>
-              <button type="button" class="dui-btn dui-btn-ghost" data-dui-copy="npm install signal-ui" data-dui-spring-press>Copy Install</button>
+              <button type="button" class="dui-btn dui-btn-ghost" data-dui-copy="npm install damn-ui" data-dui-spring-press>Copy Install</button>
             </div>
 
             <div>
@@ -431,7 +431,7 @@
     </div>
     <div class="dui-modal-body">
       <p style="margin-top:0;">
-        Native <code>&lt;dialog&gt;</code> element styled with Signal UI hairline borders, blurred obsidian backdrop, and keyboard Escape handling.
+        Native <code>&lt;dialog&gt;</code> element styled with Damn UI hairline borders, blurred obsidian backdrop, and keyboard Escape handling.
       </p>
       <div class="dui-banner" data-tone="good">All focus management and reduced-motion guards are built in.</div>
     </div>
@@ -445,7 +445,7 @@
     <div class="dui-wrap">
       <div class="dui-footer-cols">
         <div>
-          <h3>Signal UI</h3>
+          <h3>Damn UI</h3>
           <ul>
             <li><a href="#top">Overview</a></li>
             <li><a href="#verdict">Verdict &amp; Radar</a></li>
@@ -481,10 +481,10 @@
     </div>
   </footer>
 
-  <script src="./dist/signal-ui.iife.min.js"></script>
+  <script src="./dist/damn-ui.iife.min.js"></script>
   <script>
     (function () {
-      const ui = window.SignalUI;
+      const ui = window.DamnUI;
       const params = new URLSearchParams(window.location.search);
       const initialTheme = params.get("theme") === "caller" ? "caller" : "outage";
 

@@ -15,7 +15,7 @@ await Promise.all([
     bundle: true,
     format: "esm",
     target: ["es2022"],
-    outfile: path.join(distDir, "signal-ui.js"),
+    outfile: path.join(distDir, "damn-ui.js"),
     sourcemap: true
   }),
   esbuild.build({
@@ -24,7 +24,7 @@ await Promise.all([
     format: "esm",
     minify: true,
     target: ["es2022"],
-    outfile: path.join(distDir, "signal-ui.min.js"),
+    outfile: path.join(distDir, "damn-ui.min.js"),
     sourcemap: true
   }),
   esbuild.build({
@@ -32,16 +32,16 @@ await Promise.all([
     bundle: true,
     format: "cjs",
     target: ["es2022"],
-    outfile: path.join(distDir, "signal-ui.cjs")
+    outfile: path.join(distDir, "damn-ui.cjs")
   }),
   esbuild.build({
     entryPoints: [path.join(root, "src/index.ts")],
     bundle: true,
     format: "iife",
-    globalName: "SignalUI",
+    globalName: "DamnUI",
     minify: true,
     target: ["es2022"],
-    outfile: path.join(distDir, "signal-ui.iife.min.js")
+    outfile: path.join(distDir, "damn-ui.iife.min.js")
   })
 ]);
 
@@ -50,13 +50,13 @@ await Promise.all([
   esbuild.build({
     entryPoints: [path.join(root, "src/css/index.css")],
     bundle: true,
-    outfile: path.join(distDir, "signal-ui.css")
+    outfile: path.join(distDir, "damn-ui.css")
   }),
   esbuild.build({
     entryPoints: [path.join(root, "src/css/index.css")],
     bundle: true,
     minify: true,
-    outfile: path.join(distDir, "signal-ui.min.css")
+    outfile: path.join(distDir, "damn-ui.min.css")
   }),
   esbuild.build({
     entryPoints: [path.join(root, "src/css/tokens.css")],
@@ -71,12 +71,12 @@ execSync("npx tsc", { stdio: "inherit" });
 
 // 4. Report raw & gzip sizes
 const artifacts = [
-  "signal-ui.css",
-  "signal-ui.min.css",
+  "damn-ui.css",
+  "damn-ui.min.css",
   "tokens.css",
-  "signal-ui.js",
-  "signal-ui.min.js",
-  "signal-ui.iife.min.js"
+  "damn-ui.js",
+  "damn-ui.min.js",
+  "damn-ui.iife.min.js"
 ];
 
 console.log("\nBuild artifacts:");
