@@ -1,6 +1,6 @@
 import { prefersReducedMotion } from "./easing";
 import { ensureGlassFilter } from "./glass";
-import { bindCopyButtons, bindSortable, bindSwitches } from "./interactions";
+import { bindCopyButtons, bindMenus, bindSegmented, bindSortable, bindSwitches } from "./interactions";
 import { bindNumberFlows } from "./number-flow";
 import { observeSplitText } from "./split-text";
 import { bindSpringPress } from "./spring";
@@ -24,6 +24,8 @@ export {
   bindCopyButtons,
   setProgress,
   bindSortable,
+  bindMenus,
+  bindSegmented,
   type ButtonMorphState
 } from "./interactions";
 
@@ -421,6 +423,8 @@ export function init(root: ParentNode = document): () => void {
   const stopCopy = bindCopyButtons(root);
   const stopTabs = bindTabs(root);
   const stopModals = bindModals(root);
+  const stopMenus = bindMenus(root);
+  const stopSegmented = bindSegmented(root);
   bindNumberFlows(root);
 
   const stopSortables = Array.from(root.querySelectorAll<HTMLElement>("[data-dui-sortable]")).map((el) =>
@@ -443,6 +447,8 @@ export function init(root: ParentNode = document): () => void {
     stopCopy();
     stopTabs();
     stopModals();
+    stopMenus();
+    stopSegmented();
     stopSortables.forEach((fn) => fn());
     stopTypewriters.forEach((fn) => fn());
   };

@@ -324,6 +324,184 @@ function bindSortable(container, onReorder) {
   });
   return () => cleanups.forEach((fn) => fn());
 }
+function bindMenus(root = document) {
+  const cleanups = [];
+  const FOCUSABLE = 'a[href], button:not([disabled]), summary, input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  root.querySelectorAll("[data-dui-menu], .dui-menu").forEach((menu) => {
+    if (menu.dataset.duiMenuBound) return;
+    menu.dataset.duiMenuBound = "1";
+    const toggle = menu.querySelector(".dui-menu-toggle");
+    const panel = menu.querySelector(".dui-menu-panel");
+    if (!toggle || !panel) return;
+    const header = menu.closest(".dui-header");
+    const syncHeaderHeight = () => {
+      if (!header) return;
+      const h = Math.round(header.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty("--dui-header-h", h + "px");
+    };
+    const isOpen = () => {
+      try {
+        return panel.matches(":popover-open");
+      } catch {
+        return menu.classList.contains("is-open");
+      }
+    };
+    const closePanel = () => {
+      const p = panel;
+      if (typeof p.hidePopover === "function") {
+        try {
+          p.hidePopover();
+        } catch {
+        }
+      }
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      document.documentElement.classList.remove("dui-menu-open");
+    };
+    const onToggle = (e) => {
+      const te = e;
+      const open = te.newState === "open";
+      syncHeaderHeight();
+      menu.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      document.documentElement.classList.toggle("dui-menu-open", open);
+      if (open) {
+        panel.querySelectorAll(".dui-segmented").forEach((seg) => {
+          seg.dispatchEvent(new CustomEvent("dui:measure"));
+        });
+      } else if (panel.contains(document.activeElement)) {
+        toggle.focus();
+      }
+    };
+    const onPanelClick = (e) => {
+      const link = e.target?.closest("a[href]");
+      if (link && isOpen() && window.innerWidth <= 768) {
+        closePanel();
+      }
+    };
+    const onKeyDown = (e) => {
+      if (!isOpen() || window.innerWidth > 768) return;
+      if (e.key === "Escape") {
+        closePanel();
+        toggle.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusables = [toggle, ...Array.from(panel.querySelectorAll(FOCUSABLE))].filter(
+        (el) => el.offsetParent !== null || el === toggle
+      );
+      if (focusables.length < 2) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const onResize = () => {
+      syncHeaderHeight();
+      if (window.innerWidth > 768 && isOpen()) closePanel();
+    };
+    syncHeaderHeight();
+    panel.addEventListener("toggle", onToggle);
+    panel.addEventListener("click", onPanelClick);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize, { passive: true });
+    cleanups.push(() => {
+      panel.removeEventListener("toggle", onToggle);
+      panel.removeEventListener("click", onPanelClick);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      document.documentElement.classList.remove("dui-menu-open");
+      delete menu.dataset.duiMenuBound;
+    });
+  });
+  const dropdowns = Array.from(root.querySelectorAll("[data-dui-dropdown], .dui-dropdown"));
+  if (dropdowns.length > 0) {
+    const onDocClick = (e) => {
+      const target = e.target;
+      dropdowns.forEach((dd) => {
+        if (!dd.open) return;
+        if (target && !dd.contains(target)) {
+          dd.open = false;
+        } else if (target instanceof Element && target.closest(".dui-dropdown-panel a[href]")) {
+          dd.open = false;
+        }
+      });
+    };
+    const onDocKey = (e) => {
+      if (e.key !== "Escape") return;
+      dropdowns.forEach((dd) => {
+        if (dd.open) {
+          dd.open = false;
+          dd.querySelector("summary")?.focus();
+        }
+      });
+    };
+    document.addEventListener("click", onDocClick);
+    document.addEventListener("keydown", onDocKey);
+    cleanups.push(() => {
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onDocKey);
+    });
+  }
+  return () => cleanups.forEach((fn) => fn());
+}
+function bindSegmented(root = document) {
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-segmented], .dui-segmented").forEach((seg) => {
+    if (seg.dataset.duiSegBound) return;
+    seg.dataset.duiSegBound = "1";
+    let indicator = seg.querySelector(".dui-segmented-indicator");
+    if (!indicator) {
+      indicator = document.createElement("span");
+      indicator.className = "dui-segmented-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      seg.prepend(indicator);
+    }
+    const measure = (instant = false) => {
+      const active = seg.querySelector(
+        '.dui-segmented-btn[aria-pressed="true"], .dui-segmented-btn[aria-checked="true"], .dui-segmented-btn.is-active'
+      );
+      if (!active || active.offsetWidth === 0) return;
+      const x = active.offsetLeft - 2;
+      const w = active.offsetWidth;
+      if (instant && !seg.classList.contains("is-measuring")) seg.classList.add("is-measuring");
+      indicator.style.transform = "translate3d(" + x + "px, 0, 0) scaleX(" + w + ")";
+      if (!seg.classList.contains("is-ready")) seg.classList.add("is-ready");
+      if (instant) {
+        void indicator.offsetWidth;
+        seg.classList.remove("is-measuring");
+      }
+    };
+    const onClick = () => requestAnimationFrame(() => measure(false));
+    const onMeasure = () => requestAnimationFrame(() => measure(true));
+    const onResize = () => measure(true);
+    const mo = new MutationObserver((records) => {
+      if (records.some((r) => r.target !== seg)) measure(false);
+    });
+    mo.observe(seg, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-pressed", "aria-checked", "class"]
+    });
+    measure(true);
+    seg.addEventListener("click", onClick);
+    seg.addEventListener("dui:measure", onMeasure);
+    window.addEventListener("resize", onResize, { passive: true });
+    cleanups.push(() => {
+      mo.disconnect();
+      seg.removeEventListener("click", onClick);
+      seg.removeEventListener("dui:measure", onMeasure);
+      window.removeEventListener("resize", onResize);
+      delete seg.dataset.duiSegBound;
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
 
 // src/motion/number-flow.ts
 var NumberFlow = class {
@@ -824,6 +1002,8 @@ function init(root = document) {
   const stopCopy = bindCopyButtons(root);
   const stopTabs = bindTabs(root);
   const stopModals = bindModals(root);
+  const stopMenus = bindMenus(root);
+  const stopSegmented = bindSegmented(root);
   bindNumberFlows(root);
   const stopSortables = Array.from(root.querySelectorAll("[data-dui-sortable]")).map(
     (el) => bindSortable(el)
@@ -843,6 +1023,8 @@ function init(root = document) {
     stopCopy();
     stopTabs();
     stopModals();
+    stopMenus();
+    stopSegmented();
     stopSortables.forEach((fn) => fn());
     stopTypewriters.forEach((fn) => fn());
   };
@@ -855,8 +1037,10 @@ export {
   attachGlow,
   attachMagnetic,
   bindCopyButtons,
+  bindMenus,
   bindModals,
   bindNumberFlows,
+  bindSegmented,
   bindSortable,
   bindSpringPress,
   bindSwitches,

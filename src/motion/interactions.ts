@@ -225,3 +225,214 @@ export function bindSortable(
 
   return () => cleanups.forEach((fn) => fn());
 }
+
+/**
+ * Progressive enhancement for .dui-menu (mobile drop menu) & .dui-dropdown.
+ * Native popover and <details> work with zero JS; this adds focus trapping,
+ * body scroll lock, aria-expanded sync, Esc/outside-click close, and link-click close.
+ */
+export function bindMenus(root: ParentNode = document): () => void {
+  const cleanups: Array<() => void> = [];
+  const FOCUSABLE = 'a[href], button:not([disabled]), summary, input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  root.querySelectorAll<HTMLElement>("[data-dui-menu], .dui-menu").forEach((menu) => {
+    if (menu.dataset.duiMenuBound) return;
+    menu.dataset.duiMenuBound = "1";
+
+    const toggle = menu.querySelector<HTMLButtonElement>(".dui-menu-toggle");
+    const panel = menu.querySelector<HTMLElement>(".dui-menu-panel");
+    if (!toggle || !panel) return;
+
+    const header = menu.closest<HTMLElement>(".dui-header");
+    const syncHeaderHeight = () => {
+      if (!header) return;
+      const h = Math.round(header.getBoundingClientRect().height);
+      if (h > 0) document.documentElement.style.setProperty("--dui-header-h", h + "px");
+    };
+
+    const isOpen = () => {
+      try {
+        return panel.matches(":popover-open");
+      } catch {
+        return menu.classList.contains("is-open");
+      }
+    };
+
+    const closePanel = () => {
+      const p = panel as HTMLElement & { hidePopover?: () => void };
+      if (typeof p.hidePopover === "function") {
+        try { p.hidePopover(); } catch { /* noop */ }
+      }
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      document.documentElement.classList.remove("dui-menu-open");
+    };
+
+    const onToggle = (e: Event) => {
+      const te = e as ToggleEvent;
+      const open = te.newState === "open";
+      syncHeaderHeight();
+      menu.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      document.documentElement.classList.toggle("dui-menu-open", open);
+
+      if (open) {
+        panel.querySelectorAll<HTMLElement>(".dui-segmented").forEach((seg) => {
+          seg.dispatchEvent(new CustomEvent("dui:measure"));
+        });
+      } else if (panel.contains(document.activeElement)) {
+        toggle.focus();
+      }
+    };
+
+    const onPanelClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>("a[href]");
+      if (link && isOpen() && window.innerWidth <= 768) {
+        closePanel();
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!isOpen() || window.innerWidth > 768) return;
+      if (e.key === "Escape") {
+        closePanel();
+        toggle.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const focusables = [toggle, ...Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE))].filter(
+        (el) => el.offsetParent !== null || el === toggle
+      );
+      if (focusables.length < 2) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    const onResize = () => {
+      syncHeaderHeight();
+      if (window.innerWidth > 768 && isOpen()) closePanel();
+    };
+
+    syncHeaderHeight();
+    panel.addEventListener("toggle", onToggle);
+    panel.addEventListener("click", onPanelClick);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize, { passive: true });
+
+    cleanups.push(() => {
+      panel.removeEventListener("toggle", onToggle);
+      panel.removeEventListener("click", onPanelClick);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      document.documentElement.classList.remove("dui-menu-open");
+      delete menu.dataset.duiMenuBound;
+    });
+  });
+
+  const dropdowns = Array.from(root.querySelectorAll<HTMLDetailsElement>("[data-dui-dropdown], .dui-dropdown"));
+  if (dropdowns.length > 0) {
+    const onDocClick = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      dropdowns.forEach((dd) => {
+        if (!dd.open) return;
+        if (target && !dd.contains(target)) {
+          dd.open = false;
+        } else if (target instanceof Element && target.closest(".dui-dropdown-panel a[href]")) {
+          dd.open = false;
+        }
+      });
+    };
+
+    const onDocKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      dropdowns.forEach((dd) => {
+        if (dd.open) {
+          dd.open = false;
+          dd.querySelector<HTMLElement>("summary")?.focus();
+        }
+      });
+    };
+
+    document.addEventListener("click", onDocClick);
+    document.addEventListener("keydown", onDocKey);
+    cleanups.push(() => {
+      document.removeEventListener("click", onDocClick);
+      document.removeEventListener("keydown", onDocKey);
+    });
+  }
+
+  return () => cleanups.forEach((fn) => fn());
+}
+
+/**
+ * Sliding indicator for .dui-segmented controls.
+ * Animates only transform (translate3d + scaleX) for zero layout thrash.
+ */
+export function bindSegmented(root: ParentNode = document): () => void {
+  const cleanups: Array<() => void> = [];
+
+  root.querySelectorAll<HTMLElement>("[data-dui-segmented], .dui-segmented").forEach((seg) => {
+    if (seg.dataset.duiSegBound) return;
+    seg.dataset.duiSegBound = "1";
+
+    let indicator = seg.querySelector<HTMLElement>(".dui-segmented-indicator");
+    if (!indicator) {
+      indicator = document.createElement("span");
+      indicator.className = "dui-segmented-indicator";
+      indicator.setAttribute("aria-hidden", "true");
+      seg.prepend(indicator);
+    }
+
+    const measure = (instant = false) => {
+      const active = seg.querySelector<HTMLElement>(
+        '.dui-segmented-btn[aria-pressed="true"], .dui-segmented-btn[aria-checked="true"], .dui-segmented-btn.is-active'
+      );
+      if (!active || active.offsetWidth === 0) return;
+      const x = active.offsetLeft - 2;
+      const w = active.offsetWidth;
+      if (instant && !seg.classList.contains("is-measuring")) seg.classList.add("is-measuring");
+      indicator!.style.transform = "translate3d(" + x + "px, 0, 0) scaleX(" + w + ")";
+      if (!seg.classList.contains("is-ready")) seg.classList.add("is-ready");
+      if (instant) {
+        void indicator!.offsetWidth;
+        seg.classList.remove("is-measuring");
+      }
+    };
+
+    const onClick = () => requestAnimationFrame(() => measure(false));
+    const onMeasure = () => requestAnimationFrame(() => measure(true));
+    const onResize = () => measure(true);
+
+    const mo = new MutationObserver((records) => {
+      if (records.some((r) => r.target !== seg)) measure(false);
+    });
+    mo.observe(seg, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-pressed", "aria-checked", "class"]
+    });
+
+    measure(true);
+    seg.addEventListener("click", onClick);
+    seg.addEventListener("dui:measure", onMeasure);
+    window.addEventListener("resize", onResize, { passive: true });
+
+    cleanups.push(() => {
+      mo.disconnect();
+      seg.removeEventListener("click", onClick);
+      seg.removeEventListener("dui:measure", onMeasure);
+      window.removeEventListener("resize", onResize);
+      delete seg.dataset.duiSegBound;
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}

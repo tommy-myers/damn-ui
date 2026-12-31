@@ -12,3 +12,14 @@ export declare function setProgress(el: HTMLElement, percent: number): void;
  * Also supports keyboard ArrowUp/ArrowDown reordering when focused.
  */
 export declare function bindSortable(container: HTMLElement, onReorder?: (items: HTMLElement[]) => void): () => void;
+/**
+ * Progressive enhancement for .dui-menu (mobile drop menu) & .dui-dropdown.
+ * Native popover and <details> work with zero JS; this adds focus trapping,
+ * body scroll lock, aria-expanded sync, Esc/outside-click close, and link-click close.
+ */
+export declare function bindMenus(root?: ParentNode): () => void;
+/**
+ * Sliding indicator for .dui-segmented controls.
+ * Animates only transform (translate3d + scaleX) for zero layout thrash.
+ */
+export declare function bindSegmented(root?: ParentNode): () => void;
