@@ -321,9 +321,9 @@ docs_main = f'''        <p class="dui-kicker">Docs</p>
 &lt;script src="https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.iife.min.js" defer&gt;&lt;/script&gt;</code></pre>
         <p>Vendored files: copy <code>dist/damn-ui.min.css</code> and <code>dist/damn-ui.iife.min.js</code> into your static assets.</p>
         <h2 id="setup">Setup</h2>
-{code("setup")}
+{code("setup").replace('class="dui-code"', 'class="dui-code is-code"', 1)}
         <h2 id="themes">Themes &amp; density</h2>
-{code("themes")}
+{code("themes").replace('class="dui-code"', 'class="dui-code is-code"', 1)}
 '''
 toc = '''        <a href="#install">Install</a>
         <a href="#setup">Setup</a>
@@ -386,4 +386,13 @@ for u in urls:
     sitemap.append(f"  <url><loc>{SITE}{u}</loc></url>")
 sitemap.append("</urlset>\n")
 (ROOT / "sitemap.xml").write_text("\n".join(sitemap))
+def mark_code(path):
+    dest = ROOT / path
+    text = dest.read_text()
+    text = text.replace('class="dui-code is-code"', 'class="dui-code is-code"')
+    text = text.replace('data-dui-code-view="preview" aria-pressed="true"', 'data-dui-code-view="preview" aria-pressed="false"')
+    text = text.replace('data-dui-code-view="code" aria-pressed="false"', 'data-dui-code-view="code" aria-pressed="true"')
+    dest.write_text(text)
+
+mark_code("docs/index.html")
 print("generated", len(urls), "pages")

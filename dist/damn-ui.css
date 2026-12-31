@@ -2315,8 +2315,7 @@ html.dui-js .dui-code:not(.is-code) .dui-code-copy {
 .dui-feature-card .dui-code-block {
   max-width: 100%;
   overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre;
 }
 main.dui-wrap > .dui-section-head h1,
 .dui-wrap > .dui-section-head h1 {
