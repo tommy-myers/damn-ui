@@ -86,3 +86,17 @@ for (const file of artifacts) {
   const kb = (n) => (n / 1024).toFixed(2) + " KB";
   console.log(`  ${file.padEnd(24)} raw: ${kb(buf.length).padStart(9)}   gzip: ${kb(gz.length).padStart(8)}`);
 }
+
+// 5. Stamp content hashes onto the demo's asset links so a cached pre-release CSS/JS
+//    (Pages serves dist with max-age=14400) can never pair with newer demo HTML.
+{
+  const { createHash } = await import("node:crypto");
+  const hash = (file) => createHash("sha256").update(fs.readFileSync(path.join(distDir, file))).digest("hex").slice(0, 8);
+  const indexPath = path.join(root, "index.html");
+  const before = fs.readFileSync(indexPath, "utf8");
+  const after = before
+    .replace(/(\.{0,2}\/?dist\/damn-ui\.min\.css)(\?v=[0-9a-f]+)?/g, `$1?v=${hash("damn-ui.min.css")}`)
+    .replace(/(\.{0,2}\/?dist\/damn-ui\.iife\.min\.js)(\?v=[0-9a-f]+)?/g, `$1?v=${hash("damn-ui.iife.min.js")}`);
+  if (after !== before) fs.writeFileSync(indexPath, after);
+  console.log(`\nDemo cache-busters: css ?v=${hash("damn-ui.min.css")}, js ?v=${hash("damn-ui.iife.min.js")}`);
+}

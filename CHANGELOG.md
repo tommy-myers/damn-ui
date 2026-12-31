@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased] - 2026-12-31
 
 ### Fixed
+- Added content-hash cache-busters (`?v=<sha256[:8]>`) to the demo `index.html` stylesheet and script links, stamped automatically by `scripts/build.mjs` on every build. Why: Cloudflare Pages serves `dist/` with `max-age=14400`, so phones could keep a pre-menu CSS file for up to 4 hours while loading the new menu HTML, which made the opened mobile menu render unstyled on iOS Safari.
 - Gate `[data-dui-reveal]` hidden state on `html.dui-js [data-dui-reveal]:not(.is-visible)` and mark already-in-viewport elements visible before adding `html.dui-js` in `reveal()`. Why: prevents crawlers, no-JS clients, and slow-JS connections from seeing scroll-reveal sections stuck at `opacity: 0` (SEO and accessibility fix, zero flash/CLS).
 
 ### Added
