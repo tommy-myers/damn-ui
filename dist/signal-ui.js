@@ -1,0 +1,852 @@
+// src/motion/easing.ts
+var EASING = {
+  outExpo: "cubic-bezier(0.16, 1, 0.3, 1)",
+  outQuint: "cubic-bezier(0.22, 1, 0.36, 1)",
+  inOutQuart: "cubic-bezier(0.76, 0, 0.24, 1)",
+  springSoft: "cubic-bezier(0.34, 1.4, 0.64, 1)",
+  springSnappy: "cubic-bezier(0.25, 1.6, 0.5, 1)",
+  sharp: "cubic-bezier(0.4, 0, 0.2, 1)"
+};
+function prefersReducedMotion() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+// src/motion/glass.ts
+var FILTER_ID = "dui-liquid-glass";
+function ensureGlassFilter() {
+  if (typeof document === "undefined" || document.getElementById(FILTER_ID)) return;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;";
+  svg.innerHTML = `
+    <defs>
+      <filter id="${FILTER_ID}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="1.6" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  `;
+  document.body.appendChild(svg);
+}
+
+// src/motion/spring.ts
+var SPRING_PRESETS = {
+  snappy: { stiffness: 420, damping: 28, mass: 1 },
+  bouncy: { stiffness: 320, damping: 18, mass: 1 },
+  gentle: { stiffness: 180, damping: 24, mass: 1 },
+  stiff: { stiffness: 560, damping: 36, mass: 1 }
+};
+function solveSpring(config = {}) {
+  const k = config.stiffness ?? 360;
+  const c = config.damping ?? 24;
+  const m = Math.max(0.1, config.mass ?? 1);
+  const precision = config.precision ?? 2e-3;
+  const dt = 1 / 60;
+  const maxSteps = 240;
+  let x = 0;
+  let v = config.velocity ?? 0;
+  const values = [0];
+  for (let i = 1; i <= maxSteps; i++) {
+    const sub = dt / 2;
+    for (let s = 0; s < 2; s++) {
+      const a = (-k * (x - 1) - c * v) / m;
+      v += a * sub;
+      x += v * sub;
+    }
+    values.push(x);
+    if (Math.abs(1 - x) < precision && Math.abs(v) < precision * 10) {
+      values[values.length - 1] = 1;
+      break;
+    }
+  }
+  return { values, duration: Math.max(120, Math.round((values.length - 1) * dt * 1e3)) };
+}
+function animateSpringTransform(el, from, to = {}, config = SPRING_PRESETS.snappy) {
+  if (prefersReducedMotion() || typeof el.animate !== "function") {
+    el.style.transform = "";
+    return null;
+  }
+  const { values, duration } = solveSpring(config);
+  const fx = from.x ?? 0;
+  const fy = from.y ?? 0;
+  const fsx = from.sx ?? from.scale ?? 1;
+  const fsy = from.sy ?? from.scale ?? 1;
+  const tx = to.x ?? 0;
+  const ty = to.y ?? 0;
+  const tsx = to.sx ?? to.scale ?? 1;
+  const tsy = to.sy ?? to.scale ?? 1;
+  const frames = values.map((p) => {
+    const x = fx + (tx - fx) * p;
+    const y = fy + (ty - fy) * p;
+    const sx = fsx + (tsx - fsx) * p;
+    const sy = fsy + (tsy - fsy) * p;
+    return { transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})` };
+  });
+  return el.animate(frames, { duration, easing: "linear", fill: "none" });
+}
+function bindSpringPress(root = document) {
+  if (prefersReducedMotion()) return () => {
+  };
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-spring-press]").forEach((el) => {
+    const onDown = () => {
+      el.animate([{ transform: "scale(1)" }, { transform: "scale(0.95)" }], {
+        duration: 90,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "forwards"
+      });
+    };
+    const onUp = () => {
+      el.getAnimations().forEach((a) => a.cancel());
+      animateSpringTransform(el, { scale: 0.95 }, { scale: 1 }, SPRING_PRESETS.bouncy);
+    };
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    el.addEventListener("pointerleave", onUp);
+    cleanups.push(() => {
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+      el.removeEventListener("pointerleave", onUp);
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+
+// src/motion/flip.ts
+function captureLayout(elements) {
+  const map = /* @__PURE__ */ new Map();
+  for (const el of elements) {
+    map.set(el, el.getBoundingClientRect());
+  }
+  return map;
+}
+function playFlip(snapshot, config = SPRING_PRESETS.snappy, options = {}) {
+  if (prefersReducedMotion()) return;
+  const includeScale = options.scale ?? false;
+  for (const [el, first] of snapshot.entries()) {
+    if (!el.isConnected) continue;
+    const last = el.getBoundingClientRect();
+    const dx = first.left - last.left;
+    const dy = first.top - last.top;
+    const sx = includeScale && last.width > 0 ? first.width / last.width : 1;
+    const sy = includeScale && last.height > 0 ? first.height / last.height : 1;
+    if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) {
+      continue;
+    }
+    animateSpringTransform(el, { x: dx, y: dy, sx, sy }, { x: 0, y: 0, sx: 1, sy: 1 }, config);
+  }
+}
+function flipLayout(elements, mutate, config = SPRING_PRESETS.snappy, options = {}) {
+  const list = Array.from(elements);
+  const snap = captureLayout(list);
+  mutate();
+  playFlip(snap, config, options);
+}
+
+// src/motion/interactions.ts
+var CHECK_SVG = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M2.5 8.5L6.2 12.2L13.5 4.2"/></svg>`;
+var ERROR_SVG = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5"/></svg>`;
+var COPY_SVG = `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5"/><path d="M3 11V2.5H11.5"/></svg>`;
+function bindSwitches(root = document) {
+  const cleanups = [];
+  root.querySelectorAll('button.dui-switch[role="switch"]').forEach((sw) => {
+    if (!sw.querySelector(".dui-switch-thumb")) {
+      const thumb = document.createElement("span");
+      thumb.className = "dui-switch-thumb";
+      thumb.setAttribute("aria-hidden", "true");
+      sw.appendChild(thumb);
+    }
+    const onClick = () => {
+      const next = sw.getAttribute("aria-checked") !== "true";
+      sw.setAttribute("aria-checked", String(next));
+      sw.dispatchEvent(new CustomEvent("dui:change", { detail: { checked: next }, bubbles: true }));
+    };
+    sw.addEventListener("click", onClick);
+    cleanups.push(() => sw.removeEventListener("click", onClick));
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function setButtonState(btn, state, label) {
+  if (!btn.dataset.duiIdleHtml) {
+    btn.dataset.duiIdleHtml = btn.innerHTML;
+  }
+  btn.dataset.state = state;
+  if (state === "idle") {
+    btn.innerHTML = label ?? btn.dataset.duiIdleHtml;
+    btn.removeAttribute("aria-busy");
+    return;
+  }
+  if (state === "loading") {
+    btn.setAttribute("aria-busy", "true");
+    btn.innerHTML = `<span class="dui-btn-icon"><span class="dui-spinner"></span></span><span>${label ?? "Working..."}</span>`;
+    return;
+  }
+  btn.removeAttribute("aria-busy");
+  if (state === "success") {
+    btn.innerHTML = `<span class="dui-btn-icon">${CHECK_SVG}</span><span>${label ?? "Done"}</span>`;
+    animateSpringTransform(btn, { scale: 0.96 }, { scale: 1 }, SPRING_PRESETS.bouncy);
+  } else if (state === "error") {
+    btn.innerHTML = `<span class="dui-btn-icon">${ERROR_SVG}</span><span>${label ?? "Failed"}</span>`;
+  }
+}
+function bindCopyButtons(root = document) {
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-copy]").forEach((btn) => {
+    const initialLabel = btn.textContent?.trim() || "Copy";
+    if (!btn.querySelector(".dui-btn-icon")) {
+      btn.innerHTML = `<span class="dui-btn-icon">${COPY_SVG}</span><span>${initialLabel}</span>`;
+    }
+    let resetTimer = 0;
+    const onClick = async () => {
+      const value = btn.dataset.duiCopy ?? "";
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+        }
+        window.clearTimeout(resetTimer);
+        setButtonState(btn, "success", "Copied");
+        resetTimer = window.setTimeout(() => {
+          btn.dataset.state = "idle";
+          btn.innerHTML = `<span class="dui-btn-icon">${COPY_SVG}</span><span>${initialLabel}</span>`;
+        }, 1800);
+      } catch {
+        setButtonState(btn, "error", "Copy Failed");
+      }
+    };
+    btn.addEventListener("click", onClick);
+    cleanups.push(() => {
+      window.clearTimeout(resetTimer);
+      btn.removeEventListener("click", onClick);
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function setProgress(el, percent) {
+  const clamped = Math.max(0, Math.min(100, percent));
+  el.style.setProperty("--dui-progress", String(clamped / 100));
+  el.setAttribute("aria-valuenow", String(Math.round(clamped)));
+}
+function bindSortable(container, onReorder) {
+  const cleanups = [];
+  const getItems = () => Array.from(container.children).filter((c) => c instanceof HTMLElement);
+  const onPointerDown = (e) => {
+    if (e.button !== 0) return;
+    const target = e.target?.closest("[data-dui-sortable] > *");
+    if (!target || target.parentElement !== container) return;
+    const startY = e.clientY;
+    const startX = e.clientX;
+    let moved = false;
+    const onMove = (ev) => {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved) {
+        moved = true;
+        target.classList.add("is-dragging");
+        target.setPointerCapture(ev.pointerId);
+      }
+      target.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(1.02)`;
+      const items = getItems();
+      const draggedIdx = items.indexOf(target);
+      for (let i = 0; i < items.length; i++) {
+        const sibling = items[i];
+        if (sibling === target) continue;
+        const rect = sibling.getBoundingClientRect();
+        const midX = rect.left + rect.width / 2;
+        const midY = rect.top + rect.height / 2;
+        const over = ev.clientX >= rect.left && ev.clientX <= rect.right && ev.clientY >= rect.top && ev.clientY <= rect.bottom;
+        if (over) {
+          const snap = captureLayout(items.filter((el) => el !== target));
+          if (draggedIdx < i) {
+            container.insertBefore(target, sibling.nextSibling);
+          } else if (draggedIdx > i || ev.clientY < midY || ev.clientX < midX) {
+            container.insertBefore(target, sibling);
+          }
+          playFlip(snap, SPRING_PRESETS.snappy);
+          break;
+        }
+      }
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      if (!moved) return;
+      target.classList.remove("is-dragging");
+      const currentTransform = target.style.transform;
+      target.style.transform = "";
+      if (!prefersReducedMotion() && currentTransform) {
+        const match = /translate3d\(([\d.-]+)px,\s*([\d.-]+)px/.exec(currentTransform);
+        const fx = match ? Number(match[1]) * 0.25 : 0;
+        const fy = match ? Number(match[2]) * 0.25 : 0;
+        animateSpringTransform(target, { x: fx, y: fy, scale: 1.02 }, { x: 0, y: 0, scale: 1 }, SPRING_PRESETS.bouncy);
+      }
+      onReorder?.(getItems());
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  };
+  const onKeyDown = (e) => {
+    const item = e.target?.closest("[data-dui-sortable] > *");
+    if (!item || item.parentElement !== container) return;
+    const items = getItems();
+    const idx = items.indexOf(item);
+    if ((e.key === "ArrowUp" || e.key === "ArrowLeft") && idx > 0) {
+      e.preventDefault();
+      const snap = captureLayout(items);
+      container.insertBefore(item, items[idx - 1]);
+      playFlip(snap, SPRING_PRESETS.snappy);
+      item.focus();
+      onReorder?.(getItems());
+    } else if ((e.key === "ArrowDown" || e.key === "ArrowRight") && idx < items.length - 1) {
+      e.preventDefault();
+      const snap = captureLayout(items);
+      container.insertBefore(items[idx + 1], item);
+      playFlip(snap, SPRING_PRESETS.snappy);
+      item.focus();
+      onReorder?.(getItems());
+    }
+  };
+  container.addEventListener("pointerdown", onPointerDown);
+  container.addEventListener("keydown", onKeyDown);
+  cleanups.push(() => {
+    container.removeEventListener("pointerdown", onPointerDown);
+    container.removeEventListener("keydown", onKeyDown);
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+
+// src/motion/number-flow.ts
+var NumberFlow = class {
+  el;
+  fmt;
+  prefix;
+  suffix;
+  currentValue;
+  constructor(el, initialValue, options = {}) {
+    this.el = el;
+    const decimals = options.decimals ?? Number(el.dataset.duiDecimals ?? (String(initialValue).includes(".") ? 1 : 0));
+    this.prefix = options.prefix ?? el.dataset.duiPrefix ?? "";
+    this.suffix = options.suffix ?? el.dataset.duiSuffix ?? "";
+    this.fmt = new Intl.NumberFormat(options.locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+    this.currentValue = initialValue;
+    this.el.classList.add("dui-nf");
+    this.render(initialValue, true);
+  }
+  get value() {
+    return this.currentValue;
+  }
+  update(nextValue) {
+    this.currentValue = nextValue;
+    this.render(nextValue, false);
+  }
+  render(val, instant) {
+    const formatted = `${this.prefix}${this.fmt.format(val)}${this.suffix}`;
+    this.el.setAttribute("aria-label", formatted);
+    if (prefersReducedMotion()) {
+      this.el.textContent = formatted;
+      return;
+    }
+    const chars = Array.from(formatted);
+    const existing = Array.from(this.el.children);
+    const sameShape = existing.length === chars.length && chars.every((ch, i) => {
+      const isDigit = ch >= "0" && ch <= "9";
+      return isDigit ? existing[i].classList.contains("dui-nf-slot") : existing[i].classList.contains("dui-nf-symbol");
+    });
+    if (!sameShape) {
+      this.el.innerHTML = "";
+      for (const ch of chars) {
+        if (ch >= "0" && ch <= "9") {
+          const slot = document.createElement("span");
+          slot.className = "dui-nf-slot";
+          slot.setAttribute("aria-hidden", "true");
+          const reel = document.createElement("span");
+          reel.className = "dui-nf-reel";
+          for (let d = 0; d <= 9; d++) {
+            const cell = document.createElement("span");
+            cell.className = "dui-nf-digit";
+            cell.textContent = String(d);
+            reel.appendChild(cell);
+          }
+          const digit = Number(ch);
+          reel.style.transform = instant ? `translate3d(0, -${digit * 10}%, 0)` : "translate3d(0, 0%, 0)";
+          slot.appendChild(reel);
+          this.el.appendChild(slot);
+          if (!instant) {
+            requestAnimationFrame(() => {
+              reel.style.transform = `translate3d(0, -${digit * 10}%, 0)`;
+            });
+          }
+        } else {
+          const sym = document.createElement("span");
+          sym.className = "dui-nf-symbol";
+          sym.setAttribute("aria-hidden", "true");
+          sym.textContent = ch;
+          this.el.appendChild(sym);
+        }
+      }
+      return;
+    }
+    chars.forEach((ch, i) => {
+      const node = existing[i];
+      if (ch >= "0" && ch <= "9") {
+        const reel = node.firstElementChild;
+        if (reel) {
+          reel.style.transform = `translate3d(0, -${Number(ch) * 10}%, 0)`;
+        }
+      } else {
+        node.textContent = ch;
+      }
+    });
+  }
+};
+function createNumberFlow(el, initialValue, options = {}) {
+  const val = initialValue ?? Number(el.dataset.duiNumberFlow ?? el.textContent?.replace(/[^0-9.-]/g, "") ?? 0);
+  return new NumberFlow(el, Number.isFinite(val) ? val : 0, options);
+}
+function bindNumberFlows(root = document) {
+  const instances = /* @__PURE__ */ new Map();
+  root.querySelectorAll("[data-dui-number-flow]").forEach((el) => {
+    instances.set(el, createNumberFlow(el));
+  });
+  return instances;
+}
+
+// src/motion/split-text.ts
+function splitText(el, options = {}) {
+  const original = el.dataset.duiSplitSource ?? el.textContent ?? "";
+  el.dataset.duiSplitSource = original;
+  el.setAttribute("aria-label", original.trim());
+  if (prefersReducedMotion() || typeof el.animate !== "function") {
+    el.textContent = original;
+    return;
+  }
+  const mode = options.mode ?? (el.dataset.duiSplit === "words" ? "words" : "chars");
+  const staggerMs = options.staggerMs ?? (mode === "words" ? 65 : 26);
+  const durationMs = options.durationMs ?? 560;
+  const blurPx = options.blurPx ?? 8;
+  const units = mode === "words" ? original.split(/(\s+)/) : Array.from(original);
+  el.innerHTML = "";
+  let animIndex = 0;
+  for (const unit of units) {
+    if (!unit) continue;
+    const span = document.createElement("span");
+    span.className = "dui-split-unit";
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = unit;
+    el.appendChild(span);
+    if (unit.trim().length > 0) {
+      span.animate(
+        [
+          { opacity: 0, transform: "translate3d(0, 0.42em, 0)", filter: `blur(${blurPx}px)` },
+          { opacity: 1, transform: "translate3d(0, 0, 0)", filter: "blur(0px)" }
+        ],
+        {
+          duration: durationMs,
+          delay: animIndex * staggerMs,
+          easing: EASING.outExpo,
+          fill: "both"
+        }
+      );
+      animIndex += 1;
+    }
+  }
+}
+function observeSplitText(root = document) {
+  const els = Array.from(root.querySelectorAll("[data-dui-split]"));
+  if (!els.length) return () => {
+  };
+  if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    els.forEach((el) => splitText(el));
+    return () => {
+    };
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+          splitText(entry.target);
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.15 }
+  );
+  els.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+
+// src/motion/index.ts
+var DEFAULT_SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#+-";
+function setTheme(theme, target = document.documentElement) {
+  const apply = () => target.setAttribute("data-theme", theme);
+  if (!prefersReducedMotion() && typeof document !== "undefined" && "startViewTransition" in document) {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
+}
+function setDensity(mode, target = document.documentElement) {
+  if (mode === "default") {
+    target.removeAttribute("data-density");
+  } else {
+    target.setAttribute("data-density", mode);
+  }
+}
+function stagger(root = document, stepMs = 70) {
+  const reduced = prefersReducedMotion();
+  root.querySelectorAll("[data-dui-stagger]").forEach((container) => {
+    const customStep = Number(container.dataset.duiStagger) || stepMs;
+    Array.from(container.children).forEach((child, idx) => {
+      if (child instanceof HTMLElement) {
+        child.style.setProperty("--dui-delay", reduced ? "0ms" : `${idx * customStep}ms`);
+      }
+    });
+  });
+}
+function reveal(root = document, options = {}) {
+  const elements = Array.from(root.querySelectorAll("[data-dui-reveal]"));
+  if (!elements.length) return () => {
+  };
+  if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    return () => {
+    };
+  }
+  const { rootMargin = "0px 0px -8% 0px", threshold = 0.08, once = true } = options;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          if (once) io.unobserve(entry.target);
+        } else if (!once) {
+          entry.target.classList.remove("is-visible");
+        }
+      }
+    },
+    { rootMargin, threshold }
+  );
+  elements.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+function countUp(el, targetValue, options = {}) {
+  const raw = targetValue ?? Number(el.dataset.duiCount ?? el.textContent?.replace(/[^0-9.-]/g, "") ?? 0);
+  if (!Number.isFinite(raw)) return;
+  const decimals = options.decimals ?? Number(el.dataset.duiDecimals ?? (String(raw).includes(".") ? 1 : 0));
+  const prefix = options.prefix ?? el.dataset.duiPrefix ?? "";
+  const suffix = options.suffix ?? el.dataset.duiSuffix ?? "";
+  const duration = options.duration ?? (Number(el.dataset.duiDuration) || 950);
+  const fmt = new Intl.NumberFormat(options.locale, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals
+  });
+  if (prefersReducedMotion() || duration <= 0) {
+    el.textContent = `${prefix}${fmt.format(raw)}${suffix}`;
+    return;
+  }
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = `${prefix}${fmt.format(raw * eased)}${suffix}`;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function observeCounters(root = document) {
+  const els = Array.from(root.querySelectorAll("[data-dui-count]"));
+  if (!els.length) return () => {
+  };
+  if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    els.forEach((el) => countUp(el));
+    return () => {
+    };
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+          countUp(entry.target);
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.2 }
+  );
+  els.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+function transitionSection(el) {
+  if (prefersReducedMotion()) return;
+  el.classList.remove("dui-transition-in");
+  void el.offsetWidth;
+  el.classList.add("dui-transition-in");
+}
+function attachMagnetic(root = document, options = {}) {
+  if (prefersReducedMotion()) return () => {
+  };
+  const strength = options.strength ?? 0.2;
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-magnetic]").forEach((el) => {
+    const onMove = (e) => {
+      if (e.pointerType === "touch") return;
+      const rect = el.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    };
+    const onLeave = () => {
+      el.style.transform = "";
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    cleanups.push(() => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      el.style.transform = "";
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function attachGlow(root = document) {
+  if (prefersReducedMotion()) return () => {
+  };
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-glow]").forEach((el) => {
+    const onMove = (e) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    };
+    el.addEventListener("pointermove", onMove);
+    cleanups.push(() => el.removeEventListener("pointermove", onMove));
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function scrambleText(el, finalText, options = {}) {
+  const target = finalText ?? el.dataset.duiScrambleText ?? el.textContent ?? "";
+  el.dataset.duiScrambleText = target;
+  if (prefersReducedMotion()) {
+    el.textContent = target;
+    return;
+  }
+  const duration = options.duration ?? 680;
+  const chars = options.chars ?? DEFAULT_SCRAMBLE_CHARS;
+  const start = performance.now();
+  const frame = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const revealed = Math.floor(progress * target.length);
+    let out = "";
+    for (let i = 0; i < target.length; i++) {
+      const ch = target[i];
+      if (i < revealed || ch === " " || ch === "\n") {
+        out += ch;
+      } else {
+        out += chars[Math.random() * chars.length | 0];
+      }
+    }
+    el.textContent = out;
+    if (progress < 1) requestAnimationFrame(frame);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(frame);
+}
+function typewriter(el, finalText, options = {}) {
+  const target = finalText ?? el.dataset.duiTypewriterText ?? el.textContent ?? "";
+  el.dataset.duiTypewriterText = target;
+  if (prefersReducedMotion()) {
+    el.textContent = target;
+    el.classList.remove("dui-caret");
+    return () => {
+    };
+  }
+  const speed = options.speed ?? 32;
+  const useCaret = options.caret ?? true;
+  if (useCaret) el.classList.add("dui-caret");
+  let index = 0;
+  el.textContent = "";
+  const timer = window.setInterval(() => {
+    index += 1;
+    el.textContent = target.slice(0, index);
+    if (index >= target.length) window.clearInterval(timer);
+  }, speed);
+  return () => window.clearInterval(timer);
+}
+function showToast(message, options = {}) {
+  const { tone = "info", duration = 4200 } = options;
+  let stack = document.querySelector(".dui-toast-stack");
+  if (!stack) {
+    stack = document.createElement("div");
+    stack.className = "dui-toast-stack";
+    stack.setAttribute("aria-live", "polite");
+    document.body.appendChild(stack);
+  }
+  const toast = document.createElement("div");
+  toast.className = "dui-toast";
+  toast.dataset.tone = tone;
+  toast.setAttribute("role", "status");
+  const span = document.createElement("span");
+  span.textContent = message;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "dui-toast-close";
+  close.setAttribute("aria-label", "Dismiss notification");
+  close.textContent = "\xD7";
+  close.addEventListener("click", () => toast.remove());
+  toast.append(span, close);
+  stack.appendChild(toast);
+  if (duration > 0) window.setTimeout(() => toast.remove(), duration);
+  return toast;
+}
+function bindTabs(root = document) {
+  const cleanups = [];
+  root.querySelectorAll('[role="tablist"]').forEach((tablist) => {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const activate = (tab) => {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", String(selected));
+        t.tabIndex = selected ? 0 : -1;
+        const panelId = t.getAttribute("aria-controls");
+        if (panelId) {
+          const panel = document.getElementById(panelId);
+          if (panel) {
+            panel.hidden = !selected;
+            if (selected) transitionSection(panel);
+          }
+        }
+      });
+    };
+    tabs.forEach((tab, idx) => {
+      const onClick = () => activate(tab);
+      const onKey = (e) => {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = tabs[(idx + 1) % tabs.length];
+          activate(next);
+          next.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          activate(prev);
+          prev.focus();
+        }
+      };
+      tab.addEventListener("click", onClick);
+      tab.addEventListener("keydown", onKey);
+      cleanups.push(() => {
+        tab.removeEventListener("click", onClick);
+        tab.removeEventListener("keydown", onKey);
+      });
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function bindModals(root = document) {
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-modal-open]").forEach((btn) => {
+    const onClick = () => {
+      const id = btn.dataset.duiModalOpen;
+      const dialog = id ? document.getElementById(id) : null;
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    };
+    btn.addEventListener("click", onClick);
+    cleanups.push(() => btn.removeEventListener("click", onClick));
+  });
+  root.querySelectorAll("[data-dui-modal-close]").forEach((btn) => {
+    const onClick = () => {
+      const dialog = btn.closest("dialog");
+      if (dialog instanceof HTMLDialogElement) dialog.close();
+    };
+    btn.addEventListener("click", onClick);
+    cleanups.push(() => btn.removeEventListener("click", onClick));
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function init(root = document) {
+  ensureGlassFilter();
+  stagger(root);
+  const stopReveal = reveal(root);
+  const stopCounters = observeCounters(root);
+  const stopSplit = observeSplitText(root);
+  const stopMagnetic = attachMagnetic(root);
+  const stopGlow = attachGlow(root);
+  const stopSpringPress = bindSpringPress(root);
+  const stopSwitches = bindSwitches(root);
+  const stopCopy = bindCopyButtons(root);
+  const stopTabs = bindTabs(root);
+  const stopModals = bindModals(root);
+  bindNumberFlows(root);
+  const stopSortables = Array.from(root.querySelectorAll("[data-dui-sortable]")).map(
+    (el) => bindSortable(el)
+  );
+  root.querySelectorAll("[data-dui-scramble]").forEach((el) => scrambleText(el));
+  const stopTypewriters = Array.from(root.querySelectorAll("[data-dui-typewriter]")).map(
+    (el) => typewriter(el)
+  );
+  return () => {
+    stopReveal();
+    stopCounters();
+    stopSplit();
+    stopMagnetic();
+    stopGlow();
+    stopSpringPress();
+    stopSwitches();
+    stopCopy();
+    stopTabs();
+    stopModals();
+    stopSortables.forEach((fn) => fn());
+    stopTypewriters.forEach((fn) => fn());
+  };
+}
+export {
+  EASING,
+  NumberFlow,
+  SPRING_PRESETS,
+  animateSpringTransform,
+  attachGlow,
+  attachMagnetic,
+  bindCopyButtons,
+  bindModals,
+  bindNumberFlows,
+  bindSortable,
+  bindSpringPress,
+  bindSwitches,
+  bindTabs,
+  captureLayout,
+  countUp,
+  createNumberFlow,
+  ensureGlassFilter,
+  flipLayout,
+  init,
+  observeCounters,
+  observeSplitText,
+  playFlip,
+  prefersReducedMotion,
+  reveal,
+  scrambleText,
+  setButtonState,
+  setDensity,
+  setProgress,
+  setTheme,
+  showToast,
+  solveSpring,
+  splitText,
+  stagger,
+  transitionSection,
+  typewriter
+};
+//# sourceMappingURL=signal-ui.js.map

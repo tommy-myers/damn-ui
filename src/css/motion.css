@@ -1,0 +1,361 @@
+/* Signal UI — Motion & Reduced-Motion Layer */
+
+@keyframes dui-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes dui-radar {
+  0% { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes dui-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dui-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes dui-section-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes dui-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* 1. Live Status Pulse */
+.dui-stamp[data-live="true"]::before,
+.dui-stamp[data-status="down"]::before,
+.dui-stamp[data-status="scam"]::before {
+  animation: dui-pulse 2.2s ease-in-out infinite;
+}
+
+.dui-pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.dui-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  animation: dui-radar 2s var(--dui-ease-out) infinite;
+}
+
+/* 2. Scroll Reveal & Stagger */
+[data-dui-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dui-dur-slow) var(--dui-ease-out),
+    transform var(--dui-dur-slow) var(--dui-ease-out);
+  transition-delay: var(--dui-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-dui-reveal="fade"] {
+  transform: none;
+}
+
+[data-dui-reveal="slide-left"] {
+  transform: translateX(24px);
+}
+
+[data-dui-reveal="scale"] {
+  transform: scale(0.96);
+}
+
+[data-dui-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* 3. Shimmer Skeletons */
+.dui-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: dui-shimmer 1.7s linear infinite;
+}
+
+.dui-skeleton-line {
+  height: 14px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.dui-skeleton-line.is-short { width: 42%; }
+.dui-skeleton-line.is-medium { width: 72%; }
+.dui-skeleton-title { height: 28px; width: 58%; margin-bottom: 14px; }
+.dui-skeleton-card { min-height: 140px; border: var(--dui-border) solid var(--dui-line); padding: 18px; }
+
+/* 4. Smooth Section / Modal / Toast Transitions */
+.dui-transition-in {
+  animation: dui-section-in var(--dui-dur-base) var(--dui-ease-out) both;
+}
+
+.dui-modal[open] {
+  animation: dui-section-in 240ms var(--dui-ease-out) both;
+}
+
+.dui-toast {
+  animation: dui-section-in 220ms var(--dui-ease-out) both;
+}
+
+/* 5. Cursor Hover Glow (driven by --mx / --my from motion module) */
+[data-dui-glow] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-dui-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    var(--dui-glow-color),
+    transparent 70%
+  );
+  transition: opacity var(--dui-dur-fast) ease;
+}
+
+[data-dui-glow]:hover::after {
+  opacity: 1;
+}
+
+/* 6. Typewriter Caret */
+.dui-caret::after {
+  content: "_";
+  margin-left: 2px;
+  color: var(--dui-accent);
+  animation: dui-caret 0.9s steps(1) infinite;
+}
+
+/* 7. Strict Reduced-Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-dui-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .dui-skeleton {
+    animation: none !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+  }
+}
+
+
+/* 8. Split-Text Characters / Words */
+.dui-split-unit {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* 9. NumberFlow Per-Digit Rolling Counters */
+.dui-nf {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.dui-nf-slot {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.dui-nf-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 620ms var(--dui-ease-out-expo);
+}
+
+.dui-nf-digit {
+  display: block;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}
+
+.dui-nf-symbol {
+  display: inline-block;
+  line-height: 1em;
+}
+
+/* 10. Bouncy Switch */
+.dui-switch {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 56px;
+  height: 30px;
+  padding: 3px;
+  background: var(--dui-surface-elevated);
+  border: var(--dui-border) solid var(--dui-line-strong);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background var(--dui-dur-fast) ease, border-color var(--dui-dur-fast) ease;
+}
+
+.dui-switch-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--dui-ink);
+  transform: translate3d(0, 0, 0);
+  transition: transform 420ms var(--dui-ease-spring-snappy), background var(--dui-dur-fast) ease;
+}
+
+.dui-switch[aria-checked="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--dui-accent);
+}
+
+.dui-switch[aria-checked="true"] .dui-switch-thumb {
+  background: var(--dui-accent);
+  transform: translate3d(26px, 0, 0);
+}
+
+.dui-switch:active .dui-switch-thumb {
+  transform: scaleX(1.18);
+}
+
+.dui-switch[aria-checked="true"]:active .dui-switch-thumb {
+  transform: translate3d(22px, 0, 0) scaleX(1.18);
+}
+
+/* 11. Stateful Morphing Button (idle -> loading -> success -> error) */
+@keyframes dui-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dui-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  22% { transform: translate3d(-5px, 0, 0); }
+  48% { transform: translate3d(5px, 0, 0); }
+  74% { transform: translate3d(-3px, 0, 0); }
+}
+
+.dui-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.dui-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: dui-spin 650ms linear infinite;
+}
+
+.dui-btn[data-state="loading"] {
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.dui-btn[data-state="success"] {
+  border-color: var(--dui-green);
+  background: var(--dui-green);
+  color: #000000;
+}
+
+.dui-btn[data-state="error"] {
+  border-color: var(--dui-red);
+  background: var(--dui-red);
+  color: #000000;
+  animation: dui-shake 360ms var(--dui-ease-out-quint);
+}
+
+/* 12. Progress Bar */
+.dui-progress {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--dui-line);
+  overflow: hidden;
+}
+
+.dui-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--dui-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--dui-progress, 0));
+  transition: transform 540ms var(--dui-ease-out-expo);
+  box-shadow: 0 0 14px var(--dui-accent);
+}
+
+.dui-progress[data-status="up"] .dui-progress-bar { background: var(--dui-green); box-shadow: 0 0 14px var(--dui-green); }
+.dui-progress[data-status="down"] .dui-progress-bar { background: var(--dui-red); box-shadow: 0 0 14px var(--dui-red); }
+
+/* 13. Drag-to-Reorder Sortable Cards */
+[data-dui-sortable] > * {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+[data-dui-sortable] > .is-dragging {
+  cursor: grabbing;
+  z-index: 30;
+  border-color: var(--dui-accent);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--dui-accent);
+  opacity: 0.96;
+}
+
+[data-dui-sortable] > .is-drag-placeholder {
+  opacity: 0.25;
+  border-style: dashed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dui-nf-reel,
+  .dui-switch-thumb,
+  .dui-progress-bar {
+    transition: none !important;
+  }
+  .dui-spinner {
+    animation: none !important;
+  }
+}

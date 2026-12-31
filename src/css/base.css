@@ -1,0 +1,146 @@
+/* Signal UI — Base & Layout Primitives */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--dui-bg);
+  color: var(--dui-ink);
+  font-family: var(--dui-sans);
+  font-size: var(--dui-text-base);
+  line-height: var(--dui-leading-base);
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dui-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+  letter-spacing: 0.04em;
+}
+
+code, kbd, pre, .dui-mono {
+  font-family: var(--dui-mono);
+}
+
+code {
+  font-size: 0.88em;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 2px 5px;
+}
+
+.dui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dui-skip {
+  position: absolute;
+  left: 16px;
+  top: -56px;
+  background: #ffffff;
+  color: #000000;
+  padding: 10px 14px;
+  z-index: 50;
+  font-family: var(--dui-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.dui-skip:focus {
+  top: 12px;
+}
+
+.dui-wrap {
+  width: min(var(--dui-container), calc(100% - var(--dui-gutter) * 2));
+  margin: 0 auto;
+}
+
+.dui-kicker,
+.dui-meta,
+.dui-crumb {
+  font-family: var(--dui-display);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--dui-muted);
+}
+
+.dui-kicker {
+  margin: 0 0 14px;
+}
+
+.dui-lede {
+  max-width: 40rem;
+  font-size: 1.14rem;
+  color: var(--dui-ink-secondary);
+  margin: 0 0 28px;
+}
+
+.dui-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: var(--dui-space-12) 0 var(--dui-space-4);
+}
+
+.dui-section-head h2 {
+  font-family: var(--dui-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 0.94;
+  margin: 0;
+}
+
+.dui-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.dui-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}

@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [0.1.0] - 2026-12-31
+
+### Added
+- Initial release of `signal-ui`, a framework-agnostic dark cinematic UI framework with zero runtime dependencies. Why: provide a reusable open-source design system and native WAAPI motion engine without coupling to any specific application.
+- Design tokens in CSS (`src/css/tokens.css`) and JSON (`tokens/tokens.json`) with custom cubic-bezier easing presets, spring presets, two generic theme presets (`outage` and `caller`), and a high-legibility `comfort` density mode.
+- Core CSS component library (`src/css/components.css`), animated backgrounds (`src/css/backgrounds.css`: aurora mesh, SVG film grain, live signal radar sweep), and liquid-glass panels (`src/css/glass.css`: SVG `feDisplacementMap` edge refraction with `backdrop-filter` fallback).
+- Zero-dependency TypeScript motion engine (`src/motion/`): damped spring physics solver (`stiffness`, `damping`, `mass`), FLIP layout transitions, NumberFlow-style per-digit rolling counters, letter/word split-text blur reveals, drag-to-reorder cards with spring settle, bouncy ARIA switches, loading→success→error morphing buttons, copy-to-clipboard check morph, progress bar, scroll reveal, stagger, magnetic/glow hover, scramble/typewriter headings, and strict `prefers-reduced-motion` compliance.
+- Static interactive demo and documentation page (`index.html`) showcasing all components, glass panels, backgrounds, and animations in both theme presets.

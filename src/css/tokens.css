@@ -1,0 +1,111 @@
+/* Signal UI — Design Tokens, Easing Curves & Theme Presets */
+
+@font-face { font-family: "BC Fallback Arial"; src: local("Arial"), local("Helvetica"); size-adjust: 68%; ascent-override: 147%; descent-override: 29%; line-gap-override: 0%; }
+@font-face { font-family: "BC Fallback Roboto"; src: local("Roboto"); size-adjust: 73%; ascent-override: 137%; descent-override: 27%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Fallback Arial"; src: local("Arial"), local("Helvetica"); size-adjust: 96.5%; ascent-override: 104%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: "Barlow Fallback Roboto"; src: local("Roboto"); size-adjust: 97%; ascent-override: 103%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: "IBM Plex Mono Fallback"; src: local("Courier New"), local("Menlo"), local("Roboto Mono"); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
+
+:root,
+[data-theme="outage"] {
+  --dui-bg: #000000;
+  --dui-surface: #070707;
+  --dui-surface-elevated: #0d0d0d;
+  --dui-surface-hover: #111111;
+  --dui-ink: #f4f4f4;
+  --dui-ink-secondary: #dedede;
+  --dui-muted: #a7a7a7;
+  --dui-line: rgba(255, 255, 255, 0.14);
+  --dui-line-strong: rgba(255, 255, 255, 0.55);
+  --dui-focus: #ffffff;
+
+  --dui-green: #7dffa1;
+  --dui-amber: #ffc14d;
+  --dui-orange: #ff9a4a;
+  --dui-red: #ff5b45;
+  --dui-blue: #8eb6ff;
+
+  --dui-status-up: var(--dui-green);
+  --dui-status-safe: var(--dui-green);
+  --dui-status-degraded: var(--dui-amber);
+  --dui-status-caution: var(--dui-amber);
+  --dui-status-possible: var(--dui-orange);
+  --dui-status-elevated: var(--dui-orange);
+  --dui-status-down: var(--dui-red);
+  --dui-status-scam: var(--dui-red);
+  --dui-status-info: var(--dui-blue);
+  --dui-status-unknown: var(--dui-muted);
+
+  --dui-flash-good: #d8ffe4;
+  --dui-flash-warn: #ffe9b8;
+  --dui-flash-bad: #ffd0c8;
+
+  --dui-display: "Barlow Condensed", "BC Fallback Arial", "BC Fallback Roboto", "Arial Narrow", Impact, sans-serif;
+  --dui-sans: "Barlow", "Barlow Fallback Arial", "Barlow Fallback Roboto", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --dui-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, Menlo, Consolas, monospace;
+  --dui-text-base: 1.05rem;
+  --dui-leading-base: 1.55;
+
+  --dui-space-1: 4px;
+  --dui-space-2: 8px;
+  --dui-space-3: 12px;
+  --dui-space-4: 16px;
+  --dui-space-5: 22px;
+  --dui-space-6: 28px;
+  --dui-space-8: 40px;
+  --dui-space-10: 64px;
+  --dui-space-12: 92px;
+  --dui-container: 1120px;
+  --dui-gutter: 24px;
+  --dui-radius: 0px;
+  --dui-border: 1px;
+  --dui-severity-bar: 3px;
+
+  /* Motion durations & custom cubic-bezier easing presets */
+  --dui-dur-fast: 180ms;
+  --dui-dur-base: 320ms;
+  --dui-dur-slow: 720ms;
+  --dui-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dui-ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --dui-ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --dui-ease-spring-soft: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dui-ease-spring-snappy: cubic-bezier(0.25, 1.6, 0.5, 1);
+  --dui-ease-sharp: cubic-bezier(0.4, 0, 0.2, 1);
+  --dui-ease-out: var(--dui-ease-out-quint);
+  --dui-ease-std: var(--dui-ease-sharp);
+
+  /* Preset: Outage / Telemetry */
+  --dui-accent: var(--dui-blue);
+  --dui-hero-glow-1: rgba(142, 182, 255, 0.26);
+  --dui-hero-glow-2: rgba(125, 255, 161, 0.12);
+  --dui-aurora-a: rgba(142, 182, 255, 0.22);
+  --dui-aurora-b: rgba(90, 140, 255, 0.14);
+  --dui-aurora-c: rgba(125, 255, 161, 0.10);
+  --dui-radar-color: rgba(142, 182, 255, 0.22);
+  --dui-grid-size: 88px;
+  --dui-grid-line: rgba(255, 255, 255, 0.05);
+  --dui-glow-color: rgba(142, 182, 255, 0.18);
+
+  color-scheme: dark;
+}
+
+[data-theme="caller"] {
+  --dui-accent: var(--dui-orange);
+  --dui-hero-glow-1: rgba(255, 154, 74, 0.24);
+  --dui-hero-glow-2: rgba(255, 91, 69, 0.18);
+  --dui-aurora-a: rgba(255, 154, 74, 0.22);
+  --dui-aurora-b: rgba(255, 91, 69, 0.16);
+  --dui-aurora-c: rgba(255, 193, 77, 0.10);
+  --dui-radar-color: rgba(255, 154, 74, 0.24);
+  --dui-grid-size: 64px;
+  --dui-grid-line: rgba(255, 154, 74, 0.06);
+  --dui-glow-color: rgba(255, 154, 74, 0.18);
+}
+
+[data-density="comfort"] {
+  --dui-text-base: 1.22rem;
+  --dui-leading-base: 1.48;
+  --dui-line: rgba(255, 255, 255, 0.32);
+  --dui-border: 2px;
+  --dui-severity-bar: 5px;
+}

@@ -1,0 +1,58 @@
+{
+  "name": "signal-ui",
+  "version": "0.1.0",
+  "description": "Dark, cinematic, high-contrast UI framework with aerospace typography, status telemetry components, and a zero-dependency motion module.",
+  "license": "MIT",
+  "author": "Thomas Myers",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/signal-ui.cjs",
+  "module": "./dist/signal-ui.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/signal-ui.js",
+      "require": "./dist/signal-ui.cjs"
+    },
+    "./css": "./dist/signal-ui.css",
+    "./css/min": "./dist/signal-ui.min.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "import": "./dist/signal-ui.js",
+      "require": "./dist/signal-ui.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "src/css",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "ui",
+    "css",
+    "design-system",
+    "dark-theme",
+    "animations",
+    "motion",
+    "telemetry",
+    "status",
+    "framework-agnostic",
+    "zero-dependency"
+  ],
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
