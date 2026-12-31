@@ -11,6 +11,11 @@ A dark, cinematic, high-contrast UI framework with aerospace condensed typograph
 - **Primary (Cloudflare Pages):** https://ui.damnisitdown.com/
 - **Mirror (GitHub Pages):** https://tommy-myers.github.io/damn-ui/
 
+## Built with damn-ui
+
+- [Damn Is It Down](https://damnisitdown.com) — live outage status with real checks (outage theme)
+- [Damn Who Is It](https://damnwhoisit.com) — who called me, with scam-call reports (caller theme)
+
 ## Installation
 
 ```bash

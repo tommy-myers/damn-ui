@@ -31,6 +31,11 @@
     .demo-swatch-hex { font-family: var(--dui-mono); font-size: 0.76rem; color: var(--dui-muted); }
     .demo-drag-hint { font-family: var(--dui-mono); font-size: 0.72rem; color: var(--dui-muted); letter-spacing: 0.08em; text-transform: uppercase; }
     @media (max-width: 900px) { .demo-hero-grid { grid-template-columns: 1fr; } }
+      .showcase-card { display: flex; flex-direction: column; gap: 14px; background: var(--dui-surface); border: var(--dui-border) solid var(--dui-line); padding: 18px; transition: border-color var(--dui-dur-fast) ease, transform var(--dui-dur-fast) var(--dui-ease-out); }
+    .showcase-card:hover { border-color: var(--dui-line-strong); transform: translateY(-2px); }
+    .showcase-shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--dui-line); background: #000; }
+    .showcase-title { font-family: var(--dui-display); font-weight: 700; font-size: 1.75rem; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1; margin: 0; text-decoration: none; }
+    .showcase-title:hover { text-decoration: underline; }
   </style>
 </head>
 <body class="dui-bg-grain">
@@ -43,7 +48,8 @@
         <p class="dui-brand-name">Damn UI</p>
       </a>
       <nav class="dui-nav" aria-label="Primary">
-        <a href="#verdict" aria-current="page">Verdict</a>
+        <a href="#showcase" aria-current="page">Showcase</a>
+        <a href="#verdict">Verdict</a>
         <a href="#sortable">FLIP &amp; Drag</a>
         <a href="#telemetry">Telemetry</a>
         <a href="#motion">Interactions</a>
@@ -97,6 +103,46 @@
     </section>
 
     <div class="dui-wrap">
+      <!-- See It In Action: Live Production Sites -->
+      <section id="showcase">
+        <div class="dui-section-head" style="margin-top: 56px;" data-dui-reveal>
+          <div>
+            <p class="dui-kicker">Production Showcases · Built with damn-ui</p>
+            <h2>See It In Action</h2>
+          </div>
+        </div>
+
+        <div class="dui-split" data-dui-stagger="75">
+          <article class="showcase-card" style="box-shadow: inset 3px 0 0 var(--dui-blue);" data-dui-reveal data-dui-glow>
+            <a href="https://damnisitdown.com" target="_blank" rel="noopener">
+              <img class="showcase-shot" src="./assets/showcase-diid.webp" alt="Damn Is It Down homepage built with damn-ui outage theme" width="800" height="450" loading="eager" />
+            </a>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <a class="showcase-title" href="https://damnisitdown.com" target="_blank" rel="noopener">Damn Is It Down</a>
+              <span class="dui-pill" data-status="info">Outage Theme</span>
+            </div>
+            <p style="margin:0;color:var(--dui-muted);font-size:0.96rem;">Live outage status with real checks.</p>
+            <div>
+              <a class="dui-btn dui-btn-sm" href="https://damnisitdown.com" target="_blank" rel="noopener" data-dui-spring-press>Visit damnisitdown.com ↗</a>
+            </div>
+          </article>
+
+          <article class="showcase-card" style="box-shadow: inset 3px 0 0 var(--dui-orange);" data-dui-reveal data-dui-glow>
+            <a href="https://damnwhoisit.com" target="_blank" rel="noopener">
+              <img class="showcase-shot" src="./assets/showcase-dwii.webp" alt="Damn Who Is It homepage built with damn-ui caller theme" width="800" height="450" loading="eager" />
+            </a>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+              <a class="showcase-title" href="https://damnwhoisit.com" target="_blank" rel="noopener">Damn Who Is It</a>
+              <span class="dui-pill" data-status="elevated">Caller Theme</span>
+            </div>
+            <p style="margin:0;color:var(--dui-muted);font-size:0.96rem;">Who called me, with scam-call reports.</p>
+            <div>
+              <a class="dui-btn dui-btn-sm" href="https://damnwhoisit.com" target="_blank" rel="noopener" data-dui-spring-press>Visit damnwhoisit.com ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <div class="dui-section-head" data-dui-reveal>
         <div>
           <p class="dui-kicker">NumberFlow-Style Per-Digit Reels · Aligned Symbols</p>
