@@ -307,7 +307,7 @@ demo_css = STYLE + '''
 .dui-doc-component .dui-docs-preview { margin-top: 16px; padding: 18px; border: var(--dui-border) solid var(--dui-line); background: var(--dui-surface); min-width: 0; overflow-x: auto; }
 .dui-doc-component .dui-code { margin-top: 12px; }
 .dui-example-link { display: inline-block; margin-top: 8px; font-family: var(--dui-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.dui-examples-list { display: grid; gap: 8px; }
+.dui-examples-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 '''
 (ROOT / "demo/demo.css").write_text(demo_css)
 
