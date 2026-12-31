@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Damn UI — Dark Cinematic Component &amp; Motion Framework</title>
   <meta name="description" content="Framework-agnostic dark cinematic UI system with aerospace typography, spring physics, FLIP layout transitions, NumberFlow rolling counters, liquid glass, and zero dependencies." />
+  <link rel="canonical" href="https://ui.damnisitdown.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Damn UI — Dark Cinematic Component &amp; Motion Framework" />
+  <meta property="og:description" content="Zero-dependency dark cinematic UI framework with spring physics, FLIP layout transitions, NumberFlow rolling digits, and SVG liquid glass." />
+  <meta property="og:url" content="https://ui.damnisitdown.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Damn UI — Dark Cinematic Component &amp; Motion Framework" />
+  <meta name="twitter:description" content="Zero-dependency dark cinematic UI framework with spring physics, FLIP layout, NumberFlow digits, and SVG liquid glass." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -38,6 +47,7 @@
         <a href="#sortable">FLIP &amp; Drag</a>
         <a href="#telemetry">Telemetry</a>
         <a href="#motion">Interactions</a>
+        <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
       <div class="demo-controls" role="group" aria-label="Theme preset">
         <button type="button" class="dui-btn dui-btn-sm demo-theme-btn" data-set-theme="outage" aria-pressed="true" data-dui-spring-press>Outage</button>
@@ -62,6 +72,11 @@
               <input class="dui-input" id="hero-q" type="search" placeholder="Search endpoint, node, or identifier..." />
               <button type="submit" class="dui-btn dui-btn-solid" data-dui-magnetic data-dui-glow data-dui-spring-press>Inspect</button>
             </form>
+            <div class="dui-actions" style="margin-top:18px;">
+              <code style="padding:10px 14px;border:1px solid var(--dui-line);background:var(--dui-surface);font-size:0.9rem;">npm i damn-ui</code>
+              <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-copy="npm i damn-ui" data-dui-spring-press>Copy</button>
+              <a class="dui-btn dui-btn-sm dui-btn-ghost" href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener" data-dui-spring-press>View on GitHub ↗</a>
+            </div>
           </div>
 
           <aside class="dui-glass" data-dui-liquid="true" data-dui-glow>
@@ -478,6 +493,9 @@
           </ul>
         </div>
       </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
     </div>
   </footer>
 

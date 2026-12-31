@@ -6,6 +6,11 @@ A dark, cinematic, high-contrast UI framework with aerospace condensed typograph
 - **Compact & 60fps**: **6.99 KB** CSS + **6.16 KB** JS minified and gzipped (**13.15 KB** total). Transform and opacity only.
 - **Accessible**: High-contrast dark surfaces, visible focus rings, 44px tap targets, native `<dialog>` modals, ARIA tabs/switches, keyboard-accessible card reordering, and strict `prefers-reduced-motion: reduce` support everywhere.
 
+## Live Demo
+
+- **Primary (Cloudflare Pages):** https://ui.damnisitdown.com/
+- **Mirror (GitHub Pages):** https://tommy-myers.github.io/damn-ui/
+
 ## Installation
 
 ```bash

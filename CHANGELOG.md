@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-12-31
 
+### Added
+- Public demo hosting setup: canonical URL (`https://ui.damnisitdown.com/`), Open Graph & Twitter meta tags, "View on GitHub" links, `npm i damn-ui` copyable snippet, footer attribution, live demo links in `README.md`, and GitHub Pages Actions workflow (`.github/workflows/pages.yml`). Why: publish the interactive `damn-ui` demo on both Cloudflare Pages and GitHub Pages with clean canonical SEO.
+
 ### Changed
 - Renamed repository, npm package, built dist artifacts, IIFE global (`DamnUI`), demo header/title, and documentation from `signal-ui` to `damn-ui` (keeping the `dui-` CSS prefix). Why: Thomas selected `damn-ui` as the official package and repository name.
 
