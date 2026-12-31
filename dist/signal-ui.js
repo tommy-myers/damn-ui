@@ -437,30 +437,50 @@ function splitText(el, options = {}) {
   const staggerMs = options.staggerMs ?? (mode === "words" ? 65 : 26);
   const durationMs = options.durationMs ?? 560;
   const blurPx = options.blurPx ?? 8;
-  const units = mode === "words" ? original.split(/(\s+)/) : Array.from(original);
   el.innerHTML = "";
   let animIndex = 0;
-  for (const unit of units) {
-    if (!unit) continue;
-    const span = document.createElement("span");
-    span.className = "dui-split-unit";
-    span.setAttribute("aria-hidden", "true");
-    span.textContent = unit;
-    el.appendChild(span);
-    if (unit.trim().length > 0) {
-      span.animate(
-        [
-          { opacity: 0, transform: "translate3d(0, 0.42em, 0)", filter: `blur(${blurPx}px)` },
-          { opacity: 1, transform: "translate3d(0, 0, 0)", filter: "blur(0px)" }
-        ],
-        {
-          duration: durationMs,
-          delay: animIndex * staggerMs,
-          easing: EASING.outExpo,
-          fill: "both"
-        }
-      );
-      animIndex += 1;
+  const animateUnit = (span) => {
+    span.animate(
+      [
+        { opacity: 0, transform: "translate3d(0, 0.42em, 0)", filter: `blur(${blurPx}px)` },
+        { opacity: 1, transform: "translate3d(0, 0, 0)", filter: "blur(0px)" }
+      ],
+      {
+        duration: durationMs,
+        delay: animIndex * staggerMs,
+        easing: EASING.outExpo,
+        fill: "both"
+      }
+    );
+    animIndex += 1;
+  };
+  const tokens = original.split(/(\s+)/);
+  for (const token of tokens) {
+    if (!token) continue;
+    if (/^\s+$/.test(token)) {
+      el.appendChild(document.createTextNode(token));
+      continue;
+    }
+    if (mode === "words") {
+      const span = document.createElement("span");
+      span.className = "dui-split-unit";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = token;
+      el.appendChild(span);
+      animateUnit(span);
+    } else {
+      const wordWrap = document.createElement("span");
+      wordWrap.style.display = "inline-block";
+      wordWrap.style.whiteSpace = "nowrap";
+      wordWrap.setAttribute("aria-hidden", "true");
+      for (const ch of Array.from(token)) {
+        const span = document.createElement("span");
+        span.className = "dui-split-unit";
+        span.textContent = ch;
+        wordWrap.appendChild(span);
+        animateUnit(span);
+      }
+      el.appendChild(wordWrap);
     }
   }
 }
