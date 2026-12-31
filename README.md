@@ -156,6 +156,520 @@ npm run typecheck
 npm run build
 ```
 
+<!-- dui-examples:start -->
+
+## Usage & Examples
+
+Every example below is generated from [`examples/snippets.json`](examples/snippets.json), the same source as the code viewers on the [demo](https://ui.damnisitdown.com/). A standalone page that loads the built `dist/` files is in [`examples/index.html`](examples/index.html).
+
+### Install & Setup
+
+```html
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.min.css" />
+</head>
+<body class="dui-bg-grain">
+  <!-- components go here -->
+  <script src="https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.iife.min.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => DamnUI.init());
+  </script>
+</body>
+</html>
+```
+
+```js
+// npm i damn-ui
+import "damn-ui/css/min";
+import { init } from "damn-ui";
+
+init();
+
+// Vendored files work too: copy dist/damn-ui.min.css and
+// dist/damn-ui.iife.min.js into your static assets and link them.
+```
+
+### Theme Presets & Density
+
+```html
+<!-- Outage (default) -->
+<html lang="en" data-theme="outage">
+
+<!-- Caller -->
+<html lang="en" data-theme="caller">
+
+<!-- Comfort density: larger type, thicker borders -->
+<html lang="en" data-theme="outage" data-density="comfort">
+```
+
+```js
+import { setTheme, setDensity } from "damn-ui";
+
+setTheme("caller");            // "outage" | "caller"
+setDensity("comfort");         // "default" | "comfort"
+
+// IIFE: DamnUI.setTheme("caller"); DamnUI.setDensity("comfort");
+```
+
+### Drop Menu, Dropdown & Segmented Control
+
+```html
+<header class="dui-header">
+  <div class="dui-header-inner">
+    <a class="dui-brand" href="#top">
+      <p class="dui-brand-name">Damn UI</p>
+    </a>
+
+    <div class="dui-menu" data-dui-menu>
+      <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel"
+              aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <div id="dui-nav-panel" class="dui-menu-panel" popover>
+        <nav class="dui-menu-nav" aria-label="Primary">
+          <a href="#showcase" aria-current="page">Showcase</a>
+          <a href="#verdict">Verdict</a>
+          <details class="dui-dropdown" data-dui-dropdown>
+            <summary class="dui-dropdown-toggle">
+              More <span class="dui-dropdown-caret" aria-hidden="true">▾</span>
+            </summary>
+            <div class="dui-dropdown-panel" role="menu">
+              <a href="#incidents" role="menuitem">Outage Lists</a>
+              <a href="#tokens" role="menuitem">Design Tokens</a>
+            </div>
+          </details>
+        </nav>
+
+        <div class="dui-menu-actions">
+          <div class="dui-menu-action-row">
+            <span class="dui-menu-action-label">Theme Preset</span>
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+```
+
+```js
+// The menu opens with the native popover, so it works without JS.
+// init() calls bindMenus() and bindSegmented() for the animated states.
+import { init, setTheme } from "damn-ui";
+
+init();
+
+document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    setTheme(btn.dataset.setTheme);
+    btn.parentElement.querySelectorAll("[data-set-theme]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+  });
+});
+```
+
+### Hero, Search, Install Bar & Liquid Glass
+
+```html
+<section class="dui-hero dui-bg-aurora">
+  <div class="dui-wrap">
+    <p class="dui-kicker" data-dui-typewriter>SPRING PHYSICS · FLIP LAYOUT · LIQUID GLASS</p>
+    <h1 data-dui-split="chars">Built for live signal</h1>
+    <p class="dui-lede">Obsidian surfaces, hairline borders, condensed display type.</p>
+
+    <form class="dui-search" novalidate>
+      <label class="dui-sr-only" for="hero-q">Search</label>
+      <input class="dui-input" id="hero-q" type="search" placeholder="Search endpoint, node, or identifier..." />
+      <button type="submit" class="dui-btn dui-btn-solid" data-dui-magnetic data-dui-glow data-dui-spring-press>Inspect</button>
+    </form>
+
+    <div class="dui-install">
+      <code>npm i damn-ui</code>
+      <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-copy="npm i damn-ui" data-dui-spring-press>Copy</button>
+    </div>
+
+    <aside class="dui-glass" data-dui-liquid="true" data-dui-glow>
+      <span class="dui-stamp" data-status="up" data-live="true">Live</span>
+      <strong class="dui-mono" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</strong>
+    </aside>
+  </div>
+</section>
+```
+
+```js
+import { init } from "damn-ui";
+
+// init() wires [data-dui-copy], [data-dui-split], [data-dui-typewriter],
+// [data-dui-magnetic], [data-dui-glow], [data-dui-spring-press],
+// [data-dui-number-flow] and the liquid-glass SVG filter.
+init();
+```
+
+### Rolling Telemetry Strip (NumberFlow)
+
+```html
+<div class="dui-stats" data-dui-stagger="65">
+  <div class="dui-stat" data-dui-reveal data-dui-glow>
+    <span class="dui-kicker">Reports Tracked</span>
+    <b id="nf-reports" data-dui-number-flow="12840">12,840</b>
+  </div>
+  <div class="dui-stat" data-dui-reveal data-dui-glow>
+    <span class="dui-kicker">Median Latency</span>
+    <b id="nf-latency" data-dui-number-flow="42.6" data-dui-decimals="1" data-dui-suffix=" ms">42.6 ms</b>
+  </div>
+  <div class="dui-stat" data-dui-reveal data-dui-glow>
+    <span class="dui-kicker">30-Day Uptime</span>
+    <b id="nf-uptime" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</b>
+  </div>
+</div>
+```
+
+```js
+import { init, createNumberFlow } from "damn-ui";
+
+init(); // binds every [data-dui-number-flow]
+
+const reports = createNumberFlow(document.getElementById("nf-reports"), 12840);
+const latency = createNumberFlow(document.getElementById("nf-latency"), 42.6, { decimals: 1, suffix: " ms" });
+
+reports.update(13120);
+latency.update(38.1);
+
+// IIFE: const reports = DamnUI.createNumberFlow(el, 12840);
+```
+
+### Status Verdict & Radar Sweep
+
+```html
+<article class="dui-verdict dui-bg-radar" data-status="down" data-dui-reveal data-dui-glow>
+  <div class="dui-radar-sweep" aria-hidden="true"></div>
+  <div class="dui-verdict-head">
+    <div>
+      <p class="dui-kicker">Primary Assessment · Updated 12s ago</p>
+      <h3 class="dui-verdict-title">Elevated Failure Rate Detected</h3>
+    </div>
+    <span class="dui-stamp" data-status="down" data-live="true">Critical</span>
+  </div>
+  <p class="dui-verdict-summary">
+    Automated checks across 4 regional clusters report elevated error responses.
+  </p>
+  <div class="dui-signals" data-dui-stagger="60">
+    <div class="dui-signal" data-dui-reveal>
+      <span class="dui-kicker">Probe Failures</span>
+      <span class="dui-signal-value" style="color: var(--dui-red)">38%</span>
+      <p>3 of 8 edge regions timing out</p>
+    </div>
+    <div class="dui-signal" data-dui-reveal>
+      <span class="dui-kicker">Confidence</span>
+      <span class="dui-signal-value" style="color: var(--dui-green)">High</span>
+      <p>Multi-source corroboration</p>
+    </div>
+  </div>
+</article>
+```
+
+### Incident & Outage Lists
+
+```html
+<ul class="dui-list dui-incidents">
+  <li data-status="down" data-live="true">
+    <a href="/status/api">US-East API Gateway returning HTTP 503</a>
+    <span class="dui-incident-meta">OUTAGE · LIVE SINCE 14:22 UTC · 3 REGIONS FAILING</span>
+    <span class="dui-incident-desc">Active HTTP probes confirm elevated 503 responses.</span>
+  </li>
+  <li data-status="degraded" data-live="true">
+    <a href="/status/checkout">Checkout webhooks experiencing 4s latency spikes</a>
+    <span class="dui-incident-meta">DEGRADED · LIVE SINCE 14:40 UTC</span>
+  </li>
+  <li data-status="official">
+    <a href="/incidents/auth">Vendor-acknowledged authentication disruption</a>
+    <span class="dui-incident-meta">NOV 12, 2026 · VENDOR-ACKNOWLEDGED</span>
+  </li>
+  <li data-status="up">
+    <a href="/status/cdn">EU-West media CDN recovered</a>
+    <span class="dui-incident-meta">RESOLVED · 18 MIN DURATION</span>
+  </li>
+</ul>
+```
+
+### Sortable Incident Cards (FLIP)
+
+```html
+<div class="dui-tickets" id="sortable-grid" data-dui-sortable data-dui-stagger="60">
+  <div class="dui-ticket" tabindex="0" data-status="down" data-rank="1" data-dui-reveal data-dui-glow>
+    <span class="dui-stamp" data-status="down" data-live="true">Outage</span>
+    <div>
+      <strong>Edge Gateway</strong>
+      <p>502 responses across US-East and EU-West clusters.</p>
+    </div>
+  </div>
+  <div class="dui-ticket" tabindex="0" data-status="degraded" data-rank="3" data-dui-reveal data-dui-glow>
+    <span class="dui-stamp" data-status="degraded">Degraded</span>
+    <div>
+      <strong>Auth Relay</strong>
+      <p>P95 latency elevated to 920 ms during token refresh.</p>
+    </div>
+  </div>
+  <div class="dui-ticket" tabindex="0" data-status="up" data-rank="4" data-dui-reveal data-dui-glow>
+    <span class="dui-stamp" data-status="up">Operational</span>
+    <div>
+      <strong>Core DNS</strong>
+      <p>All 24 global resolvers responding under 18 ms.</p>
+    </div>
+  </div>
+</div>
+```
+
+```js
+import { init, flipLayout } from "damn-ui";
+
+init(); // binds [data-dui-sortable]: drag, or focus a card and press Arrow keys
+
+// Reorder with a FLIP spring transition
+const grid = document.getElementById("sortable-grid");
+const cards = Array.from(grid.children);
+flipLayout(cards, () => {
+  cards
+    .sort((a, b) => Number(a.dataset.rank) - Number(b.dataset.rank))
+    .forEach((card) => grid.appendChild(card));
+});
+```
+
+### Status Stamps, Pills & Live Dot
+
+```html
+<span class="dui-stamp" data-status="up">Operational / Safe</span>
+<span class="dui-stamp" data-status="degraded">Degraded / Caution</span>
+<span class="dui-stamp" data-status="possible">Possible / Elevated</span>
+<span class="dui-stamp" data-status="down" data-live="true">Down / Scam</span>
+<span class="dui-pill" data-status="info">API v2</span>
+<span class="dui-meta">
+  <span class="dui-pulse-dot" aria-hidden="true"></span> Live Stream
+</span>
+```
+
+### Charts & Sparklines
+
+```html
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>24-Hour Report Volume</h3>
+    <span class="dui-meta">Peak: 1,420 / hr</span>
+  </div>
+  <svg class="dui-spark" viewBox="0 0 240 88" role="img" aria-label="24-hour report volume bar sparkline">
+    <rect class="dui-spark-bar" x="2" y="72" width="7" height="16" />
+    <rect class="dui-spark-bar" x="12" y="68" width="7" height="20" />
+    <rect class="dui-spark-bar" data-peak="true" x="162" y="10" width="7" height="78" />
+    <rect class="dui-spark-bar-zero" x="52" y="84" width="7" height="4" />
+  </svg>
+  <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
+</figure>
+
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Signal vs Baseline</h3>
+    <span class="dui-meta">5-Minute Buckets</span>
+  </div>
+  <svg class="dui-spark" viewBox="0 0 240 88" role="img" aria-label="Telemetry line chart against baseline">
+    <polyline class="dui-spark-baseline" points="0,66 40,65 80,67 120,64 160,65 200,66 240,64" />
+    <polyline class="dui-spark-line" points="0,68 24,66 48,62 72,64 96,56 120,48 144,34 168,14 192,22 216,38 240,42" />
+  </svg>
+  <ul class="dui-legend">
+    <li><span class="dui-swatch" style="background:#f4f7ff;"></span> Live Signal</li>
+    <li><span class="dui-swatch" style="background:rgba(255,255,255,0.45);"></span> 30-Day Baseline</li>
+  </ul>
+</figure>
+```
+
+### Tabs, Tables & Skeletons
+
+```html
+<div class="dui-tabs" role="tablist" aria-label="Telemetry views">
+  <button type="button" class="dui-tab" role="tab" aria-selected="true" aria-controls="panel-table" id="tab-table">Regional Checks</button>
+  <button type="button" class="dui-tab" role="tab" aria-selected="false" aria-controls="panel-skeletons" id="tab-skeletons">Skeletons</button>
+</div>
+
+<div class="dui-tabpanel" id="panel-table" role="tabpanel" aria-labelledby="tab-table">
+  <div class="dui-table-wrap">
+    <table class="dui-table">
+      <thead>
+        <tr>
+          <th scope="col">Region</th>
+          <th scope="col">Status</th>
+          <th scope="col">Latency</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>US-East (IAD)</td>
+          <td><span class="dui-pill" data-status="up">Healthy</span></td>
+          <td class="dui-num">19 ms</td>
+        </tr>
+        <tr data-status="down">
+          <td>US-West (SJC)</td>
+          <td><span class="dui-pill" data-status="down">Outage</span></td>
+          <td class="dui-num">timeout</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="dui-tabpanel" id="panel-skeletons" role="tabpanel" aria-labelledby="tab-skeletons" hidden>
+  <div class="dui-skeleton-card">
+    <div class="dui-skeleton dui-skeleton-title"></div>
+    <div class="dui-skeleton dui-skeleton-line"></div>
+    <div class="dui-skeleton dui-skeleton-line is-short"></div>
+  </div>
+</div>
+```
+
+```js
+import { init } from "damn-ui";
+
+init(); // bindTabs() switches panels on click and with Arrow/Home/End keys
+```
+
+### Buttons, Copy, Progress, Toasts & Modal
+
+```html
+<div class="dui-actions">
+  <button type="button" class="dui-btn dui-btn-solid" id="btn-probe" data-dui-spring-press data-dui-glow>Run Probe</button>
+  <button type="button" class="dui-btn dui-btn-danger" data-dui-spring-press>Run Probe (Error)</button>
+  <button type="button" class="dui-btn dui-btn-ghost" data-dui-copy="npm install damn-ui" data-dui-spring-press>Copy Install</button>
+</div>
+
+<div class="dui-progress" id="sync" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--dui-progress: 0.72;">
+  <div class="dui-progress-bar"></div>
+</div>
+
+<div class="dui-actions">
+  <button type="button" class="dui-btn dui-btn-sm" id="btn-toast" data-dui-spring-press>Show Toast</button>
+  <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-open="demo-modal" data-dui-spring-press>Open Modal</button>
+</div>
+
+<dialog class="dui-modal" id="demo-modal" aria-labelledby="modal-title">
+  <div class="dui-modal-head">
+    <h2 id="modal-title">Telemetry Snapshot</h2>
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-modal-close aria-label="Close modal">Close</button>
+  </div>
+  <div class="dui-modal-body">
+    <div class="dui-banner" data-tone="good">All focus management and reduced-motion guards are built in.</div>
+  </div>
+  <div class="dui-modal-foot">
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-close>Acknowledge</button>
+  </div>
+</dialog>
+```
+
+```js
+import { init, setButtonState, setProgress, showToast } from "damn-ui";
+
+init(); // binds [data-dui-copy], [data-dui-modal-open] and [data-dui-modal-close]
+
+const probe = document.getElementById("btn-probe");
+probe.addEventListener("click", () => {
+  setButtonState(probe, "loading");
+  setTimeout(() => setButtonState(probe, "success", "All Healthy"), 950);
+  setTimeout(() => setButtonState(probe, "idle"), 2950);
+});
+
+setProgress(document.getElementById("sync"), 100); // 0 to 100
+
+document.getElementById("btn-toast").addEventListener("click", () => {
+  showToast("All regional probes recovered", { tone: "good" }); // info | good | warn | bad
+});
+```
+
+### Switches, Inputs & Banners
+
+```html
+<button type="button" class="dui-switch" role="switch" aria-checked="true" aria-label="Toggle live radar sweep" id="sw-radar"></button>
+
+<div class="dui-field">
+  <label class="dui-label" for="f-target">Target Endpoint</label>
+  <input class="dui-input" id="f-target" type="text" placeholder="API.EXAMPLE.COM" />
+</div>
+
+<div class="dui-field">
+  <label class="dui-label" for="f-region">Region</label>
+  <select class="dui-select" id="f-region">
+    <option>US-East</option>
+    <option>EU-West</option>
+  </select>
+</div>
+
+<div class="dui-field">
+  <label class="dui-label" for="f-note">Note</label>
+  <textarea class="dui-textarea" id="f-note" rows="3"></textarea>
+</div>
+
+<div class="dui-banner" data-tone="warn">Scheduled maintenance window begins at 02:00 UTC.</div>
+```
+
+```js
+import { init } from "damn-ui";
+
+init(); // bindSwitches() toggles aria-checked
+
+document.getElementById("sw-radar").addEventListener("dui:change", (e) => {
+  document.querySelector(".dui-radar-sweep").style.display = e.detail.checked ? "" : "none";
+});
+```
+
+### Directory Rows
+
+```html
+<div class="dui-directory">
+  <a class="dui-row" href="/status/api">
+    <span class="dui-mark">API</span>
+    <span>
+      <span class="dui-row-name">Edge Gateway</span>
+      <span class="dui-row-sub">API · US-East</span>
+    </span>
+    <span class="dui-row-metric">99.98%</span>
+    <span class="dui-stamp" data-status="up">Up</span>
+  </a>
+</div>
+```
+
+### Footer
+
+```html
+<footer class="dui-footer">
+  <div class="dui-wrap">
+    <div class="dui-footer-cols">
+      <div>
+        <h3>Damn UI</h3>
+        <ul>
+          <li><a href="#top">Overview</a></li>
+          <li><a href="#verdict">Verdict &amp; Radar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>License</h3>
+        <ul>
+          <li>MIT License</li>
+          <li>Zero Dependencies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+```
+
+<!-- dui-examples:end -->
+
 ## License
 
 MIT © 2026 Thomas Myers
