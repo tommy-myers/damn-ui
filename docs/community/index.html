@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chips, Consent &amp; Comments — Damn UI Docs</title>
+  <meta name="description" content="Accessible choice chips, generic consent banner, and comment thread with official replies." />
+  <link rel="canonical" href="https://damnui.dev/docs/community/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Chips, Consent &amp; Comments — Damn UI Docs" />
+  <meta property="og:description" content="Accessible choice chips, generic consent banner, and comment thread with official replies." />
+  <meta property="og:url" content="https://damnui.dev/docs/community/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chips, Consent &amp; Comments — Damn UI Docs" />
+  <meta name="twitter:description" content="Accessible choice chips, generic consent banner, and comment thread with official replies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=8c703444" />
+  <link rel="stylesheet" href="../../dist/damn-ui-extras.min.css?v=2410416d" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+                <a href="../../docs/content/" role="menuitem">FAQ &amp; Pricing</a>
+                <a href="../../docs/monitoring/" role="menuitem">Uptime, Timeline &amp; Gauge</a>
+                <a href="../../docs/data/" role="menuitem">Bar List &amp; US Tile Map</a>
+                <a href="../../docs/community/" role="menuitem">Chips, Consent &amp; Comments</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/">Stamps &amp; Pills</a>
+          <a href="../../docs/monitoring/">Uptime, Timeline &amp; Gauge</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <a href="../../docs/data/">Bar List &amp; US Tile Map</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+          <a href="../../docs/community/" aria-current="page">Chips, Consent &amp; Comments</a>
+          <p class="dui-sidenav-group">Content</p>
+          <a href="../../docs/content/">FAQ &amp; Pricing</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Controls</p>
+        <h1>Chips, Consent &amp; Comments</h1>
+        <p class="dui-docs-desc">Accessible choice chips, generic consent banner, and comment thread with official replies.</p>
+        <section class="dui-doc-component" id="chips" aria-labelledby="chips-heading">
+          <h2 id="chips-heading">Choice Chips</h2>
+          <p class="dui-docs-desc">Accessible 44px toggle chips supporting single or multi-select via aria-pressed and bindChips().</p>
+          <div class="dui-docs-preview" aria-label="Choice Chips preview">
+<fieldset class="dui-chips" data-dui-chips="multi">
+  <legend>What is affected?</legend>
+  <button type="button" class="dui-chip" data-value="login" aria-pressed="true">Login</button>
+  <button type="button" class="dui-chip" data-value="api" aria-pressed="true">API</button>
+  <button type="button" class="dui-chip" data-value="checkout" aria-pressed="false">Checkout</button>
+  <button type="button" class="dui-chip" data-value="mobile" aria-pressed="false">Mobile App</button>
+  <button type="button" class="dui-chip" data-value="dashboard" aria-pressed="false">Dashboard</button>
+</fieldset>
+          </div>
+<!-- dui-code:chips -->
+        <figure class="dui-code" data-dui-code id="code-chips">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Choice Chips</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;fieldset class=&quot;dui-chips&quot; data-dui-chips=&quot;multi&quot;&gt;
+  &lt;legend&gt;What is affected?&lt;/legend&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-chip&quot; data-value=&quot;login&quot; aria-pressed=&quot;true&quot;&gt;Login&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-chip&quot; data-value=&quot;api&quot; aria-pressed=&quot;true&quot;&gt;API&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-chip&quot; data-value=&quot;checkout&quot; aria-pressed=&quot;false&quot;&gt;Checkout&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-chip&quot; data-value=&quot;mobile&quot; aria-pressed=&quot;false&quot;&gt;Mobile App&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-chip&quot; data-value=&quot;dashboard&quot; aria-pressed=&quot;false&quot;&gt;Dashboard&lt;/button&gt;
+&lt;/fieldset&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">fieldset</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chips&quot;</span> <span class="dui-tok-attr">data-dui-chips</span>=<span class="dui-tok-string">&quot;multi&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">legend</span>&gt;What is affected?&lt;/<span class="dui-tok-tag">legend</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chip&quot;</span> <span class="dui-tok-attr">data-value</span>=<span class="dui-tok-string">&quot;login&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Login&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chip&quot;</span> <span class="dui-tok-attr">data-value</span>=<span class="dui-tok-string">&quot;api&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;API&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chip&quot;</span> <span class="dui-tok-attr">data-value</span>=<span class="dui-tok-string">&quot;checkout&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;false&quot;</span>&gt;Checkout&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chip&quot;</span> <span class="dui-tok-attr">data-value</span>=<span class="dui-tok-string">&quot;mobile&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;false&quot;</span>&gt;Mobile App&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chip&quot;</span> <span class="dui-tok-attr">data-value</span>=<span class="dui-tok-string">&quot;dashboard&quot;</span> <span class="dui-tok-attr">aria-pressed</span>=<span class="dui-tok-string">&quot;false&quot;</span>&gt;Dashboard&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">fieldset</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { bindChips } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+bindChips();
+document.addEventListener(<span class="dui-tok-string">&quot;dui:chips-change&quot;</span>, (e) =&gt; {
+  console.log(<span class="dui-tok-string">&quot;Selected:&quot;</span>, e.detail.values);
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:chips -->
+        </section>
+        <section class="dui-doc-component" id="consent" aria-labelledby="consent-heading">
+          <h2 id="consent-heading">Consent Banner</h2>
+          <p class="dui-docs-desc">Fixed bottom consent card with Allow all, Essential only, and privacy link. Optional bindConsent() saves choice to localStorage.</p>
+          <div class="dui-docs-preview" aria-label="Consent Banner preview">
+<section class="dui-consent is-inline" data-dui-consent-banner data-dui-consent-preview aria-label="Cookie preferences">
+  <p class="dui-consent-text">We use essential storage to keep the site working, plus optional diagnostics to improve reliability.</p>
+  <div class="dui-consent-actions">
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-consent="all">Allow all</button>
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-consent="essential">Essential only</button>
+    <a class="dui-consent-link" href="#consent">Privacy choices</a>
+  </div>
+  <span class="dui-uptime-tip" data-dui-consent-status aria-live="polite">Click a button to test the event</span>
+</section>
+          </div>
+<!-- dui-code:consent -->
+        <figure class="dui-code" data-dui-code id="code-consent">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Consent Banner</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;section class=&quot;dui-consent&quot; data-dui-consent-banner data-storage-key=&quot;site-consent&quot; role=&quot;dialog&quot; aria-label=&quot;Cookie preferences&quot; hidden&gt;
+  &lt;p class=&quot;dui-consent-text&quot;&gt;We use essential storage to keep the site working, plus optional diagnostics to improve reliability.&lt;/p&gt;
+  &lt;div class=&quot;dui-consent-actions&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-solid&quot; data-dui-consent=&quot;all&quot;&gt;Allow all&lt;/button&gt;
+    &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost&quot; data-dui-consent=&quot;essential&quot;&gt;Essential only&lt;/button&gt;
+    &lt;a class=&quot;dui-consent-link&quot; href=&quot;/privacy#choices&quot;&gt;Privacy choices&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">section</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-consent&quot;</span> data-dui-consent-banner <span class="dui-tok-attr">data-storage-key</span>=<span class="dui-tok-string">&quot;site-consent&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;dialog&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Cookie preferences&quot;</span> hidden&gt;
+  &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-consent-text&quot;</span>&gt;We use essential storage to keep the site working, plus optional diagnostics to improve reliability.&lt;/<span class="dui-tok-tag">p</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-consent-actions&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span> <span class="dui-tok-attr">data-dui-consent</span>=<span class="dui-tok-string">&quot;all&quot;</span>&gt;Allow all&lt;/<span class="dui-tok-tag">button</span>&gt;
+    &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-dui-consent</span>=<span class="dui-tok-string">&quot;essential&quot;</span>&gt;Essential only&lt;/<span class="dui-tok-tag">button</span>&gt;
+    &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-consent-link&quot;</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;/privacy#choices&quot;</span>&gt;Privacy choices&lt;/<span class="dui-tok-tag">a</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">section</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { bindConsent } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+bindConsent(document, {
+  storageKey: <span class="dui-tok-string">&quot;site-consent&quot;</span>,
+  onChoice(choice) {
+    console.log(<span class="dui-tok-string">&quot;Consent choice:&quot;</span>, choice);
+  }
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:consent -->
+        </section>
+        <section class="dui-doc-component" id="comments" aria-labelledby="comments-heading">
+          <h2 id="comments-heading">Comment Thread</h2>
+          <p class="dui-docs-desc">Optional module (damn-ui/extras): comment composer, entries, official reply callout, report link, and Older pagination. No backend assumptions.</p>
+          <div class="dui-docs-preview" aria-label="Comment Thread preview">
+<section class="dui-comments" data-dui-comments aria-label="Status discussion">
+  <form class="dui-comment-form">
+    <label class="dui-label" for="dui-comment-input">Add a report</label>
+    <textarea class="dui-textarea" id="dui-comment-input" rows="3" placeholder="Share what you are seeing and your region..."></textarea>
+    <div class="dui-comment-form-foot">
+      <span class="dui-comment-status" role="status" aria-live="polite"></span>
+      <button type="submit" class="dui-btn dui-btn-sm dui-btn-solid">Post comment</button>
+    </div>
+  </form>
+  <ol class="dui-comment-list">
+    <li class="dui-comment-entry" data-comment-id="c-102">
+      <div class="dui-comment-meta">
+        <span class="dui-comment-author">Alex R.</span>
+        <time class="dui-comment-time">4 min ago · Chicago</time>
+      </div>
+      <p class="dui-comment-body">API requests are timing out on the v2 webhook endpoint since 14:05 UTC.</p>
+      <div class="dui-comment-official">
+        <span class="dui-comment-official-badge">Official reply</span>
+        <div class="dui-comment-meta">
+          <span class="dui-comment-author">Operations Team</span>
+          <time class="dui-comment-time">2 min ago</time>
+        </div>
+        <p class="dui-comment-body">Confirmed — traffic has been rerouted off the affected ingress pool. Retries should succeed now.</p>
+      </div>
+      <div class="dui-comment-foot">
+        <button type="button" class="dui-comment-report">Report</button>
+      </div>
+    </li>
+    <li class="dui-comment-entry" data-comment-id="c-101">
+      <div class="dui-comment-meta">
+        <span class="dui-comment-author">Jordan M.</span>
+        <time class="dui-comment-time">12 min ago · Dallas</time>
+      </div>
+      <p class="dui-comment-body">Seeing intermittent 502s when loading account settings on mobile.</p>
+      <div class="dui-comment-foot">
+        <button type="button" class="dui-comment-report">Report</button>
+      </div>
+    </li>
+  </ol>
+  <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-comments-more">Older comments</button>
+</section>
+          </div>
+<!-- dui-code:comments -->
+        <figure class="dui-code" data-dui-code id="code-comments">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Comment Thread</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;section class=&quot;dui-comments&quot; data-dui-comments aria-label=&quot;Status discussion&quot;&gt;
+  &lt;form class=&quot;dui-comment-form&quot;&gt;
+    &lt;label class=&quot;dui-label&quot; for=&quot;dui-comment-input&quot;&gt;Add a report&lt;/label&gt;
+    &lt;textarea class=&quot;dui-textarea&quot; id=&quot;dui-comment-input&quot; rows=&quot;3&quot; placeholder=&quot;Share what you are seeing and your region...&quot;&gt;&lt;/textarea&gt;
+    &lt;div class=&quot;dui-comment-form-foot&quot;&gt;
+      &lt;span class=&quot;dui-comment-status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/span&gt;
+      &lt;button type=&quot;submit&quot; class=&quot;dui-btn dui-btn-sm dui-btn-solid&quot;&gt;Post comment&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+  &lt;ol class=&quot;dui-comment-list&quot;&gt;
+    &lt;li class=&quot;dui-comment-entry&quot; data-comment-id=&quot;c-102&quot;&gt;
+      &lt;div class=&quot;dui-comment-meta&quot;&gt;
+        &lt;span class=&quot;dui-comment-author&quot;&gt;Alex R.&lt;/span&gt;
+        &lt;time class=&quot;dui-comment-time&quot;&gt;4 min ago · Chicago&lt;/time&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;dui-comment-body&quot;&gt;API requests are timing out on the v2 webhook endpoint since 14:05 UTC.&lt;/p&gt;
+      &lt;div class=&quot;dui-comment-official&quot;&gt;
+        &lt;span class=&quot;dui-comment-official-badge&quot;&gt;Official reply&lt;/span&gt;
+        &lt;div class=&quot;dui-comment-meta&quot;&gt;
+          &lt;span class=&quot;dui-comment-author&quot;&gt;Operations Team&lt;/span&gt;
+          &lt;time class=&quot;dui-comment-time&quot;&gt;2 min ago&lt;/time&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;dui-comment-body&quot;&gt;Confirmed — traffic has been rerouted off the affected ingress pool. Retries should succeed now.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;dui-comment-foot&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;dui-comment-report&quot;&gt;Report&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;dui-comment-entry&quot; data-comment-id=&quot;c-101&quot;&gt;
+      &lt;div class=&quot;dui-comment-meta&quot;&gt;
+        &lt;span class=&quot;dui-comment-author&quot;&gt;Jordan M.&lt;/span&gt;
+        &lt;time class=&quot;dui-comment-time&quot;&gt;12 min ago · Dallas&lt;/time&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;dui-comment-body&quot;&gt;Seeing intermittent 502s when loading account settings on mobile.&lt;/p&gt;
+      &lt;div class=&quot;dui-comment-foot&quot;&gt;
+        &lt;button type=&quot;button&quot; class=&quot;dui-comment-report&quot;&gt;Report&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost dui-comments-more&quot;&gt;Older comments&lt;/button&gt;
+&lt;/section&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">section</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comments&quot;</span> data-dui-comments <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Status discussion&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">form</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-form&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-label&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;dui-comment-input&quot;</span>&gt;Add a report&lt;/<span class="dui-tok-tag">label</span>&gt;
+    &lt;<span class="dui-tok-tag">textarea</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-textarea&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;dui-comment-input&quot;</span> <span class="dui-tok-attr">rows</span>=<span class="dui-tok-string">&quot;3&quot;</span> <span class="dui-tok-attr">placeholder</span>=<span class="dui-tok-string">&quot;Share what you are seeing and your region...&quot;</span>&gt;&lt;/<span class="dui-tok-tag">textarea</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-form-foot&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-status&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;status&quot;</span> <span class="dui-tok-attr">aria-live</span>=<span class="dui-tok-string">&quot;polite&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;submit&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span>&gt;Post comment&lt;/<span class="dui-tok-tag">button</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">form</span>&gt;
+  &lt;<span class="dui-tok-tag">ol</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-list&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-entry&quot;</span> <span class="dui-tok-attr">data-comment-id</span>=<span class="dui-tok-string">&quot;c-102&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-meta&quot;</span>&gt;
+        &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-author&quot;</span>&gt;Alex R.&lt;/<span class="dui-tok-tag">span</span>&gt;
+        &lt;<span class="dui-tok-tag">time</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-time&quot;</span>&gt;4 min ago · Chicago&lt;/<span class="dui-tok-tag">time</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+      &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-body&quot;</span>&gt;API requests are timing out on the v2 webhook endpoint since 14:05 UTC.&lt;/<span class="dui-tok-tag">p</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-official&quot;</span>&gt;
+        &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-official-badge&quot;</span>&gt;Official reply&lt;/<span class="dui-tok-tag">span</span>&gt;
+        &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-meta&quot;</span>&gt;
+          &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-author&quot;</span>&gt;Operations Team&lt;/<span class="dui-tok-tag">span</span>&gt;
+          &lt;<span class="dui-tok-tag">time</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-time&quot;</span>&gt;2 min ago&lt;/<span class="dui-tok-tag">time</span>&gt;
+        &lt;/<span class="dui-tok-tag">div</span>&gt;
+        &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-body&quot;</span>&gt;Confirmed — traffic has been rerouted off the affected ingress pool. Retries should succeed now.&lt;/<span class="dui-tok-tag">p</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-foot&quot;</span>&gt;
+        &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-report&quot;</span>&gt;Report&lt;/<span class="dui-tok-tag">button</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-entry&quot;</span> <span class="dui-tok-attr">data-comment-id</span>=<span class="dui-tok-string">&quot;c-101&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-meta&quot;</span>&gt;
+        &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-author&quot;</span>&gt;Jordan M.&lt;/<span class="dui-tok-tag">span</span>&gt;
+        &lt;<span class="dui-tok-tag">time</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-time&quot;</span>&gt;12 min ago · Dallas&lt;/<span class="dui-tok-tag">time</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+      &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-body&quot;</span>&gt;Seeing intermittent 502s when loading account settings on mobile.&lt;/<span class="dui-tok-tag">p</span>&gt;
+      &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-foot&quot;</span>&gt;
+        &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-comment-report&quot;</span>&gt;Report&lt;/<span class="dui-tok-tag">button</span>&gt;
+      &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;/<span class="dui-tok-tag">li</span>&gt;
+  &lt;/<span class="dui-tok-tag">ol</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost dui-comments-more&quot;</span>&gt;Older comments&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">section</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { bindComments } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui/extras/comments&quot;</span>;
+<span class="dui-tok-comment">// Load dist/damn-ui-extras.min.css alongside dist/damn-ui.min.css</span>
+
+bindComments(document, {
+  <span class="dui-tok-keyword">async</span> onSubmit(text, form) {
+    <span class="dui-tok-comment">// Wire to your own endpoint here</span>
+    console.log(<span class="dui-tok-string">&quot;Submit:&quot;</span>, text);
+    form.reset();
+  },
+  onReport(id) {
+    console.log(<span class="dui-tok-string">&quot;Report comment:&quot;</span>, id);
+  },
+  onLoadMore(btn) {
+    btn.disabled = <span class="dui-tok-keyword">true</span>;
+  }
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:comments -->
+        </section>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#chips">Choice Chips</a>
+        <a href="#consent">Consent Banner</a>
+        <a href="#comments">Comment Thread</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=274b5590" defer></script>
+  <script src="../../dist/damn-ui-extras.iife.min.js?v=9d6b668d" defer></script>
+  <script src="../../demo/demo.js?v=95f2d157" defer></script>
+</body>
+</html>

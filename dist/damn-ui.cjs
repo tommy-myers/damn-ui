@@ -26,6 +26,8 @@ __export(index_exports, {
   animateSpringTransform: () => animateSpringTransform,
   attachGlow: () => attachGlow,
   attachMagnetic: () => attachMagnetic,
+  bindChips: () => bindChips,
+  bindConsent: () => bindConsent,
   bindCopyButtons: () => bindCopyButtons,
   bindMenus: () => bindMenus,
   bindModals: () => bindModals,
@@ -36,6 +38,7 @@ __export(index_exports, {
   bindSpringPress: () => bindSpringPress,
   bindSwitches: () => bindSwitches,
   bindTabs: () => bindTabs,
+  bindUptimeBars: () => bindUptimeBars,
   captureLayout: () => captureLayout,
   countUp: () => countUp,
   createNumberFlow: () => createNumberFlow,
@@ -603,6 +606,105 @@ function bindSidenav(root = document) {
   targets.forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
+function bindUptimeBars(root = document) {
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-uptime], .dui-uptime").forEach((wrap) => {
+    if (wrap.dataset.duiUptimeBound) return;
+    const tip = wrap.querySelector(".dui-uptime-tip");
+    if (!tip) return;
+    wrap.dataset.duiUptimeBound = "1";
+    const defaultText = tip.textContent || "";
+    const show = (e) => {
+      const bar = e.target?.closest(".dui-uptime-bar");
+      if (!bar) return;
+      const label = bar.dataset.label || bar.getAttribute("aria-label") || bar.getAttribute("title") || "";
+      if (label) tip.textContent = label;
+    };
+    const reset = () => {
+      tip.textContent = defaultText;
+    };
+    wrap.addEventListener("pointerover", show);
+    wrap.addEventListener("focusin", show);
+    wrap.addEventListener("click", show);
+    wrap.addEventListener("pointerleave", reset);
+    cleanups.push(() => {
+      wrap.removeEventListener("pointerover", show);
+      wrap.removeEventListener("focusin", show);
+      wrap.removeEventListener("click", show);
+      wrap.removeEventListener("pointerleave", reset);
+      delete wrap.dataset.duiUptimeBound;
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function bindConsent(root = document, options = {}) {
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-consent-banner]").forEach((banner) => {
+    if (banner.dataset.duiConsentBound) return;
+    banner.dataset.duiConsentBound = "1";
+    const key = banner.dataset.storageKey || options.storageKey || "dui-consent";
+    const isPreview = banner.hasAttribute("data-dui-consent-preview");
+    const status = banner.querySelector("[data-dui-consent-status]");
+    if (!isPreview) {
+      let saved = null;
+      try {
+        saved = window.localStorage.getItem(key);
+      } catch {
+      }
+      banner.hidden = Boolean(saved);
+    }
+    const onClick = (e) => {
+      const btn = e.target?.closest("[data-dui-consent]");
+      if (!btn || !banner.contains(btn)) return;
+      const choice = btn.dataset.duiConsent || "";
+      if (!choice) return;
+      if (!isPreview) {
+        try {
+          window.localStorage.setItem(key, choice);
+        } catch {
+        }
+        banner.hidden = true;
+      } else if (status) {
+        status.textContent = "Saved choice: " + choice;
+      }
+      options.onChoice?.(choice);
+      banner.dispatchEvent(new CustomEvent("dui:consent", { bubbles: true, detail: { choice, storageKey: key } }));
+    };
+    banner.addEventListener("click", onClick);
+    cleanups.push(() => {
+      banner.removeEventListener("click", onClick);
+      delete banner.dataset.duiConsentBound;
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
+function bindChips(root = document) {
+  const cleanups = [];
+  root.querySelectorAll("[data-dui-chips]").forEach((group) => {
+    if (group.dataset.duiChipsBound) return;
+    group.dataset.duiChipsBound = "1";
+    const mode = group.dataset.duiChips === "single" ? "single" : "multi";
+    const onClick = (e) => {
+      const chip = e.target?.closest(".dui-chip");
+      if (!chip || !group.contains(chip)) return;
+      const chips = Array.from(group.querySelectorAll(".dui-chip"));
+      const currentlyPressed = chip.getAttribute("aria-pressed") === "true";
+      if (mode === "single") {
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip ? !currentlyPressed : false)));
+      } else {
+        chip.setAttribute("aria-pressed", String(!currentlyPressed));
+      }
+      const values = chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.dataset.value || c.textContent?.trim() || "");
+      group.dispatchEvent(new CustomEvent("dui:chips-change", { bubbles: true, detail: { values, mode } }));
+    };
+    group.addEventListener("click", onClick);
+    cleanups.push(() => {
+      group.removeEventListener("click", onClick);
+      delete group.dataset.duiChipsBound;
+    });
+  });
+  return () => cleanups.forEach((fn) => fn());
+}
 
 // src/motion/number-flow.ts
 var NumberFlow = class {
@@ -1107,6 +1209,9 @@ function init(root = document) {
   const stopMenus = bindMenus(root);
   const stopSidenav = bindSidenav(root);
   const stopSegmented = bindSegmented(root);
+  const stopUptime = bindUptimeBars(root);
+  const stopConsent = bindConsent(root);
+  const stopChips = bindChips(root);
   bindNumberFlows(root);
   const stopSortables = Array.from(root.querySelectorAll("[data-dui-sortable]")).map(
     (el) => bindSortable(el)
@@ -1129,6 +1234,9 @@ function init(root = document) {
     stopMenus();
     stopSidenav();
     stopSegmented();
+    stopUptime();
+    stopConsent();
+    stopChips();
     stopSortables.forEach((fn) => fn());
     stopTypewriters.forEach((fn) => fn());
   };

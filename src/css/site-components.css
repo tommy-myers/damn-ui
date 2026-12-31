@@ -1,0 +1,516 @@
+/* ==========================================================================
+   Site Components: FAQ, Uptime Bars, Incident Timeline, Bar List,
+   Pricing Cards, Consent Banner, Choice Chips
+   ========================================================================== */
+
+/* 1. FAQ Accordion (native <details>, CSS-only) */
+.dui-faq {
+  display: grid;
+  gap: 0;
+  border-top: var(--dui-border) solid var(--dui-line);
+}
+
+.dui-faq-item {
+  border-bottom: var(--dui-border) solid var(--dui-line);
+}
+
+.dui-faq-item > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 16px 4px;
+  font-family: var(--dui-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dui-ink);
+  transition: color var(--dui-dur-fast) ease;
+}
+
+.dui-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dui-faq-item > summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--dui-mono);
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--dui-muted);
+  transition: transform var(--dui-dur-fast) var(--dui-ease-out-expo), color var(--dui-dur-fast) ease;
+}
+
+.dui-faq-item > summary:hover {
+  color: #ffffff;
+}
+
+.dui-faq-item[open] > summary::after {
+  color: var(--dui-accent);
+  transform: rotate(45deg);
+}
+
+.dui-faq-body {
+  padding: 0 4px 18px;
+  color: var(--dui-ink-secondary);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.dui-faq-body p {
+  margin: 0 0 10px;
+}
+
+.dui-faq-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* 2. Uptime History Bars (CSS-only strip + optional tooltip) */
+.dui-uptime {
+  display: grid;
+  gap: 10px;
+}
+
+.dui-uptime-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dui-uptime-title {
+  font-family: var(--dui-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dui-ink);
+}
+
+.dui-uptime-pct {
+  font-family: var(--dui-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--dui-green);
+}
+
+.dui-uptime-bars {
+  display: flex;
+  gap: 2px;
+  height: 40px;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
+
+.dui-uptime-bar {
+  flex: 1 1 0;
+  min-width: 2px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--dui-line);
+  cursor: pointer;
+  opacity: 0.88;
+  transition: transform var(--dui-dur-fast) var(--dui-ease-out-expo), opacity var(--dui-dur-fast) ease;
+}
+
+.dui-uptime-bar[data-tone="up"] { background: var(--dui-green); }
+.dui-uptime-bar[data-tone="degraded"] { background: var(--dui-amber); }
+.dui-uptime-bar[data-tone="outage"] { background: var(--dui-red); }
+.dui-uptime-bar[data-tone="nodata"] { background: rgba(255, 255, 255, 0.16); }
+
+.dui-uptime-bar:hover,
+.dui-uptime-bar:focus-visible {
+  opacity: 1;
+  transform: scaleY(1.12);
+  outline: none;
+}
+
+.dui-uptime-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--dui-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+}
+
+.dui-uptime-tip {
+  min-height: 1.3em;
+  font-family: var(--dui-mono);
+  font-size: 0.76rem;
+  color: var(--dui-ink-secondary);
+}
+
+/* 3. Incident Timeline (CSS-only with pulsing live dot) */
+.dui-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  border-left: var(--dui-border) solid var(--dui-line);
+  display: grid;
+  gap: 20px;
+}
+
+.dui-timeline-item {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+
+.dui-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dui-muted);
+  box-shadow: 0 0 0 3px var(--dui-bg);
+}
+
+.dui-timeline-item[data-kind="start"]::before { background: var(--dui-red); }
+.dui-timeline-item[data-kind="returned"]::before { background: var(--dui-orange); }
+.dui-timeline-item[data-kind="recovered"]::before { background: var(--dui-green); }
+.dui-timeline-item[data-kind="live"]::before { background: var(--dui-accent); }
+
+.dui-timeline-item[data-kind="live"]::after {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dui-accent);
+  opacity: 0.55;
+  animation: dui-timeline-pulse 2s var(--dui-ease-out-expo) infinite;
+}
+
+@keyframes dui-timeline-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.dui-timeline-time {
+  font-family: var(--dui-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+}
+
+.dui-timeline-title {
+  font-family: var(--dui-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dui-ink);
+  margin: 0;
+}
+
+.dui-timeline-body {
+  margin: 0;
+  color: var(--dui-ink-secondary);
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+/* 4. Horizontal Bar List (CSS-only ranked bars) */
+.dui-bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dui-bar-row {
+  display: grid;
+  gap: 6px;
+}
+
+.dui-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dui-bar-label {
+  font-family: var(--dui-display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dui-ink);
+}
+
+.dui-bar-val {
+  font-family: var(--dui-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--dui-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dui-bar-track {
+  position: relative;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.dui-bar-fill {
+  height: 100%;
+  width: var(--dui-bar-pct, 0%);
+  background: var(--dui-accent);
+  transform-origin: left center;
+}
+
+.dui-bar-fill[data-tone="good"] { background: var(--dui-green); }
+.dui-bar-fill[data-tone="warn"] { background: var(--dui-amber); }
+.dui-bar-fill[data-tone="bad"] { background: var(--dui-red); }
+
+/* 5. Pricing Cards (auto-fit grid, CSS-only) */
+.dui-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+.dui-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px 20px;
+  border: var(--dui-border) solid var(--dui-line);
+  background: var(--dui-surface);
+}
+
+.dui-plan.is-featured {
+  border-color: var(--dui-accent);
+  box-shadow: inset 0 var(--dui-severity-bar) 0 0 var(--dui-accent);
+}
+
+.dui-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dui-plan-name {
+  margin: 0;
+  font-family: var(--dui-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dui-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--dui-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dui-plan-period {
+  font-family: var(--dui-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+}
+
+.dui-plan-desc {
+  margin: 0;
+  color: var(--dui-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.dui-plan-features {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: var(--dui-border) solid var(--dui-line);
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--dui-ink-secondary);
+}
+
+.dui-plan-features li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dui-plan-features li::before {
+  content: "—";
+  color: var(--dui-accent);
+  font-family: var(--dui-mono);
+}
+
+.dui-plan-cta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.dui-plan-cta .dui-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* 6. Consent Banner (fixed bottom card + inline preview variant) */
+.dui-consent {
+  position: fixed;
+  inset: auto 16px 16px 16px;
+  max-width: 560px;
+  margin-inline: auto;
+  z-index: 60;
+  display: grid;
+  gap: 14px;
+  padding: 18px 20px;
+  border: var(--dui-border) solid var(--dui-line-strong);
+  background: rgba(8, 10, 14, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72);
+}
+
+.dui-consent.is-inline {
+  position: static;
+  inset: auto;
+  margin-inline: 0;
+  z-index: auto;
+  box-shadow: none;
+}
+
+.dui-consent[hidden] {
+  display: none;
+}
+
+.dui-consent-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--dui-ink-secondary);
+}
+
+.dui-consent-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dui-consent-link {
+  margin-left: auto;
+  font-family: var(--dui-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dui-consent-link:hover {
+  color: var(--dui-ink);
+}
+
+/* 7. Choice Chips (single or multi select toggles) */
+.dui-chips {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dui-chips > legend {
+  width: 100%;
+  padding: 0;
+  margin: 0 0 10px;
+  font-family: var(--dui-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+}
+
+.dui-chip {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border: var(--dui-border) solid var(--dui-line);
+  border-radius: var(--dui-radius);
+  background: transparent;
+  color: var(--dui-ink-secondary);
+  font-family: var(--dui-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform var(--dui-dur-fast) var(--dui-ease-out-expo), border-color var(--dui-dur-fast) ease, background var(--dui-dur-fast) ease, color var(--dui-dur-fast) ease;
+}
+
+.dui-chip:hover {
+  border-color: var(--dui-line-strong);
+  color: var(--dui-ink);
+}
+
+.dui-chip:active {
+  transform: scale(0.97);
+}
+
+.dui-chip[aria-pressed="true"] {
+  border-color: var(--dui-accent);
+  background: rgba(142, 182, 255, 0.14);
+  color: #ffffff;
+}
+
+[data-theme="caller"] .dui-chip[aria-pressed="true"] {
+  background: rgba(255, 154, 74, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dui-faq-item > summary::after,
+  .dui-uptime-bar,
+  .dui-chip {
+    transition: none;
+  }
+  .dui-timeline-item[data-kind="live"]::after {
+    animation: none;
+    display: none;
+  }
+}

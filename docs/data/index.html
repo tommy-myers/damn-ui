@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bar List &amp; US Tile Map — Damn UI Docs</title>
+  <meta name="description" content="Ranked horizontal bar lists and a 12x8 CSS Grid US cartogram with zero map libraries." />
+  <link rel="canonical" href="https://damnui.dev/docs/data/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Bar List &amp; US Tile Map — Damn UI Docs" />
+  <meta property="og:description" content="Ranked horizontal bar lists and a 12x8 CSS Grid US cartogram with zero map libraries." />
+  <meta property="og:url" content="https://damnui.dev/docs/data/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Bar List &amp; US Tile Map — Damn UI Docs" />
+  <meta name="twitter:description" content="Ranked horizontal bar lists and a 12x8 CSS Grid US cartogram with zero map libraries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=8c703444" />
+  <link rel="stylesheet" href="../../dist/damn-ui-extras.min.css?v=2410416d" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+                <a href="../../docs/content/" role="menuitem">FAQ &amp; Pricing</a>
+                <a href="../../docs/monitoring/" role="menuitem">Uptime, Timeline &amp; Gauge</a>
+                <a href="../../docs/data/" role="menuitem">Bar List &amp; US Tile Map</a>
+                <a href="../../docs/community/" role="menuitem">Chips, Consent &amp; Comments</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/">Stamps &amp; Pills</a>
+          <a href="../../docs/monitoring/">Uptime, Timeline &amp; Gauge</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <a href="../../docs/data/" aria-current="page">Bar List &amp; US Tile Map</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+          <a href="../../docs/community/">Chips, Consent &amp; Comments</a>
+          <p class="dui-sidenav-group">Content</p>
+          <a href="../../docs/content/">FAQ &amp; Pricing</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Data Display</p>
+        <h1>Bar List &amp; US Tile Map</h1>
+        <p class="dui-docs-desc">Ranked horizontal bar lists and a 12x8 CSS Grid US cartogram with zero map libraries.</p>
+        <section class="dui-doc-component" id="bar-list" aria-labelledby="bar-list-heading">
+          <h2 id="bar-list-heading">Horizontal Bar List</h2>
+          <p class="dui-docs-desc">CSS-only ranked horizontal bar list driven by --dui-bar-pct and optional severity tones.</p>
+          <div class="dui-docs-preview" aria-label="Horizontal Bar List preview">
+<ol class="dui-bar-list">
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">California</span>
+      <span class="dui-bar-val">1,420 · 100%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 100%" data-tone="bad"></div></div>
+  </li>
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">Texas</span>
+      <span class="dui-bar-val">1,085 · 76%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 76%" data-tone="warn"></div></div>
+  </li>
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">New York</span>
+      <span class="dui-bar-val">790 · 56%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 56%"></div></div>
+  </li>
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">Florida</span>
+      <span class="dui-bar-val">412 · 29%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 29%" data-tone="good"></div></div>
+  </li>
+</ol>
+          </div>
+<!-- dui-code:bar-list -->
+        <figure class="dui-code" data-dui-code id="code-bar-list">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Horizontal Bar List</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;ol class=&quot;dui-bar-list&quot;&gt;
+  &lt;li class=&quot;dui-bar-row&quot;&gt;
+    &lt;div class=&quot;dui-bar-head&quot;&gt;
+      &lt;span class=&quot;dui-bar-label&quot;&gt;California&lt;/span&gt;
+      &lt;span class=&quot;dui-bar-val&quot;&gt;1,420 · 100%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dui-bar-track&quot;&gt;&lt;div class=&quot;dui-bar-fill&quot; style=&quot;--dui-bar-pct: 100%&quot; data-tone=&quot;bad&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;dui-bar-row&quot;&gt;
+    &lt;div class=&quot;dui-bar-head&quot;&gt;
+      &lt;span class=&quot;dui-bar-label&quot;&gt;Texas&lt;/span&gt;
+      &lt;span class=&quot;dui-bar-val&quot;&gt;1,085 · 76%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dui-bar-track&quot;&gt;&lt;div class=&quot;dui-bar-fill&quot; style=&quot;--dui-bar-pct: 76%&quot; data-tone=&quot;warn&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;dui-bar-row&quot;&gt;
+    &lt;div class=&quot;dui-bar-head&quot;&gt;
+      &lt;span class=&quot;dui-bar-label&quot;&gt;New York&lt;/span&gt;
+      &lt;span class=&quot;dui-bar-val&quot;&gt;790 · 56%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dui-bar-track&quot;&gt;&lt;div class=&quot;dui-bar-fill&quot; style=&quot;--dui-bar-pct: 56%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;dui-bar-row&quot;&gt;
+    &lt;div class=&quot;dui-bar-head&quot;&gt;
+      &lt;span class=&quot;dui-bar-label&quot;&gt;Florida&lt;/span&gt;
+      &lt;span class=&quot;dui-bar-val&quot;&gt;412 · 29%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;dui-bar-track&quot;&gt;&lt;div class=&quot;dui-bar-fill&quot; style=&quot;--dui-bar-pct: 29%&quot; data-tone=&quot;good&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">ol</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-list&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-row&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-label&quot;</span>&gt;California&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-val&quot;</span>&gt;1,420 · 100%&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-track&quot;</span>&gt;&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-fill&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-bar-pct: 100%&quot;</span> <span class="dui-tok-attr">data-tone</span>=<span class="dui-tok-string">&quot;bad&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">li</span>&gt;
+  &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-row&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-label&quot;</span>&gt;Texas&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-val&quot;</span>&gt;1,085 · 76%&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-track&quot;</span>&gt;&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-fill&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-bar-pct: 76%&quot;</span> <span class="dui-tok-attr">data-tone</span>=<span class="dui-tok-string">&quot;warn&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">li</span>&gt;
+  &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-row&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-label&quot;</span>&gt;New York&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-val&quot;</span>&gt;790 · 56%&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-track&quot;</span>&gt;&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-fill&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-bar-pct: 56%&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">li</span>&gt;
+  &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-row&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-label&quot;</span>&gt;Florida&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-val&quot;</span>&gt;412 · 29%&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-track&quot;</span>&gt;&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bar-fill&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-bar-pct: 29%&quot;</span> <span class="dui-tok-attr">data-tone</span>=<span class="dui-tok-string">&quot;good&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">li</span>&gt;
+&lt;/<span class="dui-tok-tag">ol</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:bar-list -->
+        </section>
+        <section class="dui-doc-component" id="tilemap" aria-labelledby="tilemap-heading">
+          <h2 id="tilemap-heading">US Tile Map</h2>
+          <p class="dui-docs-desc">Optional module (damn-ui/extras): 12×8 CSS Grid US cartogram with 6 intensity levels and legend. Zero map libraries.</p>
+          <div class="dui-docs-preview" aria-label="US Tile Map preview">
+<div class="dui-tilemap">
+  <div class="dui-tilemap-grid" role="group" aria-label="US regional activity tile map">
+    <button type="button" class="dui-tile" style="--x:0;--y:0" data-state="AK" data-level="1" title="Alaska (Level 1)" aria-label="Alaska: Level 1">AK</button>
+    <button type="button" class="dui-tile" style="--x:11;--y:0" data-state="ME" data-level="1" title="Maine (Level 1)" aria-label="Maine: Level 1">ME</button>
+    <button type="button" class="dui-tile" style="--x:6;--y:1" data-state="WI" data-level="2" title="Wisconsin (Level 2)" aria-label="Wisconsin: Level 2">WI</button>
+    <button type="button" class="dui-tile" style="--x:10;--y:1" data-state="VT" data-level="0" title="Vermont (Level 0)" aria-label="Vermont: Level 0">VT</button>
+    <button type="button" class="dui-tile" style="--x:11;--y:1" data-state="NH" data-level="1" title="New Hampshire (Level 1)" aria-label="New Hampshire: Level 1">NH</button>
+    <button type="button" class="dui-tile" style="--x:0;--y:2" data-state="WA" data-level="3" title="Washington (Level 3)" aria-label="Washington: Level 3">WA</button>
+    <button type="button" class="dui-tile" style="--x:1;--y:2" data-state="ID" data-level="1" title="Idaho (Level 1)" aria-label="Idaho: Level 1">ID</button>
+    <button type="button" class="dui-tile" style="--x:2;--y:2" data-state="MT" data-level="0" title="Montana (Level 0)" aria-label="Montana: Level 0">MT</button>
+    <button type="button" class="dui-tile" style="--x:3;--y:2" data-state="ND" data-level="0" title="North Dakota (Level 0)" aria-label="North Dakota: Level 0">ND</button>
+    <button type="button" class="dui-tile" style="--x:4;--y:2" data-state="MN" data-level="2" title="Minnesota (Level 2)" aria-label="Minnesota: Level 2">MN</button>
+    <button type="button" class="dui-tile" style="--x:5;--y:2" data-state="IL" data-level="4" title="Illinois (Level 4)" aria-label="Illinois: Level 4">IL</button>
+    <button type="button" class="dui-tile" style="--x:6;--y:2" data-state="MI" data-level="3" title="Michigan (Level 3)" aria-label="Michigan: Level 3">MI</button>
+    <button type="button" class="dui-tile" style="--x:8;--y:2" data-state="NY" data-level="5" title="New York (Level 5)" aria-label="New York: Level 5">NY</button>
+    <button type="button" class="dui-tile" style="--x:9;--y:2" data-state="MA" data-level="3" title="Massachusetts (Level 3)" aria-label="Massachusetts: Level 3">MA</button>
+    <button type="button" class="dui-tile" style="--x:0;--y:3" data-state="OR" data-level="2" title="Oregon (Level 2)" aria-label="Oregon: Level 2">OR</button>
+    <button type="button" class="dui-tile" style="--x:1;--y:3" data-state="NV" data-level="3" title="Nevada (Level 3)" aria-label="Nevada: Level 3">NV</button>
+    <button type="button" class="dui-tile" style="--x:2;--y:3" data-state="WY" data-level="0" title="Wyoming (Level 0)" aria-label="Wyoming: Level 0">WY</button>
+    <button type="button" class="dui-tile" style="--x:3;--y:3" data-state="SD" data-level="0" title="South Dakota (Level 0)" aria-label="South Dakota: Level 0">SD</button>
+    <button type="button" class="dui-tile" style="--x:4;--y:3" data-state="IA" data-level="1" title="Iowa (Level 1)" aria-label="Iowa: Level 1">IA</button>
+    <button type="button" class="dui-tile" style="--x:5;--y:3" data-state="IN" data-level="2" title="Indiana (Level 2)" aria-label="Indiana: Level 2">IN</button>
+    <button type="button" class="dui-tile" style="--x:6;--y:3" data-state="OH" data-level="3" title="Ohio (Level 3)" aria-label="Ohio: Level 3">OH</button>
+    <button type="button" class="dui-tile" style="--x:7;--y:3" data-state="PA" data-level="4" title="Pennsylvania (Level 4)" aria-label="Pennsylvania: Level 4">PA</button>
+    <button type="button" class="dui-tile" style="--x:8;--y:3" data-state="NJ" data-level="4" title="New Jersey (Level 4)" aria-label="New Jersey: Level 4">NJ</button>
+    <button type="button" class="dui-tile" style="--x:9;--y:3" data-state="CT" data-level="2" title="Connecticut (Level 2)" aria-label="Connecticut: Level 2">CT</button>
+    <button type="button" class="dui-tile" style="--x:10;--y:3" data-state="RI" data-level="1" title="Rhode Island (Level 1)" aria-label="Rhode Island: Level 1">RI</button>
+    <button type="button" class="dui-tile" style="--x:0;--y:4" data-state="CA" data-level="5" title="California (Level 5)" aria-label="California: Level 5">CA</button>
+    <button type="button" class="dui-tile" style="--x:1;--y:4" data-state="UT" data-level="2" title="Utah (Level 2)" aria-label="Utah: Level 2">UT</button>
+    <button type="button" class="dui-tile" style="--x:2;--y:4" data-state="CO" data-level="3" title="Colorado (Level 3)" aria-label="Colorado: Level 3">CO</button>
+    <button type="button" class="dui-tile" style="--x:3;--y:4" data-state="NE" data-level="1" title="Nebraska (Level 1)" aria-label="Nebraska: Level 1">NE</button>
+    <button type="button" class="dui-tile" style="--x:4;--y:4" data-state="MO" data-level="2" title="Missouri (Level 2)" aria-label="Missouri: Level 2">MO</button>
+    <button type="button" class="dui-tile" style="--x:5;--y:4" data-state="KY" data-level="2" title="Kentucky (Level 2)" aria-label="Kentucky: Level 2">KY</button>
+    <button type="button" class="dui-tile" style="--x:6;--y:4" data-state="WV" data-level="1" title="West Virginia (Level 1)" aria-label="West Virginia: Level 1">WV</button>
+    <button type="button" class="dui-tile" style="--x:7;--y:4" data-state="VA" data-level="3" title="Virginia (Level 3)" aria-label="Virginia: Level 3">VA</button>
+    <button type="button" class="dui-tile" style="--x:8;--y:4" data-state="MD" data-level="3" title="Maryland (Level 3)" aria-label="Maryland: Level 3">MD</button>
+    <button type="button" class="dui-tile" style="--x:9;--y:4" data-state="DE" data-level="1" title="Delaware (Level 1)" aria-label="Delaware: Level 1">DE</button>
+    <button type="button" class="dui-tile" style="--x:1;--y:5" data-state="AZ" data-level="4" title="Arizona (Level 4)" aria-label="Arizona: Level 4">AZ</button>
+    <button type="button" class="dui-tile" style="--x:2;--y:5" data-state="NM" data-level="2" title="New Mexico (Level 2)" aria-label="New Mexico: Level 2">NM</button>
+    <button type="button" class="dui-tile" style="--x:3;--y:5" data-state="KS" data-level="1" title="Kansas (Level 1)" aria-label="Kansas: Level 1">KS</button>
+    <button type="button" class="dui-tile" style="--x:4;--y:5" data-state="AR" data-level="1" title="Arkansas (Level 1)" aria-label="Arkansas: Level 1">AR</button>
+    <button type="button" class="dui-tile" style="--x:5;--y:5" data-state="TN" data-level="3" title="Tennessee (Level 3)" aria-label="Tennessee: Level 3">TN</button>
+    <button type="button" class="dui-tile" style="--x:7;--y:5" data-state="NC" data-level="3" title="North Carolina (Level 3)" aria-label="North Carolina: Level 3">NC</button>
+    <button type="button" class="dui-tile" style="--x:8;--y:5" data-state="DC" data-level="4" title="Washington, DC (Level 4)" aria-label="Washington, DC: Level 4">DC</button>
+    <button type="button" class="dui-tile" style="--x:3;--y:6" data-state="OK" data-level="2" title="Oklahoma (Level 2)" aria-label="Oklahoma: Level 2">OK</button>
+    <button type="button" class="dui-tile" style="--x:4;--y:6" data-state="LA" data-level="3" title="Louisiana (Level 3)" aria-label="Louisiana: Level 3">LA</button>
+    <button type="button" class="dui-tile" style="--x:5;--y:6" data-state="MS" data-level="2" title="Mississippi (Level 2)" aria-label="Mississippi: Level 2">MS</button>
+    <button type="button" class="dui-tile" style="--x:6;--y:6" data-state="AL" data-level="2" title="Alabama (Level 2)" aria-label="Alabama: Level 2">AL</button>
+    <button type="button" class="dui-tile" style="--x:7;--y:6" data-state="GA" data-level="4" title="Georgia (Level 4)" aria-label="Georgia: Level 4">GA</button>
+    <button type="button" class="dui-tile" style="--x:8;--y:6" data-state="SC" data-level="3" title="South Carolina (Level 3)" aria-label="South Carolina: Level 3">SC</button>
+    <button type="button" class="dui-tile" style="--x:0;--y:7" data-state="HI" data-level="1" title="Hawaii (Level 1)" aria-label="Hawaii: Level 1">HI</button>
+    <button type="button" class="dui-tile" style="--x:3;--y:7" data-state="TX" data-level="5" title="Texas (Level 5)" aria-label="Texas: Level 5">TX</button>
+    <button type="button" class="dui-tile" style="--x:7;--y:7" data-state="FL" data-level="5" title="Florida (Level 5)" aria-label="Florida: Level 5">FL</button>
+    <button type="button" class="dui-tile" style="--x:9;--y:7" data-state="PR" data-level="2" title="Puerto Rico (Level 2)" aria-label="Puerto Rico: Level 2">PR</button>
+  </div>
+  <div class="dui-tilemap-legend">
+    <span class="dui-tilemap-swatch"><i data-level="0" aria-hidden="true"></i>Quiet</span>
+    <span class="dui-tilemap-swatch"><i data-level="1" aria-hidden="true"></i>Low</span>
+    <span class="dui-tilemap-swatch"><i data-level="2" aria-hidden="true"></i>Normal</span>
+    <span class="dui-tilemap-swatch"><i data-level="3" aria-hidden="true"></i>Elevated</span>
+    <span class="dui-tilemap-swatch"><i data-level="4" aria-hidden="true"></i>High</span>
+    <span class="dui-tilemap-swatch"><i data-level="5" aria-hidden="true"></i>Surge</span>
+  </div>
+</div>
+          </div>
+<!-- dui-code:tilemap -->
+        <figure class="dui-code" data-dui-code id="code-tilemap">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">US Tile Map</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div id=&quot;us-map&quot; class=&quot;dui-tilemap&quot;&gt;&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;us-map&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tilemap&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { renderTileMap } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui/extras/tilemap&quot;</span>;
+<span class="dui-tok-comment">// Load dist/damn-ui-extras.min.css alongside dist/damn-ui.min.css</span>
+
+renderTileMap(document.getElementById(<span class="dui-tok-string">&quot;us-map&quot;</span>), {
+  CA: { level: 5, label: <span class="dui-tok-string">&quot;Surge&quot;</span> },
+  TX: { level: 5, label: <span class="dui-tok-string">&quot;Surge&quot;</span> },
+  NY: { level: 5, label: <span class="dui-tok-string">&quot;Surge&quot;</span> },
+  FL: { level: 5, label: <span class="dui-tok-string">&quot;Surge&quot;</span> },
+  IL: 4, PA: 4, GA: 4, WA: 3, CO: 3, NC: 3
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:tilemap -->
+        </section>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#bar-list">Horizontal Bar List</a>
+        <a href="#tilemap">US Tile Map</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=274b5590" defer></script>
+  <script src="../../dist/damn-ui-extras.iife.min.js?v=9d6b668d" defer></script>
+  <script src="../../demo/demo.js?v=95f2d157" defer></script>
+</body>
+</html>

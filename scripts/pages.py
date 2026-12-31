@@ -101,6 +101,10 @@ PAGES = [
     {"slug": "forms", "group": "Controls", "title": "Switches & Inputs", "desc": "Bouncy switches, underline inputs and banners.", "preview": FORMS, "codes": ["forms"]},
     {"slug": "directory", "group": "Data Display", "title": "Directory Rows", "desc": "Directory and feed rows with a mark, name, metric and status.", "preview": "", "codes": []},
     {"slug": "footer", "group": "Navigation", "title": "Footer", "desc": "Site footer with link columns.", "preview": "", "codes": []},
+    {"slug": "content", "group": "Content", "title": "FAQ & Pricing", "desc": "Native <details> FAQ accordion and auto-fit pricing tier cards. Pure CSS.", "preview": "", "codes": []},
+    {"slug": "monitoring", "group": "Telemetry", "title": "Uptime, Timeline & Gauge", "desc": "Daily uptime history bars, incident timeline with pulsing live marker, and SVG speed-test gauge.", "preview": "", "codes": [], "extras": True},
+    {"slug": "data", "group": "Data Display", "title": "Bar List & US Tile Map", "desc": "Ranked horizontal bar lists and a 12x8 CSS Grid US cartogram with zero map libraries.", "preview": "", "codes": [], "extras": True},
+    {"slug": "community", "group": "Controls", "title": "Chips, Consent & Comments", "desc": "Accessible choice chips, generic consent banner, and comment thread with official replies.", "preview": "", "codes": [], "extras": True},
 ]
 
 SNIPPETS = {e["id"]: e for e in json.loads((ROOT / "examples/snippets.json").read_text())}
@@ -226,7 +230,7 @@ def footer(prefix):
     </div>
   </footer>'''
 
-def shell(prefix, depth, path, title, desc, body, current, extra=""):
+def shell(prefix, depth, path, title, desc, body, current, extra="", extras=False):
     canon = SITE + path
     return f'''<!doctype html>
 <html lang="en" data-theme="outage">
@@ -248,6 +252,7 @@ def shell(prefix, depth, path, title, desc, body, current, extra=""):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{prefix}dist/damn-ui.min.css" />
+  {(f'<link rel="stylesheet" href="{prefix}dist/damn-ui-extras.min.css" />' if extras else "")}
   <link rel="stylesheet" href="{prefix}demo/demo.css" />
   <script>try{{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}}catch(e){{}}</script>
 </head>
@@ -258,6 +263,7 @@ def shell(prefix, depth, path, title, desc, body, current, extra=""):
 {extra}
 {footer(prefix)}
   <script src="{prefix}dist/damn-ui.iife.min.js" defer></script>
+  {(f'<script src="{prefix}dist/damn-ui-extras.iife.min.js" defer></script>' if extras else "")}
   <script src="{prefix}demo/demo.js" defer></script>
 </body>
 </html>
@@ -409,7 +415,7 @@ for p in PAGES:
 {sections}'''
     toc = "\n".join(f'        <a href="#{e["id"]}">{html.escape(e["title"])}</a>' for e in comps)
     body = docs_layout(prefix, p["slug"], main, toc)
-    write(f'docs/{p["slug"]}/index.html', shell(prefix, 2, f'/docs/{p["slug"]}/', f'{p["title"]} — Damn UI Docs', p["desc"], body, "docs"))
+    write(f'docs/{p["slug"]}/index.html', shell(prefix, 2, f'/docs/{p["slug"]}/', f'{p["title"]} — Damn UI Docs', p["desc"], body, "docs", extras=bool(p.get("extras"))))
 
 # examples gallery
 prefix = "../"
@@ -436,7 +442,7 @@ ex_body = f'''  <main id="main" class="dui-wrap">
 {chr(10).join(sections)}
     </div>
   </main>'''
-write("examples/index.html", shell(prefix, 1, "/examples/", "Examples — Damn UI", "Gallery of damn-ui component examples with live previews and copyable code.", ex_body, "examples"))
+write("examples/index.html", shell(prefix, 1, "/examples/", "Examples — Damn UI", "Gallery of damn-ui component examples with live previews and copyable code.", ex_body, "examples", extras=True))
 
 urls = ["/", "/docs/", "/examples/"] + [f'/docs/{p["slug"]}/' for p in PAGES]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

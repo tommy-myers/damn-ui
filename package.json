@@ -25,6 +25,25 @@
       "types": "./dist/motion/index.d.ts",
       "import": "./dist/damn-ui.js",
       "require": "./dist/damn-ui.cjs"
+    },
+    "./extras": {
+      "types": "./dist/extras/index.d.ts",
+      "import": "./dist/damn-ui-extras.js",
+      "require": "./dist/damn-ui-extras.cjs"
+    },
+    "./extras/css": "./dist/damn-ui-extras.css",
+    "./extras/css/min": "./dist/damn-ui-extras.min.css",
+    "./extras/comments": {
+      "types": "./dist/extras/comments.d.ts",
+      "import": "./dist/extras/comments.min.js"
+    },
+    "./extras/tilemap": {
+      "types": "./dist/extras/tilemap.d.ts",
+      "import": "./dist/extras/tilemap.min.js"
+    },
+    "./extras/gauge": {
+      "types": "./dist/extras/gauge.d.ts",
+      "import": "./dist/extras/gauge.min.js"
     }
   },
   "files": [

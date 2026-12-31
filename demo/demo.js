@@ -24,6 +24,7 @@
 
       applyTheme(initialTheme);
       ui.init();
+      if (window.DamnUIExtras) window.DamnUIExtras.initExtras();
 
       document.querySelectorAll("[data-dui-code]").forEach((box) => {
         const copy = box.querySelector(".dui-code-copy");

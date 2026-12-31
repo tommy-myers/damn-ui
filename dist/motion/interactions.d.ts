@@ -28,3 +28,23 @@ export declare function bindSegmented(root?: ParentNode): () => void;
  * Plain anchor links without JS. Uses IntersectionObserver; no scroll listeners.
  */
 export declare function bindSidenav(root?: ParentNode): () => void;
+/**
+ * Optional tooltip binding for .dui-uptime strips.
+ * Reads data-label or aria-label from each .dui-uptime-bar on hover, focus, or click.
+ */
+export declare function bindUptimeBars(root?: ParentNode): () => void;
+export interface ConsentOptions {
+    storageKey?: string;
+    onChoice?: (choice: string) => void;
+}
+/**
+ * Generic consent banner controller.
+ * Remembers the user's choice in localStorage and dispatches a "dui:consent" CustomEvent.
+ * Contains no analytics code.
+ */
+export declare function bindConsent(root?: ParentNode, options?: ConsentOptions): () => void;
+/**
+ * Choice chips toggle controller for single or multi-select chip groups.
+ * Set data-dui-chips="single" for radio-like single selection, or "multi" (default) for multi-select.
+ */
+export declare function bindChips(root?: ParentNode): () => void;

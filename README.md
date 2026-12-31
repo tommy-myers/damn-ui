@@ -872,6 +872,395 @@ Site footer with link columns.
 </footer>
 ```
 
+### FAQ Accordion
+
+Native <details> accordion with hairline rules and a CSS-rotated indicator. Works without JavaScript.
+
+```html
+<div class="dui-faq">
+  <details class="dui-faq-item" open>
+    <summary>Does this work without JavaScript?</summary>
+    <div class="dui-faq-body">
+      <p>Yes. It uses native HTML <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements with CSS-only styling.</p>
+    </div>
+  </details>
+  <details class="dui-faq-item">
+    <summary>Can I switch themes at runtime?</summary>
+    <div class="dui-faq-body">
+      <p>Set <code>data-theme="outage"</code> or <code>data-theme="caller"</code> on the root element. All colors inherit from CSS custom properties.</p>
+    </div>
+  </details>
+  <details class="dui-faq-item">
+    <summary>How is reduced motion handled?</summary>
+    <div class="dui-faq-body">
+      <p>Transitions disable automatically when <code>prefers-reduced-motion: reduce</code> is active.</p>
+    </div>
+  </details>
+</div>
+```
+
+### Pricing Cards
+
+Auto-fit CSS grid of pricing tiers with an accented featured plan. Pure CSS, zero JavaScript.
+
+```html
+<div class="dui-plans">
+  <article class="dui-plan">
+    <div class="dui-plan-head">
+      <h3 class="dui-plan-name">Starter</h3>
+    </div>
+    <p class="dui-plan-price">$0 <span class="dui-plan-period">/ month</span></p>
+    <p class="dui-plan-desc">For personal projects and public status feeds.</p>
+    <ul class="dui-plan-features">
+      <li>5 monitored endpoints</li>
+      <li>60-second probe interval</li>
+      <li>30-day uptime history</li>
+    </ul>
+    <div class="dui-plan-cta">
+      <a class="dui-btn dui-btn-ghost" href="#pricing">Get started</a>
+    </div>
+  </article>
+  <article class="dui-plan is-featured">
+    <div class="dui-plan-head">
+      <h3 class="dui-plan-name">Pro</h3>
+      <span class="dui-pill">Popular</span>
+    </div>
+    <p class="dui-plan-price">$19 <span class="dui-plan-period">/ month</span></p>
+    <p class="dui-plan-desc">For production teams needing real-time alerts.</p>
+    <ul class="dui-plan-features">
+      <li>50 monitored endpoints</li>
+      <li>10-second multi-region checks</li>
+      <li>Webhook &amp; SMS escalation</li>
+    </ul>
+    <div class="dui-plan-cta">
+      <a class="dui-btn dui-btn-solid" href="#pricing">Start Pro</a>
+    </div>
+  </article>
+  <article class="dui-plan">
+    <div class="dui-plan-head">
+      <h3 class="dui-plan-name">Scale</h3>
+    </div>
+    <p class="dui-plan-price">$79 <span class="dui-plan-period">/ month</span></p>
+    <p class="dui-plan-desc">Dedicated capacity and custom SLA reporting.</p>
+    <ul class="dui-plan-features">
+      <li>Unlimited endpoints</li>
+      <li>Custom retention &amp; exports</li>
+      <li>Priority engineering support</li>
+    </ul>
+    <div class="dui-plan-cta">
+      <a class="dui-btn dui-btn-ghost" href="#pricing">Contact sales</a>
+    </div>
+  </article>
+</div>
+```
+
+### Uptime History Bars
+
+CSS-only daily uptime strip with tone states (up, degraded, outage, nodata) and an optional tooltip helper.
+
+```html
+<div class="dui-uptime" data-dui-uptime>
+  <div class="dui-uptime-head">
+    <span class="dui-uptime-title">Core API · 30 Days</span>
+    <span class="dui-uptime-pct">99.94% uptime</span>
+  </div>
+  <div class="dui-uptime-bars" role="group" aria-label="Daily uptime history">
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 1: 100% operational" title="Day 1: 100% operational" aria-label="Day 1: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 2: 100% operational" title="Day 2: 100% operational" aria-label="Day 2: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 3: 100% operational" title="Day 3: 100% operational" aria-label="Day 3: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 4: 100% operational" title="Day 4: 100% operational" aria-label="Day 4: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 5: 100% operational" title="Day 5: 100% operational" aria-label="Day 5: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 6: 100% operational" title="Day 6: 100% operational" aria-label="Day 6: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="degraded" data-label="Day 7: Elevated latency (14m)" title="Day 7: Elevated latency (14m)" aria-label="Day 7: Elevated latency (14m)"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 8: 100% operational" title="Day 8: 100% operational" aria-label="Day 8: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 9: 100% operational" title="Day 9: 100% operational" aria-label="Day 9: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 10: 100% operational" title="Day 10: 100% operational" aria-label="Day 10: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 11: 100% operational" title="Day 11: 100% operational" aria-label="Day 11: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 12: 100% operational" title="Day 12: 100% operational" aria-label="Day 12: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 13: 100% operational" title="Day 13: 100% operational" aria-label="Day 13: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="outage" data-label="Day 14: Regional outage (22m)" title="Day 14: Regional outage (22m)" aria-label="Day 14: Regional outage (22m)"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="degraded" data-label="Day 15: Elevated latency (14m)" title="Day 15: Elevated latency (14m)" aria-label="Day 15: Elevated latency (14m)"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 16: 100% operational" title="Day 16: 100% operational" aria-label="Day 16: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 17: 100% operational" title="Day 17: 100% operational" aria-label="Day 17: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 18: 100% operational" title="Day 18: 100% operational" aria-label="Day 18: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 19: 100% operational" title="Day 19: 100% operational" aria-label="Day 19: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 20: 100% operational" title="Day 20: 100% operational" aria-label="Day 20: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 21: 100% operational" title="Day 21: 100% operational" aria-label="Day 21: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 22: 100% operational" title="Day 22: 100% operational" aria-label="Day 22: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="nodata" data-label="Day 23: No telemetry recorded" title="Day 23: No telemetry recorded" aria-label="Day 23: No telemetry recorded"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 24: 100% operational" title="Day 24: 100% operational" aria-label="Day 24: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 25: 100% operational" title="Day 25: 100% operational" aria-label="Day 25: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 26: 100% operational" title="Day 26: 100% operational" aria-label="Day 26: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 27: 100% operational" title="Day 27: 100% operational" aria-label="Day 27: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="degraded" data-label="Day 28: Elevated latency (14m)" title="Day 28: Elevated latency (14m)" aria-label="Day 28: Elevated latency (14m)"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 29: 100% operational" title="Day 29: 100% operational" aria-label="Day 29: 100% operational"></button>
+    <button type="button" class="dui-uptime-bar" data-tone="up" data-label="Day 30: 100% operational" title="Day 30: 100% operational" aria-label="Day 30: 100% operational"></button>
+  </div>
+  <div class="dui-uptime-foot">
+    <span>30 days ago</span>
+    <span class="dui-uptime-tip" aria-live="polite">Hover or focus a day to inspect</span>
+    <span>Today</span>
+  </div>
+</div>
+```
+
+```js
+import { bindUptimeBars } from "damn-ui";
+
+// Optional: updates .dui-uptime-tip on hover, focus, or click.
+// Static bars still expose native title/aria-label without JS.
+bindUptimeBars();
+```
+
+### Incident Timeline
+
+Vertical event rail with start, returned, recovered, and pulsing live states. Pure CSS.
+
+```html
+<ol class="dui-timeline">
+  <li class="dui-timeline-item" data-kind="live">
+    <time class="dui-timeline-time">14:42 UTC · Now</time>
+    <h3 class="dui-timeline-title">Monitoring recovery</h3>
+    <p class="dui-timeline-body">Error rates returned to baseline across all edge nodes. Observing traffic before closing.</p>
+  </li>
+  <li class="dui-timeline-item" data-kind="returned">
+    <time class="dui-timeline-time">14:19 UTC</time>
+    <h3 class="dui-timeline-title">Partial mitigation deployed</h3>
+    <p class="dui-timeline-body">Traffic shifted away from the degraded upstream cluster; p95 latency dropped below 90 ms.</p>
+  </li>
+  <li class="dui-timeline-item" data-kind="start">
+    <time class="dui-timeline-time">14:05 UTC</time>
+    <h3 class="dui-timeline-title">Elevated 502 responses</h3>
+    <p class="dui-timeline-body">Automated probes detected connection resets on US-East ingress workers.</p>
+  </li>
+  <li class="dui-timeline-item" data-kind="recovered">
+    <time class="dui-timeline-time">Yesterday · 22:10 UTC</time>
+    <h3 class="dui-timeline-title">Scheduled maintenance completed</h3>
+    <p class="dui-timeline-body">Database replica failover finished with zero dropped requests.</p>
+  </li>
+</ol>
+```
+
+### Speed-Test Gauge
+
+Optional module (damn-ui/extras): static SVG 270° arc gauge with a small setGaugeValue() helper. Works statically without JS.
+
+```html
+<div class="dui-gauge" id="demo-gauge" role="meter" aria-label="Throughput" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="312">
+  <svg viewBox="0 0 320 270" class="dui-gauge-svg" role="img" aria-label="312 Mbps">
+    <path d="M 72.32 247.68 A 124 124 0 1 1 247.68 247.68" class="dui-gauge-track" />
+    <path d="M 72.32 247.68 A 124 124 0 1 1 247.68 247.68" class="dui-gauge-fill" stroke-dasharray="584.3" stroke-dashoffset="128.0" data-len="584.3" />
+      <line x1="83.6" y1="236.4" x2="76.6" y2="243.4" class="dui-gauge-tick" />
+      <text x="93.5" y="230.0" class="dui-gauge-label">0</text>
+      <line x1="54.1" y1="181.1" x2="44.3" y2="183.0" class="dui-gauge-tick" />
+      <text x="67.8" y="181.8" class="dui-gauge-label">5</text>
+      <line x1="60.2" y1="118.7" x2="51.0" y2="114.8" class="dui-gauge-tick" />
+      <text x="73.2" y="127.5" class="dui-gauge-label">10</text>
+      <line x1="100.0" y1="70.2" x2="94.4" y2="61.9" class="dui-gauge-tick" />
+      <text x="107.8" y="85.3" class="dui-gauge-label">25</text>
+      <line x1="160.0" y1="52.0" x2="160.0" y2="42.0" class="dui-gauge-tick" />
+      <text x="160.0" y="69.5" class="dui-gauge-label">50</text>
+      <line x1="220.0" y1="70.2" x2="225.6" y2="61.9" class="dui-gauge-tick" />
+      <text x="212.2" y="85.3" class="dui-gauge-label">100</text>
+      <line x1="259.8" y1="118.7" x2="269.0" y2="114.8" class="dui-gauge-tick" />
+      <text x="246.8" y="127.5" class="dui-gauge-label">250</text>
+      <line x1="265.9" y1="181.1" x2="275.7" y2="183.0" class="dui-gauge-tick" />
+      <text x="252.2" y="181.8" class="dui-gauge-label">500</text>
+      <line x1="236.4" y1="236.4" x2="243.4" y2="243.4" class="dui-gauge-tick" />
+      <text x="226.5" y="230.0" class="dui-gauge-label">1000</text>
+    <g class="dui-gauge-needle" style="transform:rotate(345.9deg)">
+      <line x1="160" y1="160" x2="262" y2="160" />
+      <circle cx="160" cy="160" r="7" />
+    </g>
+    <text x="160" y="232" class="dui-gauge-value">312</text>
+    <text x="160" y="252" class="dui-gauge-unit">Mbps</text>
+  </svg>
+</div>
+```
+
+```js
+import { setGaugeValue } from "damn-ui/extras/gauge";
+// Load dist/damn-ui-extras.min.css alongside dist/damn-ui.min.css
+
+const el = document.getElementById("demo-gauge");
+setGaugeValue(el, 840, { unit: "Mbps" });
+```
+
+### Horizontal Bar List
+
+CSS-only ranked horizontal bar list driven by --dui-bar-pct and optional severity tones.
+
+```html
+<ol class="dui-bar-list">
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">California</span>
+      <span class="dui-bar-val">1,420 · 100%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 100%" data-tone="bad"></div></div>
+  </li>
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">Texas</span>
+      <span class="dui-bar-val">1,085 · 76%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 76%" data-tone="warn"></div></div>
+  </li>
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">New York</span>
+      <span class="dui-bar-val">790 · 56%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 56%"></div></div>
+  </li>
+  <li class="dui-bar-row">
+    <div class="dui-bar-head">
+      <span class="dui-bar-label">Florida</span>
+      <span class="dui-bar-val">412 · 29%</span>
+    </div>
+    <div class="dui-bar-track"><div class="dui-bar-fill" style="--dui-bar-pct: 29%" data-tone="good"></div></div>
+  </li>
+</ol>
+```
+
+### US Tile Map
+
+Optional module (damn-ui/extras): 12×8 CSS Grid US cartogram with 6 intensity levels and legend. Zero map libraries.
+
+```html
+<div id="us-map" class="dui-tilemap"></div>
+```
+
+```js
+import { renderTileMap } from "damn-ui/extras/tilemap";
+// Load dist/damn-ui-extras.min.css alongside dist/damn-ui.min.css
+
+renderTileMap(document.getElementById("us-map"), {
+  CA: { level: 5, label: "Surge" },
+  TX: { level: 5, label: "Surge" },
+  NY: { level: 5, label: "Surge" },
+  FL: { level: 5, label: "Surge" },
+  IL: 4, PA: 4, GA: 4, WA: 3, CO: 3, NC: 3
+});
+```
+
+### Choice Chips
+
+Accessible 44px toggle chips supporting single or multi-select via aria-pressed and bindChips().
+
+```html
+<fieldset class="dui-chips" data-dui-chips="multi">
+  <legend>What is affected?</legend>
+  <button type="button" class="dui-chip" data-value="login" aria-pressed="true">Login</button>
+  <button type="button" class="dui-chip" data-value="api" aria-pressed="true">API</button>
+  <button type="button" class="dui-chip" data-value="checkout" aria-pressed="false">Checkout</button>
+  <button type="button" class="dui-chip" data-value="mobile" aria-pressed="false">Mobile App</button>
+  <button type="button" class="dui-chip" data-value="dashboard" aria-pressed="false">Dashboard</button>
+</fieldset>
+```
+
+```js
+import { bindChips } from "damn-ui";
+
+bindChips();
+document.addEventListener("dui:chips-change", (e) => {
+  console.log("Selected:", e.detail.values);
+});
+```
+
+### Consent Banner
+
+Fixed bottom consent card with Allow all, Essential only, and privacy link. Optional bindConsent() saves choice to localStorage.
+
+```html
+<section class="dui-consent" data-dui-consent-banner data-storage-key="site-consent" role="dialog" aria-label="Cookie preferences" hidden>
+  <p class="dui-consent-text">We use essential storage to keep the site working, plus optional diagnostics to improve reliability.</p>
+  <div class="dui-consent-actions">
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-consent="all">Allow all</button>
+    <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-consent="essential">Essential only</button>
+    <a class="dui-consent-link" href="/privacy#choices">Privacy choices</a>
+  </div>
+</section>
+```
+
+```js
+import { bindConsent } from "damn-ui";
+
+bindConsent(document, {
+  storageKey: "site-consent",
+  onChoice(choice) {
+    console.log("Consent choice:", choice);
+  }
+});
+```
+
+### Comment Thread
+
+Optional module (damn-ui/extras): comment composer, entries, official reply callout, report link, and Older pagination. No backend assumptions.
+
+```html
+<section class="dui-comments" data-dui-comments aria-label="Status discussion">
+  <form class="dui-comment-form">
+    <label class="dui-label" for="dui-comment-input">Add a report</label>
+    <textarea class="dui-textarea" id="dui-comment-input" rows="3" placeholder="Share what you are seeing and your region..."></textarea>
+    <div class="dui-comment-form-foot">
+      <span class="dui-comment-status" role="status" aria-live="polite"></span>
+      <button type="submit" class="dui-btn dui-btn-sm dui-btn-solid">Post comment</button>
+    </div>
+  </form>
+  <ol class="dui-comment-list">
+    <li class="dui-comment-entry" data-comment-id="c-102">
+      <div class="dui-comment-meta">
+        <span class="dui-comment-author">Alex R.</span>
+        <time class="dui-comment-time">4 min ago · Chicago</time>
+      </div>
+      <p class="dui-comment-body">API requests are timing out on the v2 webhook endpoint since 14:05 UTC.</p>
+      <div class="dui-comment-official">
+        <span class="dui-comment-official-badge">Official reply</span>
+        <div class="dui-comment-meta">
+          <span class="dui-comment-author">Operations Team</span>
+          <time class="dui-comment-time">2 min ago</time>
+        </div>
+        <p class="dui-comment-body">Confirmed — traffic has been rerouted off the affected ingress pool. Retries should succeed now.</p>
+      </div>
+      <div class="dui-comment-foot">
+        <button type="button" class="dui-comment-report">Report</button>
+      </div>
+    </li>
+    <li class="dui-comment-entry" data-comment-id="c-101">
+      <div class="dui-comment-meta">
+        <span class="dui-comment-author">Jordan M.</span>
+        <time class="dui-comment-time">12 min ago · Dallas</time>
+      </div>
+      <p class="dui-comment-body">Seeing intermittent 502s when loading account settings on mobile.</p>
+      <div class="dui-comment-foot">
+        <button type="button" class="dui-comment-report">Report</button>
+      </div>
+    </li>
+  </ol>
+  <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-comments-more">Older comments</button>
+</section>
+```
+
+```js
+import { bindComments } from "damn-ui/extras/comments";
+// Load dist/damn-ui-extras.min.css alongside dist/damn-ui.min.css
+
+bindComments(document, {
+  async onSubmit(text, form) {
+    // Wire to your own endpoint here
+    console.log("Submit:", text);
+    form.reset();
+  },
+  onReport(id) {
+    console.log("Report comment:", id);
+  },
+  onLoadMore(btn) {
+    btn.disabled = true;
+  }
+});
+```
+
 <!-- dui-examples:end -->
 
 ## License

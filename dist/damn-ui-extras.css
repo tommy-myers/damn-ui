@@ -1,0 +1,285 @@
+/* src/css/extras.css */
+.dui-comments {
+  display: grid;
+  gap: 20px;
+}
+.dui-comment-form {
+  display: grid;
+  gap: 12px;
+}
+.dui-comment-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dui-comment-status {
+  min-height: 1.4em;
+  font-family: var(--dui-mono);
+  font-size: 0.76rem;
+  color: var(--dui-muted);
+}
+.dui-comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.dui-comment-entry {
+  padding: 16px 0;
+  border-top: var(--dui-border) solid var(--dui-line);
+  display: grid;
+  gap: 8px;
+}
+.dui-comment-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dui-comment-author {
+  font-family: var(--dui-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dui-ink);
+}
+.dui-comment-time {
+  font-family: var(--dui-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--dui-muted);
+}
+.dui-comment-body {
+  margin: 0;
+  color: var(--dui-ink-secondary);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dui-comment-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dui-comment-report {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--dui-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dui-comment-report:hover {
+  color: var(--dui-ink);
+}
+.dui-comment-official {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: var(--dui-border) solid var(--dui-line);
+  border-left: var(--dui-severity-bar) solid var(--dui-accent);
+  background: rgba(142, 182, 255, 0.06);
+  display: grid;
+  gap: 6px;
+}
+[data-theme=caller] .dui-comment-official {
+  background: rgba(255, 154, 74, 0.07);
+}
+.dui-comment-official-badge {
+  font-family: var(--dui-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dui-accent);
+}
+.dui-comments-more {
+  justify-self: start;
+}
+.dui-tilemap {
+  display: grid;
+  gap: 14px;
+}
+.dui-tilemap-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 680px;
+}
+.dui-tile {
+  grid-column: calc(var(--x) + 1);
+  grid-row: calc(var(--y) + 1);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: var(--dui-border) solid var(--dui-line);
+  background: var(--dui-surface);
+  color: var(--dui-ink);
+  font-family: var(--dui-mono);
+  font-size: clamp(0.62rem, 1.3vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--dui-dur-fast) var(--dui-ease-out-expo), border-color var(--dui-dur-fast) ease;
+}
+.dui-tile:hover,
+.dui-tile:focus-visible {
+  transform: scale(1.08);
+  border-color: #ffffff;
+  z-index: 2;
+  outline: none;
+}
+.dui-tile[data-level="0"] {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--dui-muted);
+}
+.dui-tile[data-level="1"] {
+  background: rgba(142, 182, 255, 0.16);
+  border-color: rgba(142, 182, 255, 0.35);
+}
+.dui-tile[data-level="2"] {
+  background: rgba(125, 255, 161, 0.18);
+  border-color: rgba(125, 255, 161, 0.42);
+}
+.dui-tile[data-level="3"] {
+  background: rgba(255, 193, 77, 0.24);
+  border-color: rgba(255, 193, 77, 0.55);
+  color: #ffffff;
+}
+.dui-tile[data-level="4"] {
+  background: rgba(255, 154, 74, 0.34);
+  border-color: rgba(255, 154, 74, 0.68);
+  color: #ffffff;
+}
+.dui-tile[data-level="5"] {
+  background: rgba(255, 91, 69, 0.44);
+  border-color: rgba(255, 91, 69, 0.85);
+  color: #ffffff;
+}
+.dui-tilemap-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-family: var(--dui-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+}
+.dui-tilemap-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dui-tilemap-swatch i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: var(--dui-border) solid var(--dui-line);
+}
+.dui-tilemap-swatch i[data-level="0"] {
+  background: rgba(255, 255, 255, 0.04);
+}
+.dui-tilemap-swatch i[data-level="1"] {
+  background: rgba(142, 182, 255, 0.22);
+  border-color: rgba(142, 182, 255, 0.45);
+}
+.dui-tilemap-swatch i[data-level="2"] {
+  background: rgba(125, 255, 161, 0.22);
+  border-color: rgba(125, 255, 161, 0.45);
+}
+.dui-tilemap-swatch i[data-level="3"] {
+  background: rgba(255, 193, 77, 0.30);
+  border-color: rgba(255, 193, 77, 0.55);
+}
+.dui-tilemap-swatch i[data-level="4"] {
+  background: rgba(255, 154, 74, 0.38);
+  border-color: rgba(255, 154, 74, 0.68);
+}
+.dui-tilemap-swatch i[data-level="5"] {
+  background: rgba(255, 91, 69, 0.48);
+  border-color: rgba(255, 91, 69, 0.85);
+}
+.dui-gauge {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 340px;
+}
+.dui-gauge-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.dui-gauge-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 12;
+  stroke-linecap: butt;
+}
+.dui-gauge-fill {
+  fill: none;
+  stroke: var(--dui-accent);
+  stroke-width: 12;
+  stroke-linecap: butt;
+  transition: stroke-dashoffset var(--dui-dur-base) var(--dui-ease-out-expo);
+}
+.dui-gauge-tick {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.5;
+}
+.dui-gauge-label {
+  fill: var(--dui-muted);
+  font-family: var(--dui-mono);
+  font-size: 10px;
+  text-anchor: middle;
+}
+.dui-gauge-needle {
+  transform-origin: 160px 160px;
+  transition: transform var(--dui-dur-base) var(--dui-ease-out-expo);
+}
+.dui-gauge-needle line {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.dui-gauge-needle circle {
+  fill: var(--dui-accent);
+  stroke: var(--dui-bg);
+  stroke-width: 2;
+}
+.dui-gauge-value {
+  fill: #ffffff;
+  font-family: var(--dui-display);
+  font-weight: 700;
+  font-size: 46px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.dui-gauge-unit {
+  fill: var(--dui-muted);
+  font-family: var(--dui-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-anchor: middle;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dui-tile,
+  .dui-gauge-fill,
+  .dui-gauge-needle {
+    transition: none;
+  }
+}

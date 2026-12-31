@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAQ &amp; Pricing — Damn UI Docs</title>
+  <meta name="description" content="Native &lt;details&gt; FAQ accordion and auto-fit pricing tier cards. Pure CSS." />
+  <link rel="canonical" href="https://damnui.dev/docs/content/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="FAQ &amp; Pricing — Damn UI Docs" />
+  <meta property="og:description" content="Native &lt;details&gt; FAQ accordion and auto-fit pricing tier cards. Pure CSS." />
+  <meta property="og:url" content="https://damnui.dev/docs/content/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="FAQ &amp; Pricing — Damn UI Docs" />
+  <meta name="twitter:description" content="Native &lt;details&gt; FAQ accordion and auto-fit pricing tier cards. Pure CSS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=8c703444" />
+  
+  <link rel="stylesheet" href="../../demo/demo.css?v=0fcce34f" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+                <a href="../../docs/content/" role="menuitem">FAQ &amp; Pricing</a>
+                <a href="../../docs/monitoring/" role="menuitem">Uptime, Timeline &amp; Gauge</a>
+                <a href="../../docs/data/" role="menuitem">Bar List &amp; US Tile Map</a>
+                <a href="../../docs/community/" role="menuitem">Chips, Consent &amp; Comments</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/">Stamps &amp; Pills</a>
+          <a href="../../docs/monitoring/">Uptime, Timeline &amp; Gauge</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <a href="../../docs/data/">Bar List &amp; US Tile Map</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+          <a href="../../docs/community/">Chips, Consent &amp; Comments</a>
+          <p class="dui-sidenav-group">Content</p>
+          <a href="../../docs/content/" aria-current="page">FAQ &amp; Pricing</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Content</p>
+        <h1>FAQ &amp; Pricing</h1>
+        <p class="dui-docs-desc">Native &lt;details&gt; FAQ accordion and auto-fit pricing tier cards. Pure CSS.</p>
+        <section class="dui-doc-component" id="faq" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">FAQ Accordion</h2>
+          <p class="dui-docs-desc">Native &lt;details&gt; accordion with hairline rules and a CSS-rotated indicator. Works without JavaScript.</p>
+          <div class="dui-docs-preview" aria-label="FAQ Accordion preview">
+<div class="dui-faq">
+  <details class="dui-faq-item" open>
+    <summary>Does this work without JavaScript?</summary>
+    <div class="dui-faq-body">
+      <p>Yes. It uses native HTML <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> elements with CSS-only styling.</p>
+    </div>
+  </details>
+  <details class="dui-faq-item">
+    <summary>Can I switch themes at runtime?</summary>
+    <div class="dui-faq-body">
+      <p>Set <code>data-theme="outage"</code> or <code>data-theme="caller"</code> on the root element. All colors inherit from CSS custom properties.</p>
+    </div>
+  </details>
+  <details class="dui-faq-item">
+    <summary>How is reduced motion handled?</summary>
+    <div class="dui-faq-body">
+      <p>Transitions disable automatically when <code>prefers-reduced-motion: reduce</code> is active.</p>
+    </div>
+  </details>
+</div>
+          </div>
+<!-- dui-code:faq -->
+        <figure class="dui-code" data-dui-code id="code-faq">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">FAQ Accordion</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-faq&quot;&gt;
+  &lt;details class=&quot;dui-faq-item&quot; open&gt;
+    &lt;summary&gt;Does this work without JavaScript?&lt;/summary&gt;
+    &lt;div class=&quot;dui-faq-body&quot;&gt;
+      &lt;p&gt;Yes. It uses native HTML &lt;code&gt;&amp;lt;details&amp;gt;&lt;/code&gt; and &lt;code&gt;&amp;lt;summary&amp;gt;&lt;/code&gt; elements with CSS-only styling.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class=&quot;dui-faq-item&quot;&gt;
+    &lt;summary&gt;Can I switch themes at runtime?&lt;/summary&gt;
+    &lt;div class=&quot;dui-faq-body&quot;&gt;
+      &lt;p&gt;Set &lt;code&gt;data-theme=&quot;outage&quot;&lt;/code&gt; or &lt;code&gt;data-theme=&quot;caller&quot;&lt;/code&gt; on the root element. All colors inherit from CSS custom properties.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details class=&quot;dui-faq-item&quot;&gt;
+    &lt;summary&gt;How is reduced motion handled?&lt;/summary&gt;
+    &lt;div class=&quot;dui-faq-body&quot;&gt;
+      &lt;p&gt;Transitions disable automatically when &lt;code&gt;prefers-reduced-motion: reduce&lt;/code&gt; is active.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">details</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq-item&quot;</span> open&gt;
+    &lt;<span class="dui-tok-tag">summary</span>&gt;Does this work without JavaScript?&lt;/<span class="dui-tok-tag">summary</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq-body&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">p</span>&gt;Yes. It uses native HTML &lt;<span class="dui-tok-tag">code</span>&gt;&amp;lt;details&amp;gt;&lt;/<span class="dui-tok-tag">code</span>&gt; and &lt;<span class="dui-tok-tag">code</span>&gt;&amp;lt;summary&amp;gt;&lt;/<span class="dui-tok-tag">code</span>&gt; elements with CSS-only styling.&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">details</span>&gt;
+  &lt;<span class="dui-tok-tag">details</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq-item&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">summary</span>&gt;Can I switch themes at runtime?&lt;/<span class="dui-tok-tag">summary</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq-body&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">p</span>&gt;Set &lt;<span class="dui-tok-tag">code</span>&gt;data-theme=&quot;outage&quot;&lt;/<span class="dui-tok-tag">code</span>&gt; or &lt;<span class="dui-tok-tag">code</span>&gt;data-theme=&quot;caller&quot;&lt;/<span class="dui-tok-tag">code</span>&gt; on the root element. All colors inherit from CSS custom properties.&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">details</span>&gt;
+  &lt;<span class="dui-tok-tag">details</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq-item&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">summary</span>&gt;How is reduced motion handled?&lt;/<span class="dui-tok-tag">summary</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-faq-body&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">p</span>&gt;Transitions disable automatically when &lt;<span class="dui-tok-tag">code</span>&gt;prefers-reduced-motion: reduce&lt;/<span class="dui-tok-tag">code</span>&gt; is active.&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">details</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:faq -->
+        </section>
+        <section class="dui-doc-component" id="pricing" aria-labelledby="pricing-heading">
+          <h2 id="pricing-heading">Pricing Cards</h2>
+          <p class="dui-docs-desc">Auto-fit CSS grid of pricing tiers with an accented featured plan. Pure CSS, zero JavaScript.</p>
+          <div class="dui-docs-preview" aria-label="Pricing Cards preview">
+<div class="dui-plans">
+  <article class="dui-plan">
+    <div class="dui-plan-head">
+      <h3 class="dui-plan-name">Starter</h3>
+    </div>
+    <p class="dui-plan-price">$0 <span class="dui-plan-period">/ month</span></p>
+    <p class="dui-plan-desc">For personal projects and public status feeds.</p>
+    <ul class="dui-plan-features">
+      <li>5 monitored endpoints</li>
+      <li>60-second probe interval</li>
+      <li>30-day uptime history</li>
+    </ul>
+    <div class="dui-plan-cta">
+      <a class="dui-btn dui-btn-ghost" href="#pricing">Get started</a>
+    </div>
+  </article>
+  <article class="dui-plan is-featured">
+    <div class="dui-plan-head">
+      <h3 class="dui-plan-name">Pro</h3>
+      <span class="dui-pill">Popular</span>
+    </div>
+    <p class="dui-plan-price">$19 <span class="dui-plan-period">/ month</span></p>
+    <p class="dui-plan-desc">For production teams needing real-time alerts.</p>
+    <ul class="dui-plan-features">
+      <li>50 monitored endpoints</li>
+      <li>10-second multi-region checks</li>
+      <li>Webhook &amp; SMS escalation</li>
+    </ul>
+    <div class="dui-plan-cta">
+      <a class="dui-btn dui-btn-solid" href="#pricing">Start Pro</a>
+    </div>
+  </article>
+  <article class="dui-plan">
+    <div class="dui-plan-head">
+      <h3 class="dui-plan-name">Scale</h3>
+    </div>
+    <p class="dui-plan-price">$79 <span class="dui-plan-period">/ month</span></p>
+    <p class="dui-plan-desc">Dedicated capacity and custom SLA reporting.</p>
+    <ul class="dui-plan-features">
+      <li>Unlimited endpoints</li>
+      <li>Custom retention &amp; exports</li>
+      <li>Priority engineering support</li>
+    </ul>
+    <div class="dui-plan-cta">
+      <a class="dui-btn dui-btn-ghost" href="#pricing">Contact sales</a>
+    </div>
+  </article>
+</div>
+          </div>
+<!-- dui-code:pricing -->
+        <figure class="dui-code" data-dui-code id="code-pricing">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Pricing Cards</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-plans&quot;&gt;
+  &lt;article class=&quot;dui-plan&quot;&gt;
+    &lt;div class=&quot;dui-plan-head&quot;&gt;
+      &lt;h3 class=&quot;dui-plan-name&quot;&gt;Starter&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;dui-plan-price&quot;&gt;$0 &lt;span class=&quot;dui-plan-period&quot;&gt;/ month&lt;/span&gt;&lt;/p&gt;
+    &lt;p class=&quot;dui-plan-desc&quot;&gt;For personal projects and public status feeds.&lt;/p&gt;
+    &lt;ul class=&quot;dui-plan-features&quot;&gt;
+      &lt;li&gt;5 monitored endpoints&lt;/li&gt;
+      &lt;li&gt;60-second probe interval&lt;/li&gt;
+      &lt;li&gt;30-day uptime history&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class=&quot;dui-plan-cta&quot;&gt;
+      &lt;a class=&quot;dui-btn dui-btn-ghost&quot; href=&quot;#pricing&quot;&gt;Get started&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;dui-plan is-featured&quot;&gt;
+    &lt;div class=&quot;dui-plan-head&quot;&gt;
+      &lt;h3 class=&quot;dui-plan-name&quot;&gt;Pro&lt;/h3&gt;
+      &lt;span class=&quot;dui-pill&quot;&gt;Popular&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;dui-plan-price&quot;&gt;$19 &lt;span class=&quot;dui-plan-period&quot;&gt;/ month&lt;/span&gt;&lt;/p&gt;
+    &lt;p class=&quot;dui-plan-desc&quot;&gt;For production teams needing real-time alerts.&lt;/p&gt;
+    &lt;ul class=&quot;dui-plan-features&quot;&gt;
+      &lt;li&gt;50 monitored endpoints&lt;/li&gt;
+      &lt;li&gt;10-second multi-region checks&lt;/li&gt;
+      &lt;li&gt;Webhook &amp;amp; SMS escalation&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class=&quot;dui-plan-cta&quot;&gt;
+      &lt;a class=&quot;dui-btn dui-btn-solid&quot; href=&quot;#pricing&quot;&gt;Start Pro&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;dui-plan&quot;&gt;
+    &lt;div class=&quot;dui-plan-head&quot;&gt;
+      &lt;h3 class=&quot;dui-plan-name&quot;&gt;Scale&lt;/h3&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;dui-plan-price&quot;&gt;$79 &lt;span class=&quot;dui-plan-period&quot;&gt;/ month&lt;/span&gt;&lt;/p&gt;
+    &lt;p class=&quot;dui-plan-desc&quot;&gt;Dedicated capacity and custom SLA reporting.&lt;/p&gt;
+    &lt;ul class=&quot;dui-plan-features&quot;&gt;
+      &lt;li&gt;Unlimited endpoints&lt;/li&gt;
+      &lt;li&gt;Custom retention &amp;amp; exports&lt;/li&gt;
+      &lt;li&gt;Priority engineering support&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class=&quot;dui-plan-cta&quot;&gt;
+      &lt;a class=&quot;dui-btn dui-btn-ghost&quot; href=&quot;#pricing&quot;&gt;Contact sales&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plans&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">article</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">h3</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-name&quot;</span>&gt;Starter&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-price&quot;</span>&gt;$0 &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-period&quot;</span>&gt;/ month&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-desc&quot;</span>&gt;For personal projects and public status feeds.&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-features&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;5 monitored endpoints&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;60-second probe interval&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;30-day uptime history&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;/<span class="dui-tok-tag">ul</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-cta&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-ghost&quot;</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#pricing&quot;</span>&gt;Get started&lt;/<span class="dui-tok-tag">a</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">article</span>&gt;
+  &lt;<span class="dui-tok-tag">article</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan is-featured&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">h3</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-name&quot;</span>&gt;Pro&lt;/<span class="dui-tok-tag">h3</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span>&gt;Popular&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-price&quot;</span>&gt;$19 &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-period&quot;</span>&gt;/ month&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-desc&quot;</span>&gt;For production teams needing real-time alerts.&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-features&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;50 monitored endpoints&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;10-second multi-region checks&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;Webhook &amp;amp; SMS escalation&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;/<span class="dui-tok-tag">ul</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-cta&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-solid&quot;</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#pricing&quot;</span>&gt;Start Pro&lt;/<span class="dui-tok-tag">a</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">article</span>&gt;
+  &lt;<span class="dui-tok-tag">article</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-head&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">h3</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-name&quot;</span>&gt;Scale&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-price&quot;</span>&gt;$79 &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-period&quot;</span>&gt;/ month&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-desc&quot;</span>&gt;Dedicated capacity and custom SLA reporting.&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-features&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;Unlimited endpoints&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;Custom retention &amp;amp; exports&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;Priority engineering support&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;/<span class="dui-tok-tag">ul</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-plan-cta&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">a</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-ghost&quot;</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;#pricing&quot;</span>&gt;Contact sales&lt;/<span class="dui-tok-tag">a</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">article</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:pricing -->
+        </section>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#faq">FAQ Accordion</a>
+        <a href="#pricing">Pricing Cards</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=274b5590" defer></script>
+  
+  <script src="../../demo/demo.js?v=95f2d157" defer></script>
+</body>
+</html>

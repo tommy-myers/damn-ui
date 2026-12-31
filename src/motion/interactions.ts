@@ -478,3 +478,145 @@ export function bindSidenav(root: ParentNode = document): () => void {
   targets.forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
+
+/**
+ * Optional tooltip binding for .dui-uptime strips.
+ * Reads data-label or aria-label from each .dui-uptime-bar on hover, focus, or click.
+ */
+export function bindUptimeBars(root: ParentNode = document): () => void {
+  const cleanups: Array<() => void> = [];
+
+  root.querySelectorAll<HTMLElement>("[data-dui-uptime], .dui-uptime").forEach((wrap) => {
+    if (wrap.dataset.duiUptimeBound) return;
+    const tip = wrap.querySelector<HTMLElement>(".dui-uptime-tip");
+    if (!tip) return;
+    wrap.dataset.duiUptimeBound = "1";
+    const defaultText = tip.textContent || "";
+
+    const show = (e: Event) => {
+      const bar = (e.target as HTMLElement | null)?.closest<HTMLElement>(".dui-uptime-bar");
+      if (!bar) return;
+      const label = bar.dataset.label || bar.getAttribute("aria-label") || bar.getAttribute("title") || "";
+      if (label) tip.textContent = label;
+    };
+    const reset = () => {
+      tip.textContent = defaultText;
+    };
+
+    wrap.addEventListener("pointerover", show);
+    wrap.addEventListener("focusin", show);
+    wrap.addEventListener("click", show);
+    wrap.addEventListener("pointerleave", reset);
+
+    cleanups.push(() => {
+      wrap.removeEventListener("pointerover", show);
+      wrap.removeEventListener("focusin", show);
+      wrap.removeEventListener("click", show);
+      wrap.removeEventListener("pointerleave", reset);
+      delete wrap.dataset.duiUptimeBound;
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}
+
+export interface ConsentOptions {
+  storageKey?: string;
+  onChoice?: (choice: string) => void;
+}
+
+/**
+ * Generic consent banner controller.
+ * Remembers the user's choice in localStorage and dispatches a "dui:consent" CustomEvent.
+ * Contains no analytics code.
+ */
+export function bindConsent(root: ParentNode = document, options: ConsentOptions = {}): () => void {
+  const cleanups: Array<() => void> = [];
+
+  root.querySelectorAll<HTMLElement>("[data-dui-consent-banner]").forEach((banner) => {
+    if (banner.dataset.duiConsentBound) return;
+    banner.dataset.duiConsentBound = "1";
+
+    const key = banner.dataset.storageKey || options.storageKey || "dui-consent";
+    const isPreview = banner.hasAttribute("data-dui-consent-preview");
+    const status = banner.querySelector<HTMLElement>("[data-dui-consent-status]");
+
+    if (!isPreview) {
+      let saved: string | null = null;
+      try {
+        saved = window.localStorage.getItem(key);
+      } catch {}
+      banner.hidden = Boolean(saved);
+    }
+
+    const onClick = (e: MouseEvent) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-dui-consent]");
+      if (!btn || !banner.contains(btn)) return;
+      const choice = btn.dataset.duiConsent || "";
+      if (!choice) return;
+
+      if (!isPreview) {
+        try {
+          window.localStorage.setItem(key, choice);
+        } catch {}
+        banner.hidden = true;
+      } else if (status) {
+        status.textContent = "Saved choice: " + choice;
+      }
+
+      options.onChoice?.(choice);
+      banner.dispatchEvent(new CustomEvent("dui:consent", { bubbles: true, detail: { choice, storageKey: key } }));
+    };
+
+    banner.addEventListener("click", onClick);
+    cleanups.push(() => {
+      banner.removeEventListener("click", onClick);
+      delete banner.dataset.duiConsentBound;
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}
+
+/**
+ * Choice chips toggle controller for single or multi-select chip groups.
+ * Set data-dui-chips="single" for radio-like single selection, or "multi" (default) for multi-select.
+ */
+export function bindChips(root: ParentNode = document): () => void {
+  const cleanups: Array<() => void> = [];
+
+  root.querySelectorAll<HTMLElement>("[data-dui-chips]").forEach((group) => {
+    if (group.dataset.duiChipsBound) return;
+    group.dataset.duiChipsBound = "1";
+
+    const mode = group.dataset.duiChips === "single" ? "single" : "multi";
+
+    const onClick = (e: MouseEvent) => {
+      const chip = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>(".dui-chip");
+      if (!chip || !group.contains(chip)) return;
+
+      const chips = Array.from(group.querySelectorAll<HTMLButtonElement>(".dui-chip"));
+      const currentlyPressed = chip.getAttribute("aria-pressed") === "true";
+
+      if (mode === "single") {
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip ? !currentlyPressed : false)));
+      } else {
+        chip.setAttribute("aria-pressed", String(!currentlyPressed));
+      }
+
+      const values = chips
+        .filter((c) => c.getAttribute("aria-pressed") === "true")
+        .map((c) => c.dataset.value || c.textContent?.trim() || "");
+
+      group.dispatchEvent(new CustomEvent("dui:chips-change", { bubbles: true, detail: { values, mode } }));
+    };
+
+    group.addEventListener("click", onClick);
+    cleanups.push(() => {
+      group.removeEventListener("click", onClick);
+      delete group.dataset.duiChipsBound;
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}
