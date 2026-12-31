@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Getting Started — Damn UI Docs</title>
+  <meta name="description" content="Install damn-ui from npm, a CDN, or vendored files, and set the outage or caller theme and density." />
+  <link rel="canonical" href="https://ui.damnisitdown.com/docs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Getting Started — Damn UI Docs" />
+  <meta property="og:description" content="Install damn-ui from npm, a CDN, or vendored files, and set the outage or caller theme and density." />
+  <meta property="og:url" content="https://ui.damnisitdown.com/docs/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Getting Started — Damn UI Docs" />
+  <meta name="twitter:description" content="Install damn-ui from npm, a CDN, or vendored files, and set the outage or caller theme and density." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../dist/damn-ui.min.css?v=6e40aa59" />
+  <link rel="stylesheet" href="../demo/demo.css?v=1f06209b" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../docs/" aria-current="page">Docs</a>
+            <a href="../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../docs/" role="menuitem">Getting Started</a>
+                <a href="../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../docs/footer/" role="menuitem">Footer</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../docs/" aria-current="page">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../docs/menu/">Drop Menu</a>
+          <a href="../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../docs/stats/">Rolling Stats</a>
+          <a href="../docs/verdict/">Status Verdict</a>
+          <a href="../docs/incidents/">Incident Lists</a>
+          <a href="../docs/sortable/">Sortable Cards</a>
+          <a href="../docs/status/">Stamps &amp; Pills</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../docs/directory/">Directory Rows</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../docs/forms/">Switches &amp; Inputs</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs</p>
+        <h1>Getting Started</h1>
+        <p class="dui-docs-desc">Install damn-ui from npm, a CDN, or vendored files, then set a theme and density.</p>
+        <h2 id="install">Install</h2>
+        <p>npm:</p>
+        <pre class="dui-code-block" tabindex="0"><code>npm i damn-ui</code></pre>
+        <p>CDN:</p>
+        <pre class="dui-code-block" tabindex="0"><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.min.css" /&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.iife.min.js" defer&gt;&lt;/script&gt;</code></pre>
+        <p>Vendored files: copy <code>dist/damn-ui.min.css</code> and <code>dist/damn-ui.iife.min.js</code> into your static assets.</p>
+        <h2 id="setup">Setup</h2>
+<!-- dui-code:setup -->
+        <figure class="dui-code" data-dui-code id="code-setup">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Install &amp; Setup</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-theme=&quot;outage&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.min.css&quot; /&gt;
+&lt;/head&gt;
+&lt;body class=&quot;dui-bg-grain&quot;&gt;
+  &lt;!-- components go here --&gt;
+  &lt;script src=&quot;https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.iife.min.js&quot; defer&gt;&lt;/script&gt;
+  &lt;script&gt;
+    document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; DamnUI.init());
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">!doctype</span> html&gt;
+&lt;<span class="dui-tok-tag">html</span> <span class="dui-tok-attr">lang</span>=<span class="dui-tok-string">&quot;en&quot;</span> <span class="dui-tok-attr">data-theme</span>=<span class="dui-tok-string">&quot;outage&quot;</span>&gt;
+&lt;<span class="dui-tok-tag">head</span>&gt;
+  &lt;<span class="dui-tok-tag">meta</span> <span class="dui-tok-attr">charset</span>=<span class="dui-tok-string">&quot;utf-8&quot;</span> /&gt;
+  &lt;<span class="dui-tok-tag">meta</span> <span class="dui-tok-attr">name</span>=<span class="dui-tok-string">&quot;viewport&quot;</span> <span class="dui-tok-attr">content</span>=<span class="dui-tok-string">&quot;width=device-width, initial-scale=1&quot;</span> /&gt;
+  &lt;<span class="dui-tok-tag">link</span> <span class="dui-tok-attr">rel</span>=<span class="dui-tok-string">&quot;stylesheet&quot;</span> <span class="dui-tok-attr">href</span>=<span class="dui-tok-string">&quot;https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.min.css&quot;</span> /&gt;
+&lt;/<span class="dui-tok-tag">head</span>&gt;
+&lt;<span class="dui-tok-tag">body</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-bg-grain&quot;</span>&gt;
+  <span class="dui-tok-comment">&lt;!-- components go here --&gt;</span>
+  &lt;<span class="dui-tok-tag">script</span> <span class="dui-tok-attr">src</span>=<span class="dui-tok-string">&quot;https://cdn.jsdelivr.net/npm/damn-ui/dist/damn-ui.iife.min.js&quot;</span> defer&gt;&lt;/<span class="dui-tok-tag">script</span>&gt;
+  &lt;<span class="dui-tok-tag">script</span>&gt;
+    document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; DamnUI.init());
+  &lt;/<span class="dui-tok-tag">script</span>&gt;
+&lt;/<span class="dui-tok-tag">body</span>&gt;
+&lt;/<span class="dui-tok-tag">html</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-comment">// npm i damn-ui</span>
+<span class="dui-tok-keyword">import</span> <span class="dui-tok-string">&quot;damn-ui/css/min&quot;</span>;
+<span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+init();
+
+<span class="dui-tok-comment">// Vendored files work too: copy dist/damn-ui.min.css and</span>
+<span class="dui-tok-comment">// dist/damn-ui.iife.min.js into your static assets and link them.</span></code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:setup -->
+        <h2 id="themes">Themes &amp; density</h2>
+<!-- dui-code:themes -->
+        <figure class="dui-code" data-dui-code id="code-themes">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Theme Presets &amp; Density</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;!-- Outage (default) --&gt;
+&lt;html lang=&quot;en&quot; data-theme=&quot;outage&quot;&gt;
+
+&lt;!-- Caller --&gt;
+&lt;html lang=&quot;en&quot; data-theme=&quot;caller&quot;&gt;
+
+&lt;!-- Comfort density: larger type, thicker borders --&gt;
+&lt;html lang=&quot;en&quot; data-theme=&quot;outage&quot; data-density=&quot;comfort&quot;&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code><span class="dui-tok-comment">&lt;!-- Outage (default) --&gt;</span>
+&lt;<span class="dui-tok-tag">html</span> <span class="dui-tok-attr">lang</span>=<span class="dui-tok-string">&quot;en&quot;</span> <span class="dui-tok-attr">data-theme</span>=<span class="dui-tok-string">&quot;outage&quot;</span>&gt;
+
+<span class="dui-tok-comment">&lt;!-- Caller --&gt;</span>
+&lt;<span class="dui-tok-tag">html</span> <span class="dui-tok-attr">lang</span>=<span class="dui-tok-string">&quot;en&quot;</span> <span class="dui-tok-attr">data-theme</span>=<span class="dui-tok-string">&quot;caller&quot;</span>&gt;
+
+<span class="dui-tok-comment">&lt;!-- Comfort density: larger type, thicker borders --&gt;</span>
+&lt;<span class="dui-tok-tag">html</span> <span class="dui-tok-attr">lang</span>=<span class="dui-tok-string">&quot;en&quot;</span> <span class="dui-tok-attr">data-theme</span>=<span class="dui-tok-string">&quot;outage&quot;</span> <span class="dui-tok-attr">data-density</span>=<span class="dui-tok-string">&quot;comfort&quot;</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { setTheme, setDensity } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+setTheme(<span class="dui-tok-string">&quot;caller&quot;</span>);            <span class="dui-tok-comment">// &quot;outage&quot; | &quot;caller&quot;</span>
+setDensity(<span class="dui-tok-string">&quot;comfort&quot;</span>);         <span class="dui-tok-comment">// &quot;default&quot; | &quot;comfort&quot;</span>
+
+<span class="dui-tok-comment">// IIFE: DamnUI.setTheme(&quot;caller&quot;); DamnUI.setDensity(&quot;comfort&quot;);</span></code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:themes -->
+
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#install">Install</a>
+        <a href="#setup">Setup</a>
+        <a href="#themes">Themes &amp; density</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="../docs/">Docs</a></li>
+            <li><a href="../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
+  <script src="../demo/demo.js?v=2f1f8e97" defer></script>
+</body>
+</html>

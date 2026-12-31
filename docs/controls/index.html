@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buttons &amp; Feedback — Damn UI Docs</title>
+  <meta name="description" content="Spring-pressed buttons, stateful morphs, copy, progress, toasts and the native dialog modal." />
+  <link rel="canonical" href="https://ui.damnisitdown.com/docs/controls/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Buttons &amp; Feedback — Damn UI Docs" />
+  <meta property="og:description" content="Spring-pressed buttons, stateful morphs, copy, progress, toasts and the native dialog modal." />
+  <meta property="og:url" content="https://ui.damnisitdown.com/docs/controls/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Buttons &amp; Feedback — Damn UI Docs" />
+  <meta name="twitter:description" content="Spring-pressed buttons, stateful morphs, copy, progress, toasts and the native dialog modal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=6e40aa59" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/">Stamps &amp; Pills</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/" aria-current="page">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Controls</p>
+        <h1>Buttons &amp; Feedback</h1>
+        <p class="dui-docs-desc">Spring-pressed buttons, stateful morphs, copy, progress, toasts and the native dialog modal.</p>
+        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+<section id="motion">
+        <div class="dui-section-head" data-dui-reveal>
+          <div>
+            <p class="dui-kicker">Springs · Stateful Morphs · Micro-Interactions</p>
+            <h2>Interactive Controls &amp; Motion</h2>
+            <p class="dui-docs-desc">Spring-pressed buttons, stateful morphs, copy, progress, toasts, modals, switches and inputs.</p>
+          </div>
+        </div>
+
+        <div class="dui-split">
+          <div class="dui-card dui-stack" data-dui-reveal>
+            <h3>Morphing Buttons, Copy &amp; Progress</h3>
+            <div class="dui-actions">
+              <button type="button" class="dui-btn dui-btn-solid" id="btn-morph-ok" data-dui-spring-press data-dui-glow>Run Probe (Success)</button>
+              <button type="button" class="dui-btn dui-btn-danger" id="btn-morph-err" data-dui-spring-press>Run Probe (Error)</button>
+              <button type="button" class="dui-btn dui-btn-ghost" data-dui-copy="npm install damn-ui" data-dui-spring-press>Copy Install</button>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="dui-kicker" style="margin:0;">Telemetry Sync Progress</span>
+                <span class="dui-mono" style="font-size:0.82rem;color:var(--dui-muted);" id="progress-label">72%</span>
+              </div>
+              <div class="dui-progress" id="demo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--dui-progress: 0.72;">
+                <div class="dui-progress-bar"></div>
+              </div>
+              <div class="dui-actions" style="margin-top:10px;">
+                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="25">25%</button>
+                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="72">72%</button>
+                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-set-progress="100">100%</button>
+              </div>
+            </div>
+
+            <div class="dui-actions">
+              <button type="button" class="dui-btn dui-btn-sm" id="btn-toast-good" data-dui-spring-press>Toast: Good</button>
+              <button type="button" class="dui-btn dui-btn-sm" id="btn-toast-bad" data-dui-spring-press>Toast: Alert</button>
+              <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-open="demo-modal" data-dui-spring-press>Open Modal</button>
+              <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" id="btn-replay-split" data-dui-spring-press>Replay Split-Text</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+        </section>
+        <div id="example">
+<!-- dui-code:controls -->
+        <figure class="dui-code" data-dui-code id="code-controls">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Buttons, Copy, Progress, Toasts &amp; Modal</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-actions&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-solid&quot; id=&quot;btn-probe&quot; data-dui-spring-press data-dui-glow&gt;Run Probe&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-danger&quot; data-dui-spring-press&gt;Run Probe (Error)&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-ghost&quot; data-dui-copy=&quot;npm install damn-ui&quot; data-dui-spring-press&gt;Copy Install&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dui-progress&quot; id=&quot;sync&quot; role=&quot;progressbar&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;72&quot; style=&quot;--dui-progress: 0.72;&quot;&gt;
+  &lt;div class=&quot;dui-progress-bar&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dui-actions&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm&quot; id=&quot;btn-toast&quot; data-dui-spring-press&gt;Show Toast&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-solid&quot; data-dui-modal-open=&quot;demo-modal&quot; data-dui-spring-press&gt;Open Modal&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;dialog class=&quot;dui-modal&quot; id=&quot;demo-modal&quot; aria-labelledby=&quot;modal-title&quot;&gt;
+  &lt;div class=&quot;dui-modal-head&quot;&gt;
+    &lt;h2 id=&quot;modal-title&quot;&gt;Telemetry Snapshot&lt;/h2&gt;
+    &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost&quot; data-dui-modal-close aria-label=&quot;Close modal&quot;&gt;Close&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-modal-body&quot;&gt;
+    &lt;div class=&quot;dui-banner&quot; data-tone=&quot;good&quot;&gt;All focus management and reduced-motion guards are built in.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-modal-foot&quot;&gt;
+    &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-solid&quot; data-dui-modal-close&gt;Acknowledge&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-solid&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-probe&quot;</span> data-dui-spring-press data-dui-glow&gt;Run Probe&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-danger&quot;</span> data-dui-spring-press&gt;Run Probe (Error)&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-dui-copy</span>=<span class="dui-tok-string">&quot;npm install damn-ui&quot;</span> data-dui-spring-press&gt;Copy Install&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;
+
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-progress&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;sync&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;progressbar&quot;</span> <span class="dui-tok-attr">aria-valuemin</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">aria-valuemax</span>=<span class="dui-tok-string">&quot;100&quot;</span> <span class="dui-tok-attr">aria-valuenow</span>=<span class="dui-tok-string">&quot;72&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-progress: 0.72;&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-progress-bar&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;
+
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;btn-toast&quot;</span> data-dui-spring-press&gt;Show Toast&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span> <span class="dui-tok-attr">data-dui-modal-open</span>=<span class="dui-tok-string">&quot;demo-modal&quot;</span> data-dui-spring-press&gt;Open Modal&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;
+
+&lt;<span class="dui-tok-tag">dialog</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-modal&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;demo-modal&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;modal-title&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-modal-head&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">h2</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;modal-title&quot;</span>&gt;Telemetry Snapshot&lt;/<span class="dui-tok-tag">h2</span>&gt;
+    &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost&quot;</span> data-dui-modal-close <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Close modal&quot;</span>&gt;Close&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-modal-body&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-banner&quot;</span> <span class="dui-tok-attr">data-tone</span>=<span class="dui-tok-string">&quot;good&quot;</span>&gt;All focus management and reduced-motion guards are built in.&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-modal-foot&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-solid&quot;</span> data-dui-modal-close&gt;Acknowledge&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">dialog</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init, setButtonState, setProgress, showToast } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+init(); <span class="dui-tok-comment">// binds [data-dui-copy], [data-dui-modal-open] and [data-dui-modal-close]</span>
+
+<span class="dui-tok-keyword">const</span> probe = document.getElementById(<span class="dui-tok-string">&quot;btn-probe&quot;</span>);
+probe.addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; {
+  setButtonState(probe, <span class="dui-tok-string">&quot;loading&quot;</span>);
+  setTimeout(() =&gt; setButtonState(probe, <span class="dui-tok-string">&quot;success&quot;</span>, <span class="dui-tok-string">&quot;All Healthy&quot;</span>), 950);
+  setTimeout(() =&gt; setButtonState(probe, <span class="dui-tok-string">&quot;idle&quot;</span>), 2950);
+});
+
+setProgress(document.getElementById(<span class="dui-tok-string">&quot;sync&quot;</span>), 100); <span class="dui-tok-comment">// 0 to 100</span>
+
+document.getElementById(<span class="dui-tok-string">&quot;btn-toast&quot;</span>).addEventListener(<span class="dui-tok-string">&quot;click&quot;</span>, () =&gt; {
+  showToast(<span class="dui-tok-string">&quot;All regional probes recovered&quot;</span>, { tone: <span class="dui-tok-string">&quot;good&quot;</span> }); <span class="dui-tok-comment">// info | good | warn | bad</span>
+});</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:controls -->
+        </div>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#preview">Preview</a>
+        <a href="#example">Example</a>
+      </aside>
+  </main>
+  <dialog class="dui-modal" id="demo-modal" aria-labelledby="modal-title">
+    <div class="dui-modal-head">
+      <h2 id="modal-title">Telemetry Snapshot</h2>
+      <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-modal-close aria-label="Close modal">Close</button>
+    </div>
+    <div class="dui-modal-body">
+      <p style="margin-top:0;">
+        Native <code>&lt;dialog&gt;</code> element styled with Damn UI hairline borders, blurred obsidian backdrop, and keyboard Escape handling.
+      </p>
+      <div class="dui-banner" data-tone="good">All focus management and reduced-motion guards are built in.</div>
+    </div>
+    <div class="dui-modal-foot">
+      <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-modal-close>Cancel</button>
+      <button type="button" class="dui-btn dui-btn-sm dui-btn-solid" data-dui-modal-close>Acknowledge</button>
+    </div>
+  </dialog>
+
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
+  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+</body>
+</html>

@@ -87,16 +87,37 @@ for (const file of artifacts) {
   console.log(`  ${file.padEnd(24)} raw: ${kb(buf.length).padStart(9)}   gzip: ${kb(gz.length).padStart(8)}`);
 }
 
-// 5. Stamp content hashes onto the demo's asset links so a cached pre-release CSS/JS
+// 5. Stamp content hashes onto every demo page asset link so a cached pre-release CSS/JS
 //    (Pages serves dist with max-age=14400) can never pair with newer demo HTML.
+//    Only real <link>/<script> tags are stamped, never escaped example markup.
 {
   const { createHash } = await import("node:crypto");
-  const hash = (file) => createHash("sha256").update(fs.readFileSync(path.join(distDir, file))).digest("hex").slice(0, 8);
-  const indexPath = path.join(root, "index.html");
-  const before = fs.readFileSync(indexPath, "utf8");
-  const after = before
-    .replace(/(\.{0,2}\/?dist\/damn-ui\.min\.css)(\?v=[0-9a-f]+)?/g, `$1?v=${hash("damn-ui.min.css")}`)
-    .replace(/(\.{0,2}\/?dist\/damn-ui\.iife\.min\.js)(\?v=[0-9a-f]+)?/g, `$1?v=${hash("damn-ui.iife.min.js")}`);
-  if (after !== before) fs.writeFileSync(indexPath, after);
-  console.log(`\nDemo cache-busters: css ?v=${hash("damn-ui.min.css")}, js ?v=${hash("damn-ui.iife.min.js")}`);
+  const hashFile = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+  const css = hashFile(path.join(distDir, "damn-ui.min.css"));
+  const js = hashFile(path.join(distDir, "damn-ui.iife.min.js"));
+  const demoCss = hashFile(path.join(root, "demo/demo.css"));
+  const demoJs = hashFile(path.join(root, "demo/demo.js"));
+  const pages = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === "node_modules" || entry.name === "dist" || entry.name === ".git") continue;
+        walk(full);
+      } else if (entry.name.endsWith(".html") && !full.endsWith(path.join("demo", "source.html"))) {
+        pages.push(full);
+      }
+    }
+  };
+  walk(root);
+  for (const file of pages) {
+    const before = fs.readFileSync(file, "utf8");
+    const after = before
+      .replace(/(<(?:link|script)\b[^>]*?(?:href|src)=")((?:\.\.?\/)+dist\/damn-ui\.min\.css)(?:\?v=[0-9a-f]+)?/g, `$1$2?v=${css}`)
+      .replace(/(<(?:link|script)\b[^>]*?(?:href|src)=")((?:\.\.?\/)+dist\/damn-ui\.iife\.min\.js)(?:\?v=[0-9a-f]+)?/g, `$1$2?v=${js}`)
+      .replace(/(<(?:link|script)\b[^>]*?(?:href|src)=")((?:\.\.?\/)+demo\/demo\.css)(?:\?v=[0-9a-f]+)?/g, `$1$2?v=${demoCss}`)
+      .replace(/(<(?:link|script)\b[^>]*?(?:href|src)=")((?:\.\.?\/)+demo\/demo\.js)(?:\?v=[0-9a-f]+)?/g, `$1$2?v=${demoJs}`);
+    if (after !== before) fs.writeFileSync(file, after);
+  }
+  console.log(`\nDemo cache-busters (${pages.length} pages): css ?v=${css}, js ?v=${js}, demo.css ?v=${demoCss}, demo.js ?v=${demoJs}`);
 }

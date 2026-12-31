@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stamps &amp; Pills — Damn UI Docs</title>
+  <meta name="description" content="Status stamps, pills and the pulsing live dot." />
+  <link rel="canonical" href="https://ui.damnisitdown.com/docs/status/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Stamps &amp; Pills — Damn UI Docs" />
+  <meta property="og:description" content="Status stamps, pills and the pulsing live dot." />
+  <meta property="og:url" content="https://ui.damnisitdown.com/docs/status/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Stamps &amp; Pills — Damn UI Docs" />
+  <meta name="twitter:description" content="Status stamps, pills and the pulsing live dot." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=6e40aa59" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/" aria-current="page">Stamps &amp; Pills</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Telemetry</p>
+        <h1>Stamps &amp; Pills</h1>
+        <p class="dui-docs-desc">Status stamps, pills and the pulsing live dot.</p>
+        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+<section id="status">
+        <div class="dui-card" id="status" style="margin-top: 22px;" data-dui-reveal>
+          <p class="dui-kicker">Status Stamps, Pills &amp; Live Radar Dot</p>
+          <div class="dui-actions">
+            <span class="dui-stamp" data-status="up">Operational / Safe</span>
+            <span class="dui-stamp" data-status="degraded">Degraded / Caution</span>
+            <span class="dui-stamp" data-status="possible">Possible / Elevated</span>
+            <span class="dui-stamp" data-status="down" data-live="true">Down / Scam</span>
+            <span class="dui-pill" data-status="info">API v2</span>
+            <span class="dui-meta" style="display:inline-flex;align-items:center;gap:10px;color:var(--dui-green);">
+              <span class="dui-pulse-dot" aria-hidden="true"></span> Live Stream
+            </span>
+          </div>
+        </div>
+      </section>
+        </section>
+        <div id="example">
+<!-- dui-code:status -->
+        <figure class="dui-code" data-dui-code id="code-status">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Status Stamps, Pills &amp; Live Dot</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;span class=&quot;dui-stamp&quot; data-status=&quot;up&quot;&gt;Operational / Safe&lt;/span&gt;
+&lt;span class=&quot;dui-stamp&quot; data-status=&quot;degraded&quot;&gt;Degraded / Caution&lt;/span&gt;
+&lt;span class=&quot;dui-stamp&quot; data-status=&quot;possible&quot;&gt;Possible / Elevated&lt;/span&gt;
+&lt;span class=&quot;dui-stamp&quot; data-status=&quot;down&quot; data-live=&quot;true&quot;&gt;Down / Scam&lt;/span&gt;
+&lt;span class=&quot;dui-pill&quot; data-status=&quot;info&quot;&gt;API v2&lt;/span&gt;
+&lt;span class=&quot;dui-meta&quot;&gt;
+  &lt;span class=&quot;dui-pulse-dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt; Live Stream
+&lt;/span&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Operational / Safe&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;degraded&quot;</span>&gt;Degraded / Caution&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;possible&quot;</span>&gt;Possible / Elevated&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span> <span class="dui-tok-attr">data-live</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Down / Scam&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;info&quot;</span>&gt;API v2&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pulse-dot&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Live Stream
+&lt;/<span class="dui-tok-tag">span</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:status -->
+        </div>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#preview">Preview</a>
+        <a href="#example">Example</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
+  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+</body>
+</html>

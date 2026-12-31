@@ -23,3 +23,8 @@ export declare function bindMenus(root?: ParentNode): () => void;
  * Animates only transform (translate3d + scaleX) for zero layout thrash.
  */
 export declare function bindSegmented(root?: ParentNode): () => void;
+/**
+ * Highlights the current section in [data-dui-sidenav] and .dui-toc anchor lists.
+ * Plain anchor links without JS. Uses IntersectionObserver; no scroll listeners.
+ */
+export declare function bindSidenav(root?: ParentNode): () => void;

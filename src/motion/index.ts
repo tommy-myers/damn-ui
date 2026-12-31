@@ -1,6 +1,6 @@
 import { prefersReducedMotion } from "./easing";
 import { ensureGlassFilter } from "./glass";
-import { bindCopyButtons, bindMenus, bindSegmented, bindSortable, bindSwitches } from "./interactions";
+import { bindCopyButtons, bindMenus, bindSegmented, bindSidenav, bindSortable, bindSwitches } from "./interactions";
 import { bindNumberFlows } from "./number-flow";
 import { observeSplitText } from "./split-text";
 import { bindSpringPress } from "./spring";
@@ -25,6 +25,7 @@ export {
   setProgress,
   bindSortable,
   bindMenus,
+  bindSidenav,
   bindSegmented,
   type ButtonMorphState
 } from "./interactions";
@@ -411,6 +412,7 @@ export function bindModals(root: ParentNode = document): () => void {
 
 export function init(root: ParentNode = document): () => void {
   if (typeof document !== "undefined" && document.documentElement) document.documentElement.dataset.duiReady = "1";
+  if (typeof document !== "undefined" && document.documentElement) document.documentElement.classList.add("dui-js");
   ensureGlassFilter();
   stagger(root);
   const stopReveal = reveal(root);
@@ -424,6 +426,7 @@ export function init(root: ParentNode = document): () => void {
   const stopTabs = bindTabs(root);
   const stopModals = bindModals(root);
   const stopMenus = bindMenus(root);
+  const stopSidenav = bindSidenav(root);
   const stopSegmented = bindSegmented(root);
   bindNumberFlows(root);
 
@@ -448,6 +451,7 @@ export function init(root: ParentNode = document): () => void {
     stopTabs();
     stopModals();
     stopMenus();
+    stopSidenav();
     stopSegmented();
     stopSortables.forEach((fn) => fn());
     stopTypewriters.forEach((fn) => fn());

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero, Search &amp; Liquid Glass — Damn UI Docs</title>
+  <meta name="description" content="Full-bleed aurora hero, search field, install bar and liquid-glass panel." />
+  <link rel="canonical" href="https://ui.damnisitdown.com/docs/hero/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Hero, Search &amp; Liquid Glass — Damn UI Docs" />
+  <meta property="og:description" content="Full-bleed aurora hero, search field, install bar and liquid-glass panel." />
+  <meta property="og:url" content="https://ui.damnisitdown.com/docs/hero/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hero, Search &amp; Liquid Glass — Damn UI Docs" />
+  <meta name="twitter:description" content="Full-bleed aurora hero, search field, install bar and liquid-glass panel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=6e40aa59" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/" aria-current="page">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/">Stamps &amp; Pills</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Navigation</p>
+        <h1>Hero, Search &amp; Liquid Glass</h1>
+        <p class="dui-docs-desc">Full-bleed aurora hero, search field, install bar and liquid-glass panel.</p>
+        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+<section class="dui-hero dui-bg-aurora" id="top">
+      <div class="dui-wrap">
+        <div class="demo-hero-grid">
+          <div>
+            <p class="dui-kicker" data-dui-typewriter>SPRING PHYSICS · FLIP LAYOUT · LIQUID GLASS · 13 KB GZIPPED</p>
+            <h1 data-dui-split="chars" id="hero-heading">Built for live signal</h1>
+            <p class="dui-lede">
+              Obsidian surfaces, hairline borders, condensed display type, SVG liquid-glass refraction, and a zero-dependency WAAPI motion engine that honors reduced-motion everywhere.
+            </p>
+            <form class="dui-search" id="demo-search" novalidate>
+              <label class="dui-sr-only" for="hero-q">Search services, endpoints, or numbers</label>
+              <input class="dui-input" id="hero-q" type="search" placeholder="Search endpoint, node, or identifier..." />
+              <button type="submit" class="dui-btn dui-btn-solid" data-dui-magnetic data-dui-glow data-dui-spring-press>Inspect</button>
+            </form>
+            <div class="dui-actions" style="margin-top:18px;">
+              <div class="dui-install">
+                <code>npm i damn-ui</code>
+                <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" data-dui-copy="npm i damn-ui" data-dui-spring-press>Copy</button>
+              </div>
+              <a class="dui-btn dui-btn-sm dui-btn-ghost" href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener" data-dui-spring-press>View on GitHub ↗</a>
+            </div>
+          </div>
+
+          <aside class="dui-glass" data-dui-liquid="true" data-dui-glow>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span class="dui-kicker" style="margin:0;">Liquid Glass HUD</span>
+              <span class="dui-stamp" data-status="up" data-live="true">Live</span>
+            </div>
+            <p style="margin:0 0 14px;color:var(--dui-ink-secondary);font-size:0.95rem;">
+              SVG <code>feDisplacementMap</code> edge refraction with graceful <code>backdrop-filter</code> fallback over the drifting aurora mesh.
+            </p>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--dui-line);padding-top:12px;">
+              <span class="dui-kicker" style="margin:0;">Global Health</span>
+              <strong class="dui-mono" style="font-size:1.35rem;color:var(--dui-green);" id="hud-health" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</strong>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+        </section>
+        <div id="example">
+<!-- dui-code:hero -->
+        <figure class="dui-code" data-dui-code id="code-hero">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Hero, Search, Install Bar &amp; Liquid Glass</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;section class=&quot;dui-hero dui-bg-aurora&quot;&gt;
+  &lt;div class=&quot;dui-wrap&quot;&gt;
+    &lt;p class=&quot;dui-kicker&quot; data-dui-typewriter&gt;SPRING PHYSICS · FLIP LAYOUT · LIQUID GLASS&lt;/p&gt;
+    &lt;h1 data-dui-split=&quot;chars&quot;&gt;Built for live signal&lt;/h1&gt;
+    &lt;p class=&quot;dui-lede&quot;&gt;Obsidian surfaces, hairline borders, condensed display type.&lt;/p&gt;
+
+    &lt;form class=&quot;dui-search&quot; novalidate&gt;
+      &lt;label class=&quot;dui-sr-only&quot; for=&quot;hero-q&quot;&gt;Search&lt;/label&gt;
+      &lt;input class=&quot;dui-input&quot; id=&quot;hero-q&quot; type=&quot;search&quot; placeholder=&quot;Search endpoint, node, or identifier...&quot; /&gt;
+      &lt;button type=&quot;submit&quot; class=&quot;dui-btn dui-btn-solid&quot; data-dui-magnetic data-dui-glow data-dui-spring-press&gt;Inspect&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;div class=&quot;dui-install&quot;&gt;
+      &lt;code&gt;npm i damn-ui&lt;/code&gt;
+      &lt;button type=&quot;button&quot; class=&quot;dui-btn dui-btn-sm dui-btn-ghost&quot; data-dui-copy=&quot;npm i damn-ui&quot; data-dui-spring-press&gt;Copy&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;aside class=&quot;dui-glass&quot; data-dui-liquid=&quot;true&quot; data-dui-glow&gt;
+      &lt;span class=&quot;dui-stamp&quot; data-status=&quot;up&quot; data-live=&quot;true&quot;&gt;Live&lt;/span&gt;
+      &lt;strong class=&quot;dui-mono&quot; data-dui-number-flow=&quot;99.94&quot; data-dui-decimals=&quot;2&quot; data-dui-suffix=&quot;%&quot;&gt;99.94%&lt;/strong&gt;
+    &lt;/aside&gt;
+  &lt;/div&gt;
+&lt;/section&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">section</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-hero dui-bg-aurora&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-wrap&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-kicker&quot;</span> data-dui-typewriter&gt;SPRING PHYSICS · FLIP LAYOUT · LIQUID GLASS&lt;/<span class="dui-tok-tag">p</span>&gt;
+    &lt;<span class="dui-tok-tag">h1</span> <span class="dui-tok-attr">data-dui-split</span>=<span class="dui-tok-string">&quot;chars&quot;</span>&gt;Built for live signal&lt;/<span class="dui-tok-tag">h1</span>&gt;
+    &lt;<span class="dui-tok-tag">p</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-lede&quot;</span>&gt;Obsidian surfaces, hairline borders, condensed display type.&lt;/<span class="dui-tok-tag">p</span>&gt;
+
+    &lt;<span class="dui-tok-tag">form</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-search&quot;</span> novalidate&gt;
+      &lt;<span class="dui-tok-tag">label</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-sr-only&quot;</span> <span class="dui-tok-attr">for</span>=<span class="dui-tok-string">&quot;hero-q&quot;</span>&gt;Search&lt;/<span class="dui-tok-tag">label</span>&gt;
+      &lt;<span class="dui-tok-tag">input</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-input&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;hero-q&quot;</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;search&quot;</span> <span class="dui-tok-attr">placeholder</span>=<span class="dui-tok-string">&quot;Search endpoint, node, or identifier...&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;submit&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-solid&quot;</span> data-dui-magnetic data-dui-glow data-dui-spring-press&gt;Inspect&lt;/<span class="dui-tok-tag">button</span>&gt;
+    &lt;/<span class="dui-tok-tag">form</span>&gt;
+
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-install&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">code</span>&gt;npm i damn-ui&lt;/<span class="dui-tok-tag">code</span>&gt;
+      &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-btn dui-btn-sm dui-btn-ghost&quot;</span> <span class="dui-tok-attr">data-dui-copy</span>=<span class="dui-tok-string">&quot;npm i damn-ui&quot;</span> data-dui-spring-press&gt;Copy&lt;/<span class="dui-tok-tag">button</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+
+    &lt;<span class="dui-tok-tag">aside</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-glass&quot;</span> <span class="dui-tok-attr">data-dui-liquid</span>=<span class="dui-tok-string">&quot;true&quot;</span> data-dui-glow&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span> <span class="dui-tok-attr">data-live</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Live&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">strong</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-mono&quot;</span> <span class="dui-tok-attr">data-dui-number-flow</span>=<span class="dui-tok-string">&quot;99.94&quot;</span> <span class="dui-tok-attr">data-dui-decimals</span>=<span class="dui-tok-string">&quot;2&quot;</span> <span class="dui-tok-attr">data-dui-suffix</span>=<span class="dui-tok-string">&quot;%&quot;</span>&gt;99.94%&lt;/<span class="dui-tok-tag">strong</span>&gt;
+    &lt;/<span class="dui-tok-tag">aside</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">section</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+<span class="dui-tok-comment">// init() wires [data-dui-copy], [data-dui-split], [data-dui-typewriter],</span>
+<span class="dui-tok-comment">// [data-dui-magnetic], [data-dui-glow], [data-dui-spring-press],</span>
+<span class="dui-tok-comment">// [data-dui-number-flow] and the liquid-glass SVG filter.</span>
+init();</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:hero -->
+        </div>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#preview">Preview</a>
+        <a href="#example">Example</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
+  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ export { captureLayout, playFlip, flipLayout, type LayoutSnapshot } from "./flip
 export { NumberFlow, createNumberFlow, bindNumberFlows, type NumberFlowOptions } from "./number-flow";
 export { splitText, observeSplitText, type SplitTextOptions } from "./split-text";
 export { ensureGlassFilter } from "./glass";
-export { bindSwitches, setButtonState, bindCopyButtons, setProgress, bindSortable, bindMenus, bindSegmented, type ButtonMorphState } from "./interactions";
+export { bindSwitches, setButtonState, bindCopyButtons, setProgress, bindSortable, bindMenus, bindSidenav, bindSegmented, type ButtonMorphState } from "./interactions";
 export type ThemePreset = "outage" | "caller";
 export type DensityMode = "default" | "comfort";
 export type ToastTone = "info" | "good" | "warn" | "bad";

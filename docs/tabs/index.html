@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="outage">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tabs, Tables &amp; Skeletons — Damn UI Docs</title>
+  <meta name="description" content="Accessible tabs, data tables and loading skeletons." />
+  <link rel="canonical" href="https://ui.damnisitdown.com/docs/tabs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Damn UI" />
+  <meta property="og:title" content="Tabs, Tables &amp; Skeletons — Damn UI Docs" />
+  <meta property="og:description" content="Accessible tabs, data tables and loading skeletons." />
+  <meta property="og:url" content="https://ui.damnisitdown.com/docs/tabs/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tabs, Tables &amp; Skeletons — Damn UI Docs" />
+  <meta name="twitter:description" content="Accessible tabs, data tables and loading skeletons." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=6e40aa59" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
+  <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
+</head>
+<body class="dui-bg-grain">
+  <a class="dui-skip" href="#main">Skip to content</a>
+  <header class="dui-header dui-header-slim">
+    <div class="dui-header-inner">
+      <a class="dui-brand" href="../../">
+        <p class="dui-brand-name">Damn UI</p>
+      </a>
+      <div class="dui-menu" data-dui-menu>
+        <button type="button" class="dui-menu-toggle" popovertarget="dui-nav-panel" aria-controls="dui-nav-panel" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="dui-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div id="dui-nav-panel" class="dui-menu-panel" popover>
+          <nav class="dui-menu-nav" aria-label="Primary">
+            <a href="../../docs/" aria-current="page">Docs</a>
+            <a href="../../examples/">Examples</a>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub</a>
+            <details class="dui-dropdown dui-menu-components" data-dui-dropdown>
+              <summary class="dui-dropdown-toggle">Components <span class="dui-dropdown-caret" aria-hidden="true">▾</span></summary>
+              <div class="dui-dropdown-panel" role="menu">
+                <a href="../../docs/" role="menuitem">Getting Started</a>
+                <a href="../../docs/menu/" role="menuitem">Drop Menu</a>
+                <a href="../../docs/hero/" role="menuitem">Hero, Search &amp; Liquid Glass</a>
+                <a href="../../docs/stats/" role="menuitem">Rolling Stats</a>
+                <a href="../../docs/verdict/" role="menuitem">Status Verdict</a>
+                <a href="../../docs/incidents/" role="menuitem">Incident Lists</a>
+                <a href="../../docs/sortable/" role="menuitem">Sortable Cards</a>
+                <a href="../../docs/status/" role="menuitem">Stamps &amp; Pills</a>
+                <a href="../../docs/charts/" role="menuitem">Charts &amp; Sparklines</a>
+                <a href="../../docs/tabs/" role="menuitem">Tabs, Tables &amp; Skeletons</a>
+                <a href="../../docs/controls/" role="menuitem">Buttons &amp; Feedback</a>
+                <a href="../../docs/forms/" role="menuitem">Switches &amp; Inputs</a>
+                <a href="../../docs/directory/" role="menuitem">Directory Rows</a>
+                <a href="../../docs/footer/" role="menuitem">Footer</a>
+              </div>
+            </details>
+          </nav>
+          <div class="dui-menu-actions">
+            <div class="dui-segmented" role="group" aria-label="Theme preset" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-set-theme="outage" aria-pressed="true">Outage</button>
+              <button type="button" class="dui-segmented-btn" data-set-theme="caller" aria-pressed="false">Caller</button>
+            </div>
+          </div>
+          <div class="dui-menu-footer">
+            <span>DAMN UI · V0.1.0 · MIT</span>
+            <a href="https://github.com/tommy-myers/damn-ui" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="dui-docs">
+      <aside class="dui-docs-side">
+        <nav class="dui-sidenav" data-dui-sidenav aria-label="Components">
+          <p class="dui-sidenav-group">Get Started</p>
+          <a href="../../docs/">Getting Started</a>
+          <p class="dui-sidenav-group">Navigation</p>
+          <a href="../../docs/menu/">Drop Menu</a>
+          <a href="../../docs/hero/">Hero, Search &amp; Liquid Glass</a>
+          <a href="../../docs/footer/">Footer</a>
+          <p class="dui-sidenav-group">Telemetry</p>
+          <a href="../../docs/stats/">Rolling Stats</a>
+          <a href="../../docs/verdict/">Status Verdict</a>
+          <a href="../../docs/incidents/">Incident Lists</a>
+          <a href="../../docs/sortable/">Sortable Cards</a>
+          <a href="../../docs/status/">Stamps &amp; Pills</a>
+          <p class="dui-sidenav-group">Data Display</p>
+          <a href="../../docs/charts/">Charts &amp; Sparklines</a>
+          <a href="../../docs/tabs/" aria-current="page">Tabs, Tables &amp; Skeletons</a>
+          <a href="../../docs/directory/">Directory Rows</a>
+          <p class="dui-sidenav-group">Controls</p>
+          <a href="../../docs/controls/">Buttons &amp; Feedback</a>
+          <a href="../../docs/forms/">Switches &amp; Inputs</a>
+        </nav>
+      </aside>
+      <div class="dui-docs-main">
+        <p class="dui-kicker">Docs / Data Display</p>
+        <h1>Tabs, Tables &amp; Skeletons</h1>
+        <p class="dui-docs-desc">Accessible tabs, data tables and loading skeletons.</p>
+        <section class="dui-docs-preview" id="preview" aria-label="Live preview">
+<div id="tabs" style="margin-top: 24px;" data-dui-reveal>
+          <div class="dui-tabs" role="tablist" aria-label="Telemetry views">
+            <button type="button" class="dui-tab" role="tab" aria-selected="true" aria-controls="panel-table" id="tab-table">Regional Checks</button>
+            <button type="button" class="dui-tab" role="tab" aria-selected="false" aria-controls="panel-tokens" id="tab-tokens">Color Tokens</button>
+            <button type="button" class="dui-tab" role="tab" aria-selected="false" aria-controls="panel-skeletons" id="tab-skeletons">Skeletons</button>
+          </div>
+
+          <div class="dui-tabpanel" id="panel-table" role="tabpanel" aria-labelledby="tab-table">
+            <div class="dui-table-wrap">
+              <table class="dui-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Region</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Latency</th>
+                    <th scope="col">Error Rate</th>
+                    <th scope="col">Checked</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>US-East (IAD)</td>
+                    <td><span class="dui-pill" data-status="up">Healthy</span></td>
+                    <td class="dui-num">19 ms</td>
+                    <td class="dui-num">0.02%</td>
+                    <td class="dui-num">10:02:14 ET</td>
+                  </tr>
+                  <tr>
+                    <td>EU-Central (FRA)</td>
+                    <td><span class="dui-pill" data-status="degraded">Degraded</span></td>
+                    <td class="dui-num">312 ms</td>
+                    <td class="dui-num">4.80%</td>
+                    <td class="dui-num">10:02:13 ET</td>
+                  </tr>
+                  <tr data-status="down">
+                    <td>US-West (SJC)</td>
+                    <td><span class="dui-pill" data-status="down">Outage</span></td>
+                    <td class="dui-num">timeout</td>
+                    <td class="dui-num">38.40%</td>
+                    <td class="dui-num">10:02:11 ET</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dui-tabpanel" id="panel-tokens" role="tabpanel" aria-labelledby="tab-tokens" hidden>
+            <div class="demo-swatch-grid">
+              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#000000"></div><div class="demo-swatch-name">Background</div><div class="demo-swatch-hex">--dui-bg · #000000</div></div>
+              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#070707"></div><div class="demo-swatch-name">Surface</div><div class="demo-swatch-hex">--dui-surface · #070707</div></div>
+              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#7dffa1"></div><div class="demo-swatch-name">Up / Safe</div><div class="demo-swatch-hex">--dui-green · #7dffa1</div></div>
+              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#ffc14d"></div><div class="demo-swatch-name">Degraded</div><div class="demo-swatch-hex">--dui-amber · #ffc14d</div></div>
+              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#ff9a4a"></div><div class="demo-swatch-name">Elevated</div><div class="demo-swatch-hex">--dui-orange · #ff9a4a</div></div>
+              <div class="demo-swatch"><div class="demo-swatch-box" style="background:#ff5b45"></div><div class="demo-swatch-name">Down / Scam</div><div class="demo-swatch-hex">--dui-red · #ff5b45</div></div>
+            </div>
+          </div>
+
+          <div class="dui-tabpanel" id="panel-skeletons" role="tabpanel" aria-labelledby="tab-skeletons" hidden>
+            <div class="dui-split">
+              <div class="dui-skeleton-card">
+                <div class="dui-skeleton dui-skeleton-title"></div>
+                <div class="dui-skeleton dui-skeleton-line"></div>
+                <div class="dui-skeleton dui-skeleton-line is-medium"></div>
+                <div class="dui-skeleton dui-skeleton-line is-short"></div>
+              </div>
+              <div class="dui-skeleton-card">
+                <div class="dui-skeleton dui-skeleton-title"></div>
+                <div class="dui-skeleton dui-skeleton-line is-medium"></div>
+                <div class="dui-skeleton dui-skeleton-line"></div>
+                <div class="dui-skeleton dui-skeleton-line is-short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </section>
+        <div id="example">
+<!-- dui-code:tabs -->
+        <figure class="dui-code" data-dui-code id="code-tabs">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Tabs, Tables &amp; Skeletons</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            <div class="dui-segmented dui-code-langs" role="group" aria-label="Example language" data-dui-segmented><span class="dui-segmented-indicator" aria-hidden="true"></span><button type="button" class="dui-segmented-btn" data-dui-code-lang="html" aria-pressed="true">HTML</button><button type="button" class="dui-segmented-btn" data-dui-code-lang="js" aria-pressed="false">JS</button></div>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Telemetry views&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;panel-table&quot; id=&quot;tab-table&quot;&gt;Regional Checks&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;dui-tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;panel-skeletons&quot; id=&quot;tab-skeletons&quot;&gt;Skeletons&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dui-tabpanel&quot; id=&quot;panel-table&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-table&quot;&gt;
+  &lt;div class=&quot;dui-table-wrap&quot;&gt;
+    &lt;table class=&quot;dui-table&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th scope=&quot;col&quot;&gt;Region&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+          &lt;th scope=&quot;col&quot;&gt;Latency&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;US-East (IAD)&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;dui-pill&quot; data-status=&quot;up&quot;&gt;Healthy&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;dui-num&quot;&gt;19 ms&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr data-status=&quot;down&quot;&gt;
+          &lt;td&gt;US-West (SJC)&lt;/td&gt;
+          &lt;td&gt;&lt;span class=&quot;dui-pill&quot; data-status=&quot;down&quot;&gt;Outage&lt;/span&gt;&lt;/td&gt;
+          &lt;td class=&quot;dui-num&quot;&gt;timeout&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;dui-tabpanel&quot; id=&quot;panel-skeletons&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab-skeletons&quot; hidden&gt;
+  &lt;div class=&quot;dui-skeleton-card&quot;&gt;
+    &lt;div class=&quot;dui-skeleton dui-skeleton-title&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;dui-skeleton dui-skeleton-line&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;dui-skeleton dui-skeleton-line is-short&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabs&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tablist&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Telemetry views&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tab&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tab&quot;</span> <span class="dui-tok-attr">aria-selected</span>=<span class="dui-tok-string">&quot;true&quot;</span> <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;panel-table&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;tab-table&quot;</span>&gt;Regional Checks&lt;/<span class="dui-tok-tag">button</span>&gt;
+  &lt;<span class="dui-tok-tag">button</span> <span class="dui-tok-attr">type</span>=<span class="dui-tok-string">&quot;button&quot;</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tab&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tab&quot;</span> <span class="dui-tok-attr">aria-selected</span>=<span class="dui-tok-string">&quot;false&quot;</span> <span class="dui-tok-attr">aria-controls</span>=<span class="dui-tok-string">&quot;panel-skeletons&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;tab-skeletons&quot;</span>&gt;Skeletons&lt;/<span class="dui-tok-tag">button</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;
+
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabpanel&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;panel-table&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tabpanel&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;tab-table&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-table-wrap&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">table</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-table&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">thead</span>&gt;
+        &lt;<span class="dui-tok-tag">tr</span>&gt;
+          &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Region&lt;/<span class="dui-tok-tag">th</span>&gt;
+          &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Status&lt;/<span class="dui-tok-tag">th</span>&gt;
+          &lt;<span class="dui-tok-tag">th</span> <span class="dui-tok-attr">scope</span>=<span class="dui-tok-string">&quot;col&quot;</span>&gt;Latency&lt;/<span class="dui-tok-tag">th</span>&gt;
+        &lt;/<span class="dui-tok-tag">tr</span>&gt;
+      &lt;/<span class="dui-tok-tag">thead</span>&gt;
+      &lt;<span class="dui-tok-tag">tbody</span>&gt;
+        &lt;<span class="dui-tok-tag">tr</span>&gt;
+          &lt;<span class="dui-tok-tag">td</span>&gt;US-East (IAD)&lt;/<span class="dui-tok-tag">td</span>&gt;
+          &lt;<span class="dui-tok-tag">td</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Healthy&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">td</span>&gt;
+          &lt;<span class="dui-tok-tag">td</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-num&quot;</span>&gt;19 ms&lt;/<span class="dui-tok-tag">td</span>&gt;
+        &lt;/<span class="dui-tok-tag">tr</span>&gt;
+        &lt;<span class="dui-tok-tag">tr</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;
+          &lt;<span class="dui-tok-tag">td</span>&gt;US-West (SJC)&lt;/<span class="dui-tok-tag">td</span>&gt;
+          &lt;<span class="dui-tok-tag">td</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">td</span>&gt;
+          &lt;<span class="dui-tok-tag">td</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-num&quot;</span>&gt;timeout&lt;/<span class="dui-tok-tag">td</span>&gt;
+        &lt;/<span class="dui-tok-tag">tr</span>&gt;
+      &lt;/<span class="dui-tok-tag">tbody</span>&gt;
+    &lt;/<span class="dui-tok-tag">table</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;
+
+&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-tabpanel&quot;</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;panel-skeletons&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;tabpanel&quot;</span> <span class="dui-tok-attr">aria-labelledby</span>=<span class="dui-tok-string">&quot;tab-skeletons&quot;</span> hidden&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton-card&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-title&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-line&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-skeleton dui-skeleton-line is-short&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="js" tabindex="0"><code><span class="dui-tok-keyword">import</span> { init } <span class="dui-tok-keyword">from</span> <span class="dui-tok-string">&quot;damn-ui&quot;</span>;
+
+init(); <span class="dui-tok-comment">// bindTabs() switches panels on click and with Arrow/Home/End keys</span></code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:tabs -->
+        </div>
+      </div>
+      <aside class="dui-toc" aria-label="On this page">
+        <p class="dui-toc-title">On This Page</p>
+        <a href="#preview">Preview</a>
+        <a href="#example">Example</a>
+      </aside>
+  </main>
+
+  <footer class="dui-footer">
+    <div class="dui-wrap">
+      <div class="dui-footer-cols">
+        <div>
+          <h3>Damn UI</h3>
+          <ul>
+            <li><a href="../../">Home</a></li>
+            <li><a href="../../docs/">Docs</a></li>
+            <li><a href="../../examples/">Examples</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Presets</h3>
+          <ul>
+            <li><a href="?theme=outage">Outage Preset</a></li>
+            <li><a href="?theme=caller">Caller Preset</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Source</h3>
+          <ul>
+            <li><a href="https://github.com/tommy-myers/damn-ui">GitHub</a></li>
+            <li><a href="https://www.npmjs.com/package/damn-ui">npm</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>License</h3>
+          <ul>
+            <li>MIT License</li>
+            <li>Zero Dependencies</li>
+            <li>Reduced-Motion Safe</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:28px 0 0;padding-top:18px;border-top:1px solid var(--dui-line);color:var(--dui-muted);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;">
+        Built by the team behind <a href="https://damnisitdown.com" target="_blank" rel="noopener" style="color:var(--dui-ink);">Damn Is It Down</a>.
+      </p>
+    </div>
+  </footer>
+  <script src="../../dist/damn-ui.iife.min.js?v=8eaa86ee" defer></script>
+  <script src="../../demo/demo.js?v=2f1f8e97" defer></script>
+</body>
+</html>

@@ -436,3 +436,45 @@ export function bindSegmented(root: ParentNode = document): () => void {
 
   return () => cleanups.forEach((fn) => fn());
 }
+
+/**
+ * Highlights the current section in [data-dui-sidenav] and .dui-toc anchor lists.
+ * Plain anchor links without JS. Uses IntersectionObserver; no scroll listeners.
+ */
+export function bindSidenav(root: ParentNode = document): () => void {
+  if (typeof IntersectionObserver === "undefined") return () => {};
+  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-dui-sidenav] a[href^='#'], .dui-toc a[href^='#']"));
+  if (!links.length) return () => {};
+  const ids = Array.from(new Set(links.map((a) => decodeURIComponent(a.hash.slice(1))).filter(Boolean)));
+  const targets = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el));
+  if (!targets.length) return () => {};
+
+  const setActive = (id: string) => {
+    links.forEach((a) => {
+      if (decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+
+  const visible = new Map<string, number>();
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
+        else visible.delete(entry.target.id);
+      }
+      let best: string | null = null;
+      let bestTop = Infinity;
+      visible.forEach((top, id) => {
+        if (top < bestTop) {
+          bestTop = top;
+          best = id;
+        }
+      });
+      if (best) setActive(best);
+    },
+    { rootMargin: "-72px 0px -55% 0px", threshold: 0 }
+  );
+  targets.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}

@@ -133,11 +133,11 @@ for (const ex of examples) {
   (slots[ex.slot] ||= []).push(viewer(ex));
 }
 
-let index = fs.readFileSync(path.join(root, "index.html"), "utf8");
+let index = fs.readFileSync(path.join(root, "demo/source.html"), "utf8");
 for (const [slot, blocks] of Object.entries(slots)) {
   index = replaceSlot(index, slot, blocks.join("\n"));
 }
-fs.writeFileSync(path.join(root, "index.html"), index);
+fs.writeFileSync(path.join(root, "demo/source.html"), index);
 
 function fence(lang, code) {
   return "```" + lang + "\n" + code + "\n```";
@@ -165,36 +165,4 @@ if (ra === -1 || rb === -1) throw new Error("missing README markers");
 readme = readme.slice(0, ra) + parts.join("\n") + readme.slice(rb + rEnd.length);
 fs.writeFileSync(path.join(root, "README.md"), readme);
 
-const cards = examples.map((ex) => {
-  const js = ex.js ? '\n  <pre class="dui-code-block" data-lang="js" tabindex="0"><code>' + highlightJs(ex.js) + "</code></pre>" : "";
-  return '<section class="example">\n  <h2>' + esc(ex.title) + '</h2>\n  <pre class="dui-code-block" data-lang="html" tabindex="0"><code>' + highlightHtml(ex.html) + "</code></pre>" + js + "\n</section>";
-}).join("\n");
-
-const standalone = `<!doctype html>
-<html lang="en" data-theme="outage">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Damn UI examples</title>
-  <link rel="stylesheet" href="../dist/damn-ui.min.css" />
-  <style>
-    body { margin: 0; }
-    main { width: min(960px, calc(100% - 32px)); margin: 32px auto 64px; }
-    h1, h2 { font-family: var(--dui-display); text-transform: uppercase; letter-spacing: 0.06em; }
-    .example { margin: 28px 0; }
-    .dui-code-block { margin: 10px 0 0; }
-  </style>
-</head>
-<body class="dui-bg-grain">
-  <main>
-    <h1>Damn UI examples</h1>
-    <p>Standalone copy of the examples generated from <code>examples/snippets.json</code>. Open this file from a checkout after <code>npm run build</code>.</p>
-${cards}
-  </main>
-  <script src="../dist/damn-ui.iife.min.js" defer></script>
-  <script>document.addEventListener("DOMContentLoaded", () => DamnUI.init());</script>
-</body>
-</html>
-`;
-fs.writeFileSync(path.join(root, "examples/index.html"), standalone);
-console.log("Generated demo, README, and examples/index.html from examples/snippets.json");
+console.log("Generated demo/source.html and README from examples/snippets.json");

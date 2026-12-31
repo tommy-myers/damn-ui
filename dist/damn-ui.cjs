@@ -31,6 +31,7 @@ __export(index_exports, {
   bindModals: () => bindModals,
   bindNumberFlows: () => bindNumberFlows,
   bindSegmented: () => bindSegmented,
+  bindSidenav: () => bindSidenav,
   bindSortable: () => bindSortable,
   bindSpringPress: () => bindSpringPress,
   bindSwitches: () => bindSwitches,
@@ -564,6 +565,44 @@ function bindSegmented(root = document) {
   });
   return () => cleanups.forEach((fn) => fn());
 }
+function bindSidenav(root = document) {
+  if (typeof IntersectionObserver === "undefined") return () => {
+  };
+  const links = Array.from(root.querySelectorAll("[data-dui-sidenav] a[href^='#'], .dui-toc a[href^='#']"));
+  if (!links.length) return () => {
+  };
+  const ids = Array.from(new Set(links.map((a) => decodeURIComponent(a.hash.slice(1))).filter(Boolean)));
+  const targets = ids.map((id) => document.getElementById(id)).filter((el) => Boolean(el));
+  if (!targets.length) return () => {
+  };
+  const setActive = (id) => {
+    links.forEach((a) => {
+      if (decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  const visible = /* @__PURE__ */ new Map();
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.set(entry.target.id, entry.boundingClientRect.top);
+        else visible.delete(entry.target.id);
+      }
+      let best = null;
+      let bestTop = Infinity;
+      visible.forEach((top, id) => {
+        if (top < bestTop) {
+          bestTop = top;
+          best = id;
+        }
+      });
+      if (best) setActive(best);
+    },
+    { rootMargin: "-72px 0px -55% 0px", threshold: 0 }
+  );
+  targets.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
 
 // src/motion/number-flow.ts
 var NumberFlow = class {
@@ -1052,6 +1091,7 @@ function bindModals(root = document) {
 }
 function init(root = document) {
   if (typeof document !== "undefined" && document.documentElement) document.documentElement.dataset.duiReady = "1";
+  if (typeof document !== "undefined" && document.documentElement) document.documentElement.classList.add("dui-js");
   ensureGlassFilter();
   stagger(root);
   const stopReveal = reveal(root);
@@ -1065,6 +1105,7 @@ function init(root = document) {
   const stopTabs = bindTabs(root);
   const stopModals = bindModals(root);
   const stopMenus = bindMenus(root);
+  const stopSidenav = bindSidenav(root);
   const stopSegmented = bindSegmented(root);
   bindNumberFlows(root);
   const stopSortables = Array.from(root.querySelectorAll("[data-dui-sortable]")).map(
@@ -1086,6 +1127,7 @@ function init(root = document) {
     stopTabs();
     stopModals();
     stopMenus();
+    stopSidenav();
     stopSegmented();
     stopSortables.forEach((fn) => fn());
     stopTypewriters.forEach((fn) => fn());
