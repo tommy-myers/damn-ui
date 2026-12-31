@@ -151,7 +151,7 @@ const parts = [
   "",
   "## Usage & Examples",
   "",
-  "Every example below is generated from [`examples/snippets.json`](examples/snippets.json), the same source as the code viewers on the [demo](https://ui.damnisitdown.com/). A standalone page that loads the built `dist/` files is in [`examples/index.html`](examples/index.html).",
+  "Every example below is generated from [`examples/snippets.json`](examples/snippets.json), the same source as the code viewers on the [demo](https://damnui.dev/). A standalone page that loads the built `dist/` files is in [`examples/index.html`](examples/index.html).",
   "",
 ];
 for (const ex of examples) {

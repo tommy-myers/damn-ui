@@ -9,7 +9,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = (ROOT / "demo/source.html").read_text()
-SITE = "https://ui.damnisitdown.com"
+SITE = "https://damnui.dev"
 
 def between(start, end, src=SRC):
     a = src.find(start)

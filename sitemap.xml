@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ui.damnisitdown.com/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/examples/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/menu/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/hero/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/stats/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/verdict/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/incidents/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/sortable/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/status/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/charts/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/tabs/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/controls/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/forms/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/directory/</loc></url>
-  <url><loc>https://ui.damnisitdown.com/docs/footer/</loc></url>
+  <url><loc>https://damnui.dev/</loc></url>
+  <url><loc>https://damnui.dev/docs/</loc></url>
+  <url><loc>https://damnui.dev/examples/</loc></url>
+  <url><loc>https://damnui.dev/docs/menu/</loc></url>
+  <url><loc>https://damnui.dev/docs/hero/</loc></url>
+  <url><loc>https://damnui.dev/docs/stats/</loc></url>
+  <url><loc>https://damnui.dev/docs/verdict/</loc></url>
+  <url><loc>https://damnui.dev/docs/incidents/</loc></url>
+  <url><loc>https://damnui.dev/docs/sortable/</loc></url>
+  <url><loc>https://damnui.dev/docs/status/</loc></url>
+  <url><loc>https://damnui.dev/docs/charts/</loc></url>
+  <url><loc>https://damnui.dev/docs/tabs/</loc></url>
+  <url><loc>https://damnui.dev/docs/controls/</loc></url>
+  <url><loc>https://damnui.dev/docs/forms/</loc></url>
+  <url><loc>https://damnui.dev/docs/directory/</loc></url>
+  <url><loc>https://damnui.dev/docs/footer/</loc></url>
 </urlset>

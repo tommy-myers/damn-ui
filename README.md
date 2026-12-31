@@ -8,7 +8,7 @@ A dark, cinematic, high-contrast UI framework with aerospace condensed typograph
 
 ## Live Demo
 
-- **Primary (Cloudflare Pages):** https://ui.damnisitdown.com/
+- **Primary (Cloudflare Pages):** https://damnui.dev/
 - **Mirror (GitHub Pages):** https://tommy-myers.github.io/damn-ui/
 
 ## Built with damn-ui
@@ -160,7 +160,7 @@ npm run build
 
 ## Usage & Examples
 
-Every example below is generated from [`examples/snippets.json`](examples/snippets.json), the same source as the code viewers on the [demo](https://ui.damnisitdown.com/). A standalone page that loads the built `dist/` files is in [`examples/index.html`](examples/index.html).
+Every example below is generated from [`examples/snippets.json`](examples/snippets.json), the same source as the code viewers on the [demo](https://damnui.dev/). A standalone page that loads the built `dist/` files is in [`examples/index.html`](examples/index.html).
 
 ### Install & Setup
 
