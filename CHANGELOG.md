@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - 2026-12-31
 
+### Fixed
+- Gate `[data-dui-reveal]` hidden state on `html.dui-js [data-dui-reveal]:not(.is-visible)` and mark already-in-viewport elements visible before adding `html.dui-js` in `reveal()`. Why: prevents crawlers, no-JS clients, and slow-JS connections from seeing scroll-reveal sections stuck at `opacity: 0` (SEO and accessibility fix, zero flash/CLS).
+
 ### Added
 - Added "See It In Action" live showcase section to index.html (with optimized WebP homepage previews and normal followed links to [Damn Is It Down](https://damnisitdown.com) and [Damn Who Is It](https://damnwhoisit.com)), copied assets/ in the GitHub Pages workflow, and added a "Built with damn-ui" list to README.md. Why: showcase real production apps using both theme presets and drive organic brand discovery.
 - Public demo hosting setup: canonical URL (`https://ui.damnisitdown.com/`), Open Graph & Twitter meta tags, "View on GitHub" links, `npm i damn-ui` copyable snippet, footer attribution, live demo links in `README.md`, and GitHub Pages Actions workflow (`.github/workflows/pages.yml`). Why: publish the interactive `damn-ui` demo on both Cloudflare Pages and GitHub Pages with clean canonical SEO.

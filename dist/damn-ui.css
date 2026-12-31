@@ -1452,19 +1452,21 @@ code {
   animation: dui-radar 2s var(--dui-ease-out) infinite;
 }
 [data-dui-reveal] {
-  opacity: 0;
-  transform: translateY(20px);
   transition: opacity var(--dui-dur-slow) var(--dui-ease-out), transform var(--dui-dur-slow) var(--dui-ease-out);
   transition-delay: var(--dui-delay, 0ms);
+}
+html.dui-js [data-dui-reveal]:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(20px);
   will-change: opacity, transform;
 }
-[data-dui-reveal=fade] {
+html.dui-js [data-dui-reveal=fade]:not(.is-visible) {
   transform: none;
 }
-[data-dui-reveal=slide-left] {
+html.dui-js [data-dui-reveal=slide-left]:not(.is-visible) {
   transform: translateX(24px);
 }
-[data-dui-reveal=scale] {
+html.dui-js [data-dui-reveal=scale]:not(.is-visible) {
   transform: scale(0.96);
 }
 [data-dui-reveal].is-visible {

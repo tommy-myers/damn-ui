@@ -605,6 +605,20 @@ function reveal(root = document, options = {}) {
     return () => {
     };
   }
+  const vh = typeof window !== "undefined" ? window.innerHeight || 0 : 0;
+  const pending = [];
+  for (const el of elements) {
+    if (vh > 0 && el.getBoundingClientRect().top < vh * 0.96) {
+      el.classList.add("is-visible");
+    } else {
+      pending.push(el);
+    }
+  }
+  if (typeof document !== "undefined" && document.documentElement) {
+    document.documentElement.classList.add("dui-js");
+  }
+  if (!pending.length) return () => {
+  };
   const { rootMargin = "0px 0px -8% 0px", threshold = 0.08, once = true } = options;
   const io = new IntersectionObserver(
     (entries) => {
@@ -619,7 +633,7 @@ function reveal(root = document, options = {}) {
     },
     { rootMargin, threshold }
   );
-  elements.forEach((el) => io.observe(el));
+  pending.forEach((el) => io.observe(el));
   return () => io.disconnect();
 }
 function countUp(el, targetValue, options = {}) {
@@ -857,6 +871,7 @@ function bindModals(root = document) {
   return () => cleanups.forEach((fn) => fn());
 }
 function init(root = document) {
+  if (typeof document !== "undefined" && document.documentElement) document.documentElement.dataset.duiReady = "1";
   ensureGlassFilter();
   stagger(root);
   const stopReveal = reveal(root);
