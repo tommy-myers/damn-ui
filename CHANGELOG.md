@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased] - 2026-12-31
 
 ### Fixed
+- Made the mobile `.dui-menu` panel fully opaque: its background is now solid `var(--dui-bg)` (with the subtle glow kept on top) instead of `rgba(0, 0, 0, 0.96)`, so page content such as hero headings and consent banners no longer shows faintly through the open menu. Also raised the specificity of the mobile menu row rules (`.dui-menu .dui-menu-nav ...`) and set `align-items: stretch`, so app styles like `.nav { align-items: center }` or `.nav a { font-size }` can no longer shrink, center, or narrow the big left-aligned display rows and their full-width dividers. Why: WebKit iPhone screenshots of DIID and DWII showed page content behind the open panel, and DIID menu links rendered small, centered, with short divider rules.
 - Added content-hash cache-busters (`?v=<sha256[:8]>`) to the demo `index.html` stylesheet and script links, stamped automatically by `scripts/build.mjs` on every build. Why: Cloudflare Pages serves `dist/` with `max-age=14400`, so phones could keep a pre-menu CSS file for up to 4 hours while loading the new menu HTML, which made the opened mobile menu render unstyled on iOS Safari.
 - Gate `[data-dui-reveal]` hidden state on `html.dui-js [data-dui-reveal]:not(.is-visible)` and mark already-in-viewport elements visible before adding `html.dui-js` in `reveal()`. Why: prevents crawlers, no-JS clients, and slow-JS connections from seeing scroll-reveal sections stuck at `opacity: 0` (SEO and accessibility fix, zero flash/CLS).
 
