@@ -211,6 +211,39 @@
         </article>
       </section>
 
+      <section id="incidents">
+        <div class="dui-section-head">
+          <div>
+            <p class="dui-kicker">Telemetry Lists</p>
+            <h2>Incident &amp; Outage Lists</h2>
+          </div>
+          <p class="dui-meta">.dui-list · .dui-incidents</p>
+        </div>
+        <div class="dui-card dui-bg-radar">
+          <span class="dui-radar-sweep" aria-hidden="true"></span>
+          <ul class="dui-list dui-incidents">
+            <li data-status="down" data-live="true">
+              <a href="#incidents">US-East API Gateway returning HTTP 503</a>
+              <span class="dui-incident-meta">OUTAGE · LIVE SINCE 14:22 UTC · 3 REGIONS FAILING</span>
+              <span class="dui-incident-desc">Active HTTP probes and crowd reports confirm elevated 503 responses across edge nodes.</span>
+            </li>
+            <li data-status="degraded" data-live="true">
+              <a href="#incidents">Checkout webhooks experiencing 4s latency spikes</a>
+              <span class="dui-incident-meta">DEGRADED · LIVE SINCE 14:40 UTC</span>
+            </li>
+            <li data-status="official">
+              <a href="#incidents">Vendor-acknowledged authentication disruption</a>
+              <span class="dui-incident-meta">NOV 12, 2026 · VENDOR-ACKNOWLEDGED, NOT A CONFIRMED OUTAGE</span>
+              <span class="dui-incident-desc">Hand-reviewed timeline comparing active probe logs against the vendor status page.</span>
+            </li>
+            <li data-status="up">
+              <a href="#incidents">EU-West media CDN recovered</a>
+              <span class="dui-incident-meta">RESOLVED · 18 MIN DURATION</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section id="sortable">
         <div class="dui-section-head" data-dui-reveal>
           <div>

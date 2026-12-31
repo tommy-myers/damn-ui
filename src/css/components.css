@@ -934,6 +934,114 @@
   color: #ffffff;
 }
 
+
+/* Incident & Outage Lists */
+.dui-list,
+.dui-incidents {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.dui-incidents > li {
+  --dui-item-color: var(--dui-accent);
+  position: relative;
+  padding: 14px 12px 14px 28px;
+  border-top: var(--dui-border) solid var(--dui-line);
+  transition: background var(--dui-dur-fast) ease, border-color var(--dui-dur-fast) ease;
+}
+
+.dui-incidents > li:last-child {
+  border-bottom: var(--dui-border) solid var(--dui-line);
+}
+
+.dui-incidents > li:hover {
+  background: rgba(255, 255, 255, 0.032);
+  border-top-color: rgba(255, 255, 255, 0.24);
+}
+
+.dui-incidents > li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 21px;
+  width: 7px;
+  height: 7px;
+  background: var(--dui-item-color);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  transition: transform var(--dui-dur-fast) var(--dui-ease-out), box-shadow var(--dui-dur-fast) ease;
+}
+
+.dui-incidents > li:hover::before {
+  transform: scale(1.2);
+  box-shadow: 0 0 10px var(--dui-item-color);
+}
+
+.dui-incidents > li[data-status="down"] { --dui-item-color: var(--dui-red); }
+.dui-incidents > li[data-status="degraded"] { --dui-item-color: var(--dui-amber); }
+.dui-incidents > li[data-status="up"] { --dui-item-color: var(--dui-green); }
+.dui-incidents > li[data-status="official"] { --dui-item-color: var(--dui-blue); }
+
+.dui-incidents > li[data-live="true"]::before,
+.dui-incidents > li.dui-incident-live::before {
+  border-radius: 50%;
+  animation: dui-incident-pulse 2.2s ease-out infinite;
+}
+
+@keyframes dui-incident-pulse {
+  0% { box-shadow: 0 0 0 0 var(--dui-item-color); }
+  70% { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.dui-incidents > li > a:first-child,
+.dui-incidents > li > .dui-incident-title {
+  display: block;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--dui-ink);
+  text-decoration: none;
+}
+
+.dui-incidents > li > a:first-child:hover,
+.dui-incidents > li > .dui-incident-title:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dui-incidents > li > .dui-incident-meta,
+.dui-incidents > li > .meta {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--dui-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dui-muted);
+}
+
+.dui-incidents > li > br {
+  display: none;
+}
+
+.dui-incidents > li > .dui-incident-desc,
+.dui-incidents > li > span:not(.meta):not(.dui-incident-meta) {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--dui-ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dui-incidents > li[data-live="true"]::before,
+  .dui-incidents > li.dui-incident-live::before {
+    animation: none !important;
+  }
+}
+
 /* Responsive */
 @media (max-width: 800px) {
   .dui-split { grid-template-columns: 1fr; }
