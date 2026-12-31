@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=f237b790" />
+  <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=e54c6f68" />
   <link rel="stylesheet" href="../../demo/demo.css?v=1f06209b" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
@@ -102,17 +102,13 @@
         <p class="dui-docs-desc">Drag-to-reorder cards with FLIP spring gliding and keyboard reordering.</p>
         <section class="dui-docs-preview" id="preview" aria-label="Live preview">
 <section id="sortable">
-        <div class="dui-section-head" data-dui-reveal>
-          <div>
-            <p class="dui-kicker">Drag-to-Reorder · FLIP Spring Gliding</p>
-            <h2>Sortable Incident Cards</h2>
-            <p class="dui-docs-desc">Drag-to-reorder cards with FLIP spring gliding and keyboard reordering.</p>
-          </div>
-          <div class="dui-actions">
+        <div class="dui-docs-preview-controls">
+<div class="dui-actions">
             <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" id="btn-flip-shuffle" data-dui-spring-press>Shuffle (FLIP)</button>
             <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost" id="btn-flip-sort" data-dui-spring-press>Sort by Severity</button>
           </div>
-        </div>
+</div>
+
 
         <div class="dui-tickets" id="sortable-grid" data-dui-sortable data-dui-stagger="60">
           <div class="dui-ticket" tabindex="0" data-status="down" data-rank="1" data-dui-reveal data-dui-glow>

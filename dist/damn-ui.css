@@ -2330,6 +2330,22 @@ main.dui-wrap > .dui-section-head h1,
 .dui-feature-card {
   min-width: 0;
 }
+.dui-docs-preview {
+  margin-top: 22px;
+}
+.dui-docs-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin: 0 0 16px;
+}
+.dui-docs-preview .dui-footer {
+  margin-top: 0;
+}
+.dui-docs-preview #tabs {
+  margin-top: 0 !important;
+}
 
 /* src/css/motion.css */
 @keyframes dui-pulse {

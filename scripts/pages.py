@@ -18,6 +18,40 @@ def between(start, end, src=SRC):
         raise SystemExit(f"missing slice {start!r} .. {end!r}")
     return src[a:b]
 
+
+def strip_demo_section_head(preview):
+    """Drop the old demo section header (eyebrow, h2, description) from a docs preview.
+    Keep controls that lived in that header, such as Simulate Live Tick.
+    """
+    start = preview.find('<div class="dui-section-head"')
+    if start < 0 or start > 400:
+        return preview
+    i = preview.find('>', start) + 1
+    depth = 1
+    while i < len(preview) and depth:
+        nxt_open = preview.find('<div', i)
+        nxt_close = preview.find('</div>', i)
+        if nxt_close < 0:
+            return preview
+        if nxt_open != -1 and nxt_open < nxt_close:
+            depth += 1
+            i = nxt_open + 4
+        else:
+            depth -= 1
+            i = nxt_close + len('</div>')
+    head = preview[start:i]
+    if '<h2' not in head:
+        return preview
+    controls = []
+    # Keep buttons and button groups that were siblings of the title block.
+    import re
+    for m in re.finditer(r'<div class="dui-actions">[\s\S]*?</div>|<button\b[\s\S]*?</button>', head):
+        controls.append(m.group(0).strip())
+    replacement = ''
+    if controls:
+        replacement = '<div class="dui-docs-preview-controls">\n' + '\n'.join(controls) + '\n</div>\n'
+    return preview[:start] + replacement + preview[i:]
+
 def code(id_):
     start = f"<!-- dui-code:{id_} -->"
     end = f"<!-- /dui-code:{id_} -->"
@@ -336,7 +370,7 @@ for p in PAGES:
     if not codes:
         sn = SNIPPETS[p["slug"]]
         codes = f'<pre class="dui-code-block" tabindex="0"><code>{html.escape(sn["html"])}</code></pre>'
-    preview = p["preview"].strip()
+    preview = strip_demo_section_head(p["preview"]).strip()
     preview_block = f'        <section class="dui-docs-preview" id="preview" aria-label="Live preview">\n{preview}\n        </section>' if preview else ""
     main = f'''        <p class="dui-kicker">Docs / {html.escape(p["group"])}</p>
         <h1>{html.escape(p["title"])}</h1>
