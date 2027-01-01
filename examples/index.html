@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../dist/damn-ui.min.css?v=1d4bbcc0" />
+  <link rel="stylesheet" href="../dist/damn-ui.min.css?v=8e747a00" />
   <link rel="stylesheet" href="../dist/damn-ui-extras.min.css?v=2410416d" />
   <link rel="stylesheet" href="../demo/demo.css?v=425662b3" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
@@ -1405,6 +1405,121 @@ flipLayout(cards, () =&gt; {
         </figure>
         <!-- /dui-code:area-chart -->
           <a class="dui-example-link" href="../docs/charts/#area-chart">Open docs page</a>
+        </section>
+        <section class="dui-doc-component" id="pie-chart" aria-labelledby="pie-chart-heading">
+          <h2 id="pie-chart-heading">Pie Chart</h2>
+          <p class="dui-docs-desc">Pure CSS pie chart drawn with one conic-gradient, with slice shares set by custom properties, plus a legend with values. The second card shows the donut variant: add .dui-pie--donut and a .dui-pie-center label for the total.</p>
+          <div class="dui-docs-preview" aria-label="Pie Chart preview">
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Reports by Source</h3>
+    <span class="dui-meta">Last 24 Hours</span>
+  </div>
+  <div class="dui-pie-layout">
+    <div class="dui-pie" role="img" aria-label="Reports by source: Web 46%, Mobile app 27%, API 17%, Other 10%" style="--dui-pie-1: 46%; --dui-pie-2: 27%; --dui-pie-3: 17%; --dui-pie-4: 10%;"></div>
+    <ul class="dui-legend dui-pie-legend">
+      <li><span class="dui-swatch" style="background: var(--dui-accent);"></span> Web <b>46%</b></li>
+      <li><span class="dui-swatch" style="background: #c9d8f5;"></span> Mobile App <b>27%</b></li>
+      <li><span class="dui-swatch" style="background: #5f7fb8;"></span> API <b>17%</b></li>
+      <li><span class="dui-swatch" style="background: rgba(255, 255, 255, 0.24);"></span> Other <b>10%</b></li>
+    </ul>
+  </div>
+</figure>
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Reports by Status</h3>
+    <span class="dui-meta">Donut Variant</span>
+  </div>
+  <div class="dui-pie-layout">
+    <div class="dui-pie dui-pie--donut" role="img" aria-label="Reports by status: Up 71%, Degraded 19%, Down 10%, 1,420 reports total" style="--dui-pie-1: 71%; --dui-pie-2: 19%; --dui-pie-3: 10%;">
+      <span class="dui-pie-center" aria-hidden="true"><span><strong>1,420</strong>Reports</span></span>
+    </div>
+    <ul class="dui-legend dui-pie-legend">
+      <li><span class="dui-swatch" style="background: var(--dui-accent);"></span> Up <b>71%</b></li>
+      <li><span class="dui-swatch" style="background: #c9d8f5;"></span> Degraded <b>19%</b></li>
+      <li><span class="dui-swatch" style="background: #5f7fb8;"></span> Down <b>10%</b></li>
+    </ul>
+  </div>
+</figure>
+          </div>
+<!-- dui-code:pie-chart -->
+        <figure class="dui-code" data-dui-code id="code-pie-chart">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Pie Chart</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;figure class=&quot;dui-chart-card&quot;&gt;
+  &lt;div class=&quot;dui-chart-head&quot;&gt;
+    &lt;h3&gt;Reports by Source&lt;/h3&gt;
+    &lt;span class=&quot;dui-meta&quot;&gt;Last 24 Hours&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-pie-layout&quot;&gt;
+    &lt;div class=&quot;dui-pie&quot; role=&quot;img&quot; aria-label=&quot;Reports by source: Web 46%, Mobile app 27%, API 17%, Other 10%&quot; style=&quot;--dui-pie-1: 46%; --dui-pie-2: 27%; --dui-pie-3: 17%; --dui-pie-4: 10%;&quot;&gt;&lt;/div&gt;
+    &lt;ul class=&quot;dui-legend dui-pie-legend&quot;&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: var(--dui-accent);&quot;&gt;&lt;/span&gt; Web &lt;b&gt;46%&lt;/b&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #c9d8f5;&quot;&gt;&lt;/span&gt; Mobile App &lt;b&gt;27%&lt;/b&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #5f7fb8;&quot;&gt;&lt;/span&gt; API &lt;b&gt;17%&lt;/b&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: rgba(255, 255, 255, 0.24);&quot;&gt;&lt;/span&gt; Other &lt;b&gt;10%&lt;/b&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;
+&lt;figure class=&quot;dui-chart-card&quot;&gt;
+  &lt;div class=&quot;dui-chart-head&quot;&gt;
+    &lt;h3&gt;Reports by Status&lt;/h3&gt;
+    &lt;span class=&quot;dui-meta&quot;&gt;Donut Variant&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-pie-layout&quot;&gt;
+    &lt;div class=&quot;dui-pie dui-pie--donut&quot; role=&quot;img&quot; aria-label=&quot;Reports by status: Up 71%, Degraded 19%, Down 10%, 1,420 reports total&quot; style=&quot;--dui-pie-1: 71%; --dui-pie-2: 19%; --dui-pie-3: 10%;&quot;&gt;
+      &lt;span class=&quot;dui-pie-center&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;strong&gt;1,420&lt;/strong&gt;Reports&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;dui-legend dui-pie-legend&quot;&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: var(--dui-accent);&quot;&gt;&lt;/span&gt; Up &lt;b&gt;71%&lt;/b&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #c9d8f5;&quot;&gt;&lt;/span&gt; Degraded &lt;b&gt;19%&lt;/b&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #5f7fb8;&quot;&gt;&lt;/span&gt; Down &lt;b&gt;10%&lt;/b&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">h3</span>&gt;Reports by Source&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;Last 24 Hours&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pie-layout&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pie&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;img&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Reports by source: Web 46%, Mobile app 27%, API 17%, Other 10%&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-pie-1: 46%; --dui-pie-2: 27%; --dui-pie-3: 17%; --dui-pie-4: 10%;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-legend dui-pie-legend&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: var(--dui-accent);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Web &lt;<span class="dui-tok-tag">b</span>&gt;46%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #c9d8f5;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Mobile App &lt;<span class="dui-tok-tag">b</span>&gt;27%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #5f7fb8;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; API &lt;<span class="dui-tok-tag">b</span>&gt;17%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: rgba(255, 255, 255, 0.24);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Other &lt;<span class="dui-tok-tag">b</span>&gt;10%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;/<span class="dui-tok-tag">ul</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">figure</span>&gt;
+&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">h3</span>&gt;Reports by Status&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;Donut Variant&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pie-layout&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pie dui-pie--donut&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;img&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Reports by status: Up 71%, Degraded 19%, Down 10%, 1,420 reports total&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--dui-pie-1: 71%; --dui-pie-2: 19%; --dui-pie-3: 10%;&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pie-center&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">strong</span>&gt;1,420&lt;/<span class="dui-tok-tag">strong</span>&gt;Reports&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-legend dui-pie-legend&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: var(--dui-accent);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Up &lt;<span class="dui-tok-tag">b</span>&gt;71%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #c9d8f5;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Degraded &lt;<span class="dui-tok-tag">b</span>&gt;19%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #5f7fb8;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Down &lt;<span class="dui-tok-tag">b</span>&gt;10%&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;/<span class="dui-tok-tag">ul</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">figure</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:pie-chart -->
+          <a class="dui-example-link" href="../docs/charts/#pie-chart">Open docs page</a>
         </section>
         <section class="dui-doc-component" id="tabs" aria-labelledby="tabs-heading">
           <h2 id="tabs-heading">Tabs</h2>

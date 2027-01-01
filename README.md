@@ -675,6 +675,44 @@ Pure SVG area chart: a soft gradient fill under an accent line, with gridlines, 
 </figure>
 ```
 
+### Pie Chart
+
+Pure CSS pie chart drawn with one conic-gradient, with slice shares set by custom properties, plus a legend with values. The second card shows the donut variant: add .dui-pie--donut and a .dui-pie-center label for the total.
+
+```html
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Reports by Source</h3>
+    <span class="dui-meta">Last 24 Hours</span>
+  </div>
+  <div class="dui-pie-layout">
+    <div class="dui-pie" role="img" aria-label="Reports by source: Web 46%, Mobile app 27%, API 17%, Other 10%" style="--dui-pie-1: 46%; --dui-pie-2: 27%; --dui-pie-3: 17%; --dui-pie-4: 10%;"></div>
+    <ul class="dui-legend dui-pie-legend">
+      <li><span class="dui-swatch" style="background: var(--dui-accent);"></span> Web <b>46%</b></li>
+      <li><span class="dui-swatch" style="background: #c9d8f5;"></span> Mobile App <b>27%</b></li>
+      <li><span class="dui-swatch" style="background: #5f7fb8;"></span> API <b>17%</b></li>
+      <li><span class="dui-swatch" style="background: rgba(255, 255, 255, 0.24);"></span> Other <b>10%</b></li>
+    </ul>
+  </div>
+</figure>
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Reports by Status</h3>
+    <span class="dui-meta">Donut Variant</span>
+  </div>
+  <div class="dui-pie-layout">
+    <div class="dui-pie dui-pie--donut" role="img" aria-label="Reports by status: Up 71%, Degraded 19%, Down 10%, 1,420 reports total" style="--dui-pie-1: 71%; --dui-pie-2: 19%; --dui-pie-3: 10%;">
+      <span class="dui-pie-center" aria-hidden="true"><span><strong>1,420</strong>Reports</span></span>
+    </div>
+    <ul class="dui-legend dui-pie-legend">
+      <li><span class="dui-swatch" style="background: var(--dui-accent);"></span> Up <b>71%</b></li>
+      <li><span class="dui-swatch" style="background: #c9d8f5;"></span> Degraded <b>19%</b></li>
+      <li><span class="dui-swatch" style="background: #5f7fb8;"></span> Down <b>10%</b></li>
+    </ul>
+  </div>
+</figure>
+```
+
 ### Tabs
 
 Accessible tabs that switch panels on click and with the Arrow, Home and End keys.
