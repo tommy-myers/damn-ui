@@ -596,7 +596,7 @@ Pure SVG line chart drawn against a baseline, with a legend.
 
 ### Horizontal Bar Chart
 
-The bar sparkline rotated, with the same thin bars growing left to right and labels on the left.
+The bar sparkline turned horizontal: the same thin bars grow left to right across the card, with labels on the left and the value axis along the bottom.
 
 ```html
 <figure class="dui-chart-card">
@@ -604,31 +604,31 @@ The bar sparkline rotated, with the same thin bars growing left to right and lab
     <h3>24-Hour Report Volume</h3>
     <span class="dui-meta">Peak: 1,420 / hr</span>
   </div>
-  <svg class="dui-spark dui-spark--horizontal" viewBox="0 0 240 88" role="img" aria-label="24-hour report volume horizontal bar chart">
-    <rect class="dui-spark-bar" x="2"  y="72" width="7" height="16" />
-    <rect class="dui-spark-bar" x="12" y="68" width="7" height="20" />
-    <rect class="dui-spark-bar" x="22" y="70" width="7" height="18" />
-    <rect class="dui-spark-bar" x="32" y="64" width="7" height="24" />
-    <rect class="dui-spark-bar" x="42" y="74" width="7" height="14" />
-    <rect class="dui-spark-bar-zero" x="52" y="84" width="7" height="4" />
-    <rect class="dui-spark-bar" x="62" y="66" width="7" height="22" />
-    <rect class="dui-spark-bar" x="72" y="60" width="7" height="28" />
-    <rect class="dui-spark-bar" x="82" y="54" width="7" height="34" />
-    <rect class="dui-spark-bar" x="92" y="58" width="7" height="30" />
-    <rect class="dui-spark-bar" x="102" y="48" width="7" height="40" />
-    <rect class="dui-spark-bar" x="112" y="44" width="7" height="44" />
-    <rect class="dui-spark-bar" x="122" y="52" width="7" height="36" />
-    <rect class="dui-spark-bar" x="132" y="40" width="7" height="48" />
-    <rect class="dui-spark-bar" x="142" y="34" width="7" height="54" />
-    <rect class="dui-spark-bar" x="152" y="28" width="7" height="60" />
-    <rect class="dui-spark-bar" data-peak="true" x="162" y="10" width="7" height="78" />
-    <rect class="dui-spark-bar" data-peak="true" x="172" y="6"  width="7" height="82" />
-    <rect class="dui-spark-bar" data-peak="true" x="182" y="18" width="7" height="70" />
-    <rect class="dui-spark-bar" x="192" y="32" width="7" height="56" />
-    <rect class="dui-spark-bar" x="202" y="42" width="7" height="46" />
-    <rect class="dui-spark-bar" x="212" y="48" width="7" height="40" />
-    <rect class="dui-spark-bar" x="222" y="54" width="7" height="34" />
-    <rect class="dui-spark-bar" x="232" y="58" width="7" height="30" />
+  <svg class="dui-spark dui-spark--horizontal" viewBox="0 0 88 240" preserveAspectRatio="none" role="img" aria-label="24-hour report volume horizontal bar chart">
+    <rect class="dui-spark-bar" x="0" y="2" width="16" height="7" />
+    <rect class="dui-spark-bar" x="0" y="12" width="20" height="7" />
+    <rect class="dui-spark-bar" x="0" y="22" width="18" height="7" />
+    <rect class="dui-spark-bar" x="0" y="32" width="24" height="7" />
+    <rect class="dui-spark-bar" x="0" y="42" width="14" height="7" />
+    <rect class="dui-spark-bar-zero" x="0" y="52" width="4" height="7" />
+    <rect class="dui-spark-bar" x="0" y="62" width="22" height="7" />
+    <rect class="dui-spark-bar" x="0" y="72" width="28" height="7" />
+    <rect class="dui-spark-bar" x="0" y="82" width="34" height="7" />
+    <rect class="dui-spark-bar" x="0" y="92" width="30" height="7" />
+    <rect class="dui-spark-bar" x="0" y="102" width="40" height="7" />
+    <rect class="dui-spark-bar" x="0" y="112" width="44" height="7" />
+    <rect class="dui-spark-bar" x="0" y="122" width="36" height="7" />
+    <rect class="dui-spark-bar" x="0" y="132" width="48" height="7" />
+    <rect class="dui-spark-bar" x="0" y="142" width="54" height="7" />
+    <rect class="dui-spark-bar" x="0" y="152" width="60" height="7" />
+    <rect class="dui-spark-bar" data-peak="true" x="0" y="162" width="78" height="7" />
+    <rect class="dui-spark-bar" data-peak="true" x="0" y="172" width="82" height="7" />
+    <rect class="dui-spark-bar" data-peak="true" x="0" y="182" width="70" height="7" />
+    <rect class="dui-spark-bar" x="0" y="192" width="56" height="7" />
+    <rect class="dui-spark-bar" x="0" y="202" width="46" height="7" />
+    <rect class="dui-spark-bar" x="0" y="212" width="40" height="7" />
+    <rect class="dui-spark-bar" x="0" y="222" width="34" height="7" />
+    <rect class="dui-spark-bar" x="0" y="232" width="30" height="7" />
   </svg>
   <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
   <div class="dui-spark-axis"><span>0</span><span>710</span><span>1,420</span></div>
