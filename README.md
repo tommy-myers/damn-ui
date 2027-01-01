@@ -677,7 +677,7 @@ Pure SVG area chart: a soft gradient fill under an accent line, with gridlines, 
 
 ### Pie Chart
 
-Pure CSS pie chart drawn with one conic-gradient, with slice shares set by custom properties, plus a legend with values. The second card shows the donut variant: add .dui-pie--donut and a .dui-pie-center label for the total.
+Pure CSS pie chart drawn with one conic-gradient, with slice shares set by custom properties, plus a legend with values. The second card shows the donut variant: add `.dui-pie--donut` and a `.dui-pie-center` label for the total.
 
 ```html
 <figure class="dui-chart-card">

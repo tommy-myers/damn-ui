@@ -120,18 +120,43 @@ function audit() {
     }
   }
 
-  // Content spilling out of its chart card.
-  for (const card of document.querySelectorAll(".dui-chart-card")) {
+  // Content spilling out of its card. Checks every descendant of each preview
+  // card (.dui-chart-card, .dui-card, figure, .dui-docs-preview) against the
+  // card's content box (inside border and padding), with a 1px tolerance.
+  const cards = new Set(document.querySelectorAll(".dui-chart-card, .dui-card, figure, .dui-docs-preview"));
+  for (const card of cards) {
     if (!visible(card)) continue;
     const cr = card.getBoundingClientRect();
     const ccs = getComputedStyle(card);
-    const left = cr.left + parseFloat(ccs.borderLeftWidth);
-    const right = cr.right - parseFloat(ccs.borderRightWidth);
-    for (const el of card.querySelectorAll("svg, .dui-spark-axis, .dui-legend, .dui-chart-head, .dui-area-peak, .dui-area-plot")) {
+    const left = cr.left + parseFloat(ccs.borderLeftWidth) + parseFloat(ccs.paddingLeft);
+    const right = cr.right - parseFloat(ccs.borderRightWidth) - parseFloat(ccs.paddingRight);
+    const top = cr.top + parseFloat(ccs.borderTopWidth) + parseFloat(ccs.paddingTop);
+    const bottom = cr.bottom - parseFloat(ccs.borderBottomWidth) - parseFloat(ccs.paddingBottom);
+    if (/(auto|scroll)/.test(ccs.overflowX + ccs.overflowY)) continue;
+    for (const el of card.querySelectorAll("*")) {
+      if (el.closest("svg") && el.tagName.toLowerCase() !== "svg") continue;
+      const tag = el.tagName.toLowerCase();
+      if (["script", "style", "defs", "lineargradient", "stop", "option"].includes(tag)) continue;
       if (!visible(el)) continue;
+      const ecs = getComputedStyle(el);
+      if (ecs.position === "fixed") continue;
+      // Skip descendants clipped or scrolled by a box between them and the card,
+      // but only when that box itself stays inside the card. A scroll box that
+      // is itself pushed outside the card (e.g. a shrink-wrapped flex item)
+      // does not excuse its content.
+      let clipped = false;
+      for (let p = el.parentElement; p && p !== card; p = p.parentElement) {
+        const pcs = getComputedStyle(p);
+        if (/(auto|scroll|hidden|clip)/.test(pcs.overflowX) || /(auto|scroll|hidden|clip)/.test(pcs.overflowY)) {
+          const pr = p.getBoundingClientRect();
+          if (pr.left >= left - 1 && pr.right <= right + 1) { clipped = true; break; }
+        }
+      }
+      if (clipped) continue;
       const r = el.getBoundingClientRect();
-      if (r.left < left - 1 || r.right > right + 1 || r.top < cr.top - 1 || r.bottom > cr.bottom + 1) {
-        found.push({ type: "card-overflow", detail: `${label(el)} [${Math.round(r.left)}, ${Math.round(r.right)}] outside card [${Math.round(left)}, ${Math.round(right)}]` });
+      const over = Math.max(left - r.left, r.right - right, top - r.top, r.bottom - bottom);
+      if (over > 1) {
+        found.push({ type: "card-overflow", detail: `${label(el)} [${Math.round(r.left)}, ${Math.round(r.right)}] outside ${label(card)} content box [${Math.round(left)}, ${Math.round(right)}] by ${over.toFixed(1)}px` });
       }
     }
   }

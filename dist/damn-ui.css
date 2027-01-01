@@ -1206,6 +1206,8 @@ code {
   flex-direction: column;
   align-items: center;
   gap: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 .dui-pie {
   --_p1: var(--dui-pie-1, 25%);
@@ -1215,7 +1217,10 @@ code {
   display: grid;
   place-items: center;
   flex: none;
-  width: min(230px, 72vw);
+  box-sizing: border-box;
+  --dui-pie-size: 230px;
+  width: min(var(--dui-pie-size), 100%);
+  max-width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background:
@@ -1259,11 +1264,14 @@ code {
   gap: 8px;
   margin-top: 0;
 }
+.dui-chart-card .dui-pie-legend {
+  max-width: 100%;
+}
 .dui-pie-legend li {
   display: grid;
   grid-template-columns: 16px 1fr auto;
   gap: 10px;
-  min-width: 170px;
+  min-width: 0;
 }
 .dui-pie-legend b {
   font-weight: 500;
@@ -1277,7 +1285,10 @@ code {
     gap: 44px;
   }
   .dui-pie {
-    width: 250px;
+    --dui-pie-size: 250px;
+  }
+  .dui-pie-legend li {
+    min-width: 170px;
   }
 }
 .dui-legend {

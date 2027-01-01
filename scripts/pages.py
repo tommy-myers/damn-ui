@@ -387,6 +387,12 @@ COMPONENTS = {}
 for e in SNIPPETS.values():
     COMPONENTS.setdefault(e["page"], []).append(e)
 
+def desc_html(text):
+    # `backtick` spans in a snippet description become <code>, so class names
+    # such as .dui-pie--donut keep their double hyphen (fonts can draw "--" as a dash).
+    parts = html.escape(text).split("`")
+    return "".join(p if i % 2 == 0 else f"<code>{p}</code>" for i, p in enumerate(parts))
+
 def component_section(e, link=None):
     preview = e.get("preview") or e["html"]
     if e["id"] == "footer":
@@ -394,7 +400,7 @@ def component_section(e, link=None):
     parts = [
         f'        <section class="dui-doc-component" id="{e["id"]}" aria-labelledby="{e["id"]}-heading">',
         f'          <h2 id="{e["id"]}-heading">{html.escape(e["title"])}</h2>',
-        f'          <p class="dui-docs-desc">{html.escape(e["desc"])}</p>',
+        f'          <p class="dui-docs-desc">{desc_html(e["desc"])}</p>',
         f'          <div class="dui-docs-preview" aria-label="{html.escape(e["title"])} preview">',
         preview,
         "          </div>",
@@ -424,7 +430,7 @@ for e in SNIPPETS.values():
     if e["page"] == "docs":
         sections.append(f'''        <section class="dui-doc-component" id="{e["id"]}">
           <h2>{html.escape(e["title"])}</h2>
-          <p class="dui-docs-desc">{html.escape(e["desc"])}</p>
+          <p class="dui-docs-desc">{desc_html(e["desc"])}</p>
 {code(e["id"]).replace('class="dui-code"', 'class="dui-code is-code"', 1)}
           <a class="dui-example-link" href="../docs/">Open docs page</a>
         </section>''')
