@@ -304,6 +304,8 @@ demo_css = STYLE + '''
 .dui-doc-component { margin-top: 40px; scroll-margin-top: 80px; }
 .dui-doc-component > h2 { margin: 0 0 6px; font-family: var(--dui-display); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1; }
 .dui-doc-component > .dui-docs-desc { margin: 0; }
+/* Keep inline code in a description on one line, so a name like `--r` never breaks after a hyphen. */
+.dui-docs-desc code { white-space: nowrap; }
 .dui-doc-component .dui-docs-preview { margin-top: 16px; padding: 18px; border: var(--dui-border) solid var(--dui-line); background: var(--dui-surface); min-width: 0; overflow-x: auto; }
 .dui-doc-component .dui-code { margin-top: 16px; }
 .dui-example-link { display: inline-block; margin-top: 8px; font-family: var(--dui-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }

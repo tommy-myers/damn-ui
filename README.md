@@ -715,7 +715,7 @@ Pure CSS pie chart drawn with one conic-gradient, with slice shares set by custo
 
 ### Polar Area Chart
 
-Pure CSS polar area chart: every slice has the same angle and its radius shows its value. Each slice is a circle sized by `.dui-polar-slice` `--r`, with rings and spokes behind it, plus a legend with values. Focus a legend item with the keyboard to highlight its slice.
+Pure CSS polar area chart: every slice has the same angle and its radius shows its value. Each `.dui-polar-slice` is a circle sized by its `--r` value, with rings and spokes behind it, plus a legend with values. Focus a legend item with the keyboard to highlight its slice.
 
 ```html
 <figure class="dui-chart-card">
