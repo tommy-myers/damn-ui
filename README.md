@@ -594,6 +594,47 @@ Pure SVG line chart drawn against a baseline, with a legend.
 </figure>
 ```
 
+### Horizontal Bar Chart
+
+The bar sparkline rotated, with the same thin bars growing left to right and labels on the left.
+
+```html
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>24-Hour Report Volume</h3>
+    <span class="dui-meta">Peak: 1,420 / hr</span>
+  </div>
+  <svg class="dui-spark dui-spark--horizontal" viewBox="0 0 240 88" role="img" aria-label="24-hour report volume horizontal bar chart">
+    <rect class="dui-spark-bar" x="2"  y="72" width="7" height="16" />
+    <rect class="dui-spark-bar" x="12" y="68" width="7" height="20" />
+    <rect class="dui-spark-bar" x="22" y="70" width="7" height="18" />
+    <rect class="dui-spark-bar" x="32" y="64" width="7" height="24" />
+    <rect class="dui-spark-bar" x="42" y="74" width="7" height="14" />
+    <rect class="dui-spark-bar-zero" x="52" y="84" width="7" height="4" />
+    <rect class="dui-spark-bar" x="62" y="66" width="7" height="22" />
+    <rect class="dui-spark-bar" x="72" y="60" width="7" height="28" />
+    <rect class="dui-spark-bar" x="82" y="54" width="7" height="34" />
+    <rect class="dui-spark-bar" x="92" y="58" width="7" height="30" />
+    <rect class="dui-spark-bar" x="102" y="48" width="7" height="40" />
+    <rect class="dui-spark-bar" x="112" y="44" width="7" height="44" />
+    <rect class="dui-spark-bar" x="122" y="52" width="7" height="36" />
+    <rect class="dui-spark-bar" x="132" y="40" width="7" height="48" />
+    <rect class="dui-spark-bar" x="142" y="34" width="7" height="54" />
+    <rect class="dui-spark-bar" x="152" y="28" width="7" height="60" />
+    <rect class="dui-spark-bar" data-peak="true" x="162" y="10" width="7" height="78" />
+    <rect class="dui-spark-bar" data-peak="true" x="172" y="6"  width="7" height="82" />
+    <rect class="dui-spark-bar" data-peak="true" x="182" y="18" width="7" height="70" />
+    <rect class="dui-spark-bar" x="192" y="32" width="7" height="56" />
+    <rect class="dui-spark-bar" x="202" y="42" width="7" height="46" />
+    <rect class="dui-spark-bar" x="212" y="48" width="7" height="40" />
+    <rect class="dui-spark-bar" x="222" y="54" width="7" height="34" />
+    <rect class="dui-spark-bar" x="232" y="58" width="7" height="30" />
+  </svg>
+  <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
+  <div class="dui-spark-axis"><span>0</span><span>710</span><span>1,420</span></div>
+</figure>
+```
+
 ### Tabs
 
 Accessible tabs that switch panels on click and with the Arrow, Home and End keys.
