@@ -752,6 +752,65 @@
   text-align: left;
 }
 
+/* Area Chart: filled area under a data line. The SVG uses a 0 0 240 88 viewBox
+   with preserveAspectRatio="none" so it fills the card width; strokes keep an
+   even width with vector-effect: non-scaling-stroke. Fills fade downward via an
+   SVG gradient that uses currentColor, so the theme accent applies.
+   An optional second series (.dui-area-fill--alt, .dui-area-line--alt) overlaps.
+   An optional peak dot is an HTML span placed by percentage, so it stays round. */
+.dui-area-plot {
+  position: relative;
+}
+
+.dui-area {
+  display: block;
+  width: 100%;
+  height: 160px;
+}
+
+.dui-area-grid {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dui-area-fill {
+  color: var(--dui-accent);
+  stroke: none;
+}
+
+.dui-area-fill--alt {
+  color: #ffffff;
+}
+
+.dui-area-line {
+  fill: none;
+  stroke: var(--dui-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--dui-accent) 55%, transparent));
+}
+
+.dui-area-line--alt {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  filter: none;
+}
+
+.dui-area-peak {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dui-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dui-red) 28%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 .dui-legend {
   display: flex;
   flex-wrap: wrap;

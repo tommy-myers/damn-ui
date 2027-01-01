@@ -844,6 +844,87 @@ flipLayout(cards, () =&gt; {
           </div>
         </figure>
         <!-- /dui-code:horizontal-bar-chart -->
+        <!-- dui-code:area-chart -->
+        <figure class="dui-code" data-dui-code id="code-area-chart">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Area Chart</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;figure class=&quot;dui-chart-card&quot;&gt;
+  &lt;div class=&quot;dui-chart-head&quot;&gt;
+    &lt;h3&gt;Requests Over Time&lt;/h3&gt;
+    &lt;span class=&quot;dui-meta&quot;&gt;Peak: 1,420 / hr&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-area-plot&quot;&gt;
+    &lt;svg class=&quot;dui-area&quot; viewBox=&quot;0 0 240 88&quot; preserveAspectRatio=&quot;none&quot; role=&quot;img&quot; aria-label=&quot;Requests over time area chart, this period compared with the previous period&quot;&gt;
+      &lt;defs&gt;
+        &lt;linearGradient id=&quot;dui-area-fade&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+          &lt;stop offset=&quot;0&quot; stop-color=&quot;currentColor&quot; stop-opacity=&quot;0.45&quot; /&gt;
+          &lt;stop offset=&quot;1&quot; stop-color=&quot;currentColor&quot; stop-opacity=&quot;0.02&quot; /&gt;
+        &lt;/linearGradient&gt;
+        &lt;linearGradient id=&quot;dui-area-fade-alt&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;
+          &lt;stop offset=&quot;0&quot; stop-color=&quot;currentColor&quot; stop-opacity=&quot;0.16&quot; /&gt;
+          &lt;stop offset=&quot;1&quot; stop-color=&quot;currentColor&quot; stop-opacity=&quot;0.01&quot; /&gt;
+        &lt;/linearGradient&gt;
+      &lt;/defs&gt;
+      &lt;line class=&quot;dui-area-grid&quot; x1=&quot;0&quot; y1=&quot;22&quot; x2=&quot;240&quot; y2=&quot;22&quot; /&gt;
+      &lt;line class=&quot;dui-area-grid&quot; x1=&quot;0&quot; y1=&quot;44&quot; x2=&quot;240&quot; y2=&quot;44&quot; /&gt;
+      &lt;line class=&quot;dui-area-grid&quot; x1=&quot;0&quot; y1=&quot;66&quot; x2=&quot;240&quot; y2=&quot;66&quot; /&gt;
+      &lt;path class=&quot;dui-area-fill dui-area-fill--alt&quot; fill=&quot;url(#dui-area-fade-alt)&quot; d=&quot;M0,76 L24,74 L48,75 L72,72 L96,70 L120,68 L144,64 L168,60 L192,62 L216,66 L240,64 L240,88 L0,88 Z&quot; /&gt;
+      &lt;path class=&quot;dui-area-line dui-area-line--alt&quot; d=&quot;M0,76 L24,74 L48,75 L72,72 L96,70 L120,68 L144,64 L168,60 L192,62 L216,66 L240,64&quot; /&gt;
+      &lt;path class=&quot;dui-area-fill&quot; fill=&quot;url(#dui-area-fade)&quot; d=&quot;M0,68 L24,66 L48,62 L72,64 L96,56 L120,48 L144,34 L168,14 L192,22 L216,38 L240,42 L240,88 L0,88 Z&quot; /&gt;
+      &lt;path class=&quot;dui-area-line&quot; d=&quot;M0,68 L24,66 L48,62 L72,64 L96,56 L120,48 L144,34 L168,14 L192,22 L216,38 L240,42&quot; /&gt;
+    &lt;/svg&gt;
+    &lt;span class=&quot;dui-area-peak&quot; style=&quot;left: 70%; top: 15.9%;&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-spark-axis&quot;&gt;&lt;span&gt;24h ago&lt;/span&gt;&lt;span&gt;12h ago&lt;/span&gt;&lt;span&gt;Now&lt;/span&gt;&lt;/div&gt;
+  &lt;ul class=&quot;dui-legend&quot;&gt;
+    &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: var(--dui-accent);&quot;&gt;&lt;/span&gt; This Period&lt;/li&gt;
+    &lt;li&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: rgba(255, 255, 255, 0.6);&quot;&gt;&lt;/span&gt; Previous Period&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/figure&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">h3</span>&gt;Requests Over Time&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;Peak: 1,420 / hr&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-plot&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">svg</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area&quot;</span> <span class="dui-tok-attr">viewBox</span>=<span class="dui-tok-string">&quot;0 0 240 88&quot;</span> <span class="dui-tok-attr">preserveAspectRatio</span>=<span class="dui-tok-string">&quot;none&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;img&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Requests over time area chart, this period compared with the previous period&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">defs</span>&gt;
+        &lt;<span class="dui-tok-tag">linearGradient</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;dui-area-fade&quot;</span> <span class="dui-tok-attr">x1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">x2</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y2</span>=<span class="dui-tok-string">&quot;1&quot;</span>&gt;
+          &lt;<span class="dui-tok-tag">stop</span> <span class="dui-tok-attr">offset</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">stop-color</span>=<span class="dui-tok-string">&quot;currentColor&quot;</span> <span class="dui-tok-attr">stop-opacity</span>=<span class="dui-tok-string">&quot;0.45&quot;</span> /&gt;
+          &lt;<span class="dui-tok-tag">stop</span> <span class="dui-tok-attr">offset</span>=<span class="dui-tok-string">&quot;1&quot;</span> <span class="dui-tok-attr">stop-color</span>=<span class="dui-tok-string">&quot;currentColor&quot;</span> <span class="dui-tok-attr">stop-opacity</span>=<span class="dui-tok-string">&quot;0.02&quot;</span> /&gt;
+        &lt;/<span class="dui-tok-tag">linearGradient</span>&gt;
+        &lt;<span class="dui-tok-tag">linearGradient</span> <span class="dui-tok-attr">id</span>=<span class="dui-tok-string">&quot;dui-area-fade-alt&quot;</span> <span class="dui-tok-attr">x1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">x2</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y2</span>=<span class="dui-tok-string">&quot;1&quot;</span>&gt;
+          &lt;<span class="dui-tok-tag">stop</span> <span class="dui-tok-attr">offset</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">stop-color</span>=<span class="dui-tok-string">&quot;currentColor&quot;</span> <span class="dui-tok-attr">stop-opacity</span>=<span class="dui-tok-string">&quot;0.16&quot;</span> /&gt;
+          &lt;<span class="dui-tok-tag">stop</span> <span class="dui-tok-attr">offset</span>=<span class="dui-tok-string">&quot;1&quot;</span> <span class="dui-tok-attr">stop-color</span>=<span class="dui-tok-string">&quot;currentColor&quot;</span> <span class="dui-tok-attr">stop-opacity</span>=<span class="dui-tok-string">&quot;0.01&quot;</span> /&gt;
+        &lt;/<span class="dui-tok-tag">linearGradient</span>&gt;
+      &lt;/<span class="dui-tok-tag">defs</span>&gt;
+      &lt;<span class="dui-tok-tag">line</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-grid&quot;</span> <span class="dui-tok-attr">x1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y1</span>=<span class="dui-tok-string">&quot;22&quot;</span> <span class="dui-tok-attr">x2</span>=<span class="dui-tok-string">&quot;240&quot;</span> <span class="dui-tok-attr">y2</span>=<span class="dui-tok-string">&quot;22&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">line</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-grid&quot;</span> <span class="dui-tok-attr">x1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y1</span>=<span class="dui-tok-string">&quot;44&quot;</span> <span class="dui-tok-attr">x2</span>=<span class="dui-tok-string">&quot;240&quot;</span> <span class="dui-tok-attr">y2</span>=<span class="dui-tok-string">&quot;44&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">line</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-grid&quot;</span> <span class="dui-tok-attr">x1</span>=<span class="dui-tok-string">&quot;0&quot;</span> <span class="dui-tok-attr">y1</span>=<span class="dui-tok-string">&quot;66&quot;</span> <span class="dui-tok-attr">x2</span>=<span class="dui-tok-string">&quot;240&quot;</span> <span class="dui-tok-attr">y2</span>=<span class="dui-tok-string">&quot;66&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">path</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-fill dui-area-fill--alt&quot;</span> <span class="dui-tok-attr">fill</span>=<span class="dui-tok-string">&quot;url(#dui-area-fade-alt)&quot;</span> <span class="dui-tok-attr">d</span>=<span class="dui-tok-string">&quot;M0,76 L24,74 L48,75 L72,72 L96,70 L120,68 L144,64 L168,60 L192,62 L216,66 L240,64 L240,88 L0,88 Z&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">path</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-line dui-area-line--alt&quot;</span> <span class="dui-tok-attr">d</span>=<span class="dui-tok-string">&quot;M0,76 L24,74 L48,75 L72,72 L96,70 L120,68 L144,64 L168,60 L192,62 L216,66 L240,64&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">path</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-fill&quot;</span> <span class="dui-tok-attr">fill</span>=<span class="dui-tok-string">&quot;url(#dui-area-fade)&quot;</span> <span class="dui-tok-attr">d</span>=<span class="dui-tok-string">&quot;M0,68 L24,66 L48,62 L72,64 L96,56 L120,48 L144,34 L168,14 L192,22 L216,38 L240,42 L240,88 L0,88 Z&quot;</span> /&gt;
+      &lt;<span class="dui-tok-tag">path</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-line&quot;</span> <span class="dui-tok-attr">d</span>=<span class="dui-tok-string">&quot;M0,68 L24,66 L48,62 L72,64 L96,56 L120,48 L144,34 L168,14 L192,22 L216,38 L240,42&quot;</span> /&gt;
+    &lt;/<span class="dui-tok-tag">svg</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-area-peak&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;left: 70%; top: 15.9%;&quot;</span> <span class="dui-tok-attr">aria-hidden</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-spark-axis&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;24h ago&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;12h ago&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;<span class="dui-tok-tag">span</span>&gt;Now&lt;/<span class="dui-tok-tag">span</span>&gt;&lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-legend&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: var(--dui-accent);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; This Period&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;<span class="dui-tok-tag">li</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: rgba(255, 255, 255, 0.6);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Previous Period&lt;/<span class="dui-tok-tag">li</span>&gt;
+  &lt;/<span class="dui-tok-tag">ul</span>&gt;
+&lt;/<span class="dui-tok-tag">figure</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:area-chart -->
         <!-- dui-code:tabs -->
         <figure class="dui-code" data-dui-code id="code-tabs">
           <figcaption class="dui-code-bar">

@@ -77,7 +77,7 @@ Exported in both CSS (`dist/tokens.css`) and JSON (`tokens/tokens.json`), plus `
 - **Buttons & Micro-Interactions**: `.dui-btn` (outline/solid/ghost/danger/success + loading→success→error morphs), `.dui-switch` (bouncy toggle), `[data-dui-copy]` (copy-to-clipboard check morph), `.dui-progress`
 - **Inputs & Search**: `.dui-search`, `.dui-field`, `.dui-input`, `.dui-textarea`, `.dui-select`
 - **Status Grammar**: `.dui-stamp[data-status]`, `.dui-pill[data-status]`, `.dui-pulse-dot`
-- **Verdict & Telemetry**: `.dui-verdict`, `.dui-signals`, `.dui-tickets`, `.dui-stats`, `.dui-directory`, `.dui-table`, `.dui-chart-card` / `.dui-spark`
+- **Verdict & Telemetry**: `.dui-verdict`, `.dui-signals`, `.dui-tickets`, `.dui-stats`, `.dui-directory`, `.dui-table`, `.dui-chart-card` / `.dui-spark` / `.dui-area`
 - **Overlays & Feedback**: `.dui-tabs`, `.dui-banner`, `.dui-toast`, `.dui-modal` (native `<dialog>`), `.dui-skeleton`, `.dui-footer`
 
 ### Responsive Drop Menu & Segmented Control
@@ -632,6 +632,46 @@ The bar sparkline turned horizontal: the same thin bars grow left to right acros
   </svg>
   <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
   <div class="dui-spark-axis"><span>0</span><span>710</span><span>1,420</span></div>
+</figure>
+```
+
+### Area Chart
+
+Pure SVG area chart: a soft gradient fill under an accent line, with gridlines, an optional overlapping second series and an optional red peak dot.
+
+```html
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Requests Over Time</h3>
+    <span class="dui-meta">Peak: 1,420 / hr</span>
+  </div>
+  <div class="dui-area-plot">
+    <svg class="dui-area" viewBox="0 0 240 88" preserveAspectRatio="none" role="img" aria-label="Requests over time area chart, this period compared with the previous period">
+      <defs>
+        <linearGradient id="dui-area-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.45" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.02" />
+        </linearGradient>
+        <linearGradient id="dui-area-fade-alt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.16" />
+          <stop offset="1" stop-color="currentColor" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>
+      <line class="dui-area-grid" x1="0" y1="22" x2="240" y2="22" />
+      <line class="dui-area-grid" x1="0" y1="44" x2="240" y2="44" />
+      <line class="dui-area-grid" x1="0" y1="66" x2="240" y2="66" />
+      <path class="dui-area-fill dui-area-fill--alt" fill="url(#dui-area-fade-alt)" d="M0,76 L24,74 L48,75 L72,72 L96,70 L120,68 L144,64 L168,60 L192,62 L216,66 L240,64 L240,88 L0,88 Z" />
+      <path class="dui-area-line dui-area-line--alt" d="M0,76 L24,74 L48,75 L72,72 L96,70 L120,68 L144,64 L168,60 L192,62 L216,66 L240,64" />
+      <path class="dui-area-fill" fill="url(#dui-area-fade)" d="M0,68 L24,66 L48,62 L72,64 L96,56 L120,48 L144,34 L168,14 L192,22 L216,38 L240,42 L240,88 L0,88 Z" />
+      <path class="dui-area-line" d="M0,68 L24,66 L48,62 L72,64 L96,56 L120,48 L144,34 L168,14 L192,22 L216,38 L240,42" />
+    </svg>
+    <span class="dui-area-peak" style="left: 70%; top: 15.9%;" aria-hidden="true"></span>
+  </div>
+  <div class="dui-spark-axis"><span>24h ago</span><span>12h ago</span><span>Now</span></div>
+  <ul class="dui-legend">
+    <li><span class="dui-swatch" style="background: var(--dui-accent);"></span> This Period</li>
+    <li><span class="dui-swatch" style="background: rgba(255, 255, 255, 0.6);"></span> Previous Period</li>
+  </ul>
 </figure>
 ```
 
