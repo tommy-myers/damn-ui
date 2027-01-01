@@ -76,7 +76,7 @@
     "desc": "Frosted glass panel with optional SVG liquid edge refraction.",
     "page": "hero",
     "slot": "setup",
-    "html": "<aside class=\"dui-glass\" data-dui-liquid=\"true\" data-dui-glow>\n  <span class=\"dui-stamp\" data-status=\"up\" data-live=\"true\">Live</span>\n  <strong class=\"dui-mono\" data-dui-number-flow=\"99.94\" data-dui-decimals=\"2\" data-dui-suffix=\"%\">99.94%</strong>\n</aside>",
+    "html": "<aside class=\"dui-glass\" data-dui-liquid=\"true\" data-dui-glow>\n  <div class=\"dui-actions\">\n    <span class=\"dui-stamp\" data-status=\"up\" data-live=\"true\">Live</span>\n    <strong class=\"dui-mono\" data-dui-number-flow=\"99.94\" data-dui-decimals=\"2\" data-dui-suffix=\"%\">99.94%</strong>\n  </div>\n</aside>",
     "js": "import { init } from \"damn-ui\";\n\n// init() applies the liquid-glass SVG filter and [data-dui-number-flow].\ninit();"
   },
   {
@@ -127,7 +127,7 @@
     "desc": "Status labels colored by state, with an optional pulsing live marker.",
     "page": "status",
     "slot": "status",
-    "html": "<span class=\"dui-stamp\" data-status=\"up\">Operational / Safe</span>\n<span class=\"dui-stamp\" data-status=\"degraded\">Degraded / Caution</span>\n<span class=\"dui-stamp\" data-status=\"possible\">Possible / Elevated</span>\n<span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Down / Scam</span>",
+    "html": "<div class=\"dui-actions\">\n  <span class=\"dui-stamp\" data-status=\"up\">Operational / Safe</span>\n  <span class=\"dui-stamp\" data-status=\"degraded\">Degraded / Caution</span>\n  <span class=\"dui-stamp\" data-status=\"possible\">Possible / Elevated</span>\n  <span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Down / Scam</span>\n</div>",
     "preview": "<div class=\"dui-actions\">\n  <span class=\"dui-stamp\" data-status=\"up\">Operational / Safe</span>\n  <span class=\"dui-stamp\" data-status=\"degraded\">Degraded / Caution</span>\n  <span class=\"dui-stamp\" data-status=\"possible\">Possible / Elevated</span>\n  <span class=\"dui-stamp\" data-status=\"down\" data-live=\"true\">Down / Scam</span>\n</div>"
   },
   {
@@ -136,7 +136,7 @@
     "desc": "Small inline label for versions, tags and table statuses.",
     "page": "status",
     "slot": "status",
-    "html": "<span class=\"dui-pill\" data-status=\"info\">API v2</span>\n<span class=\"dui-pill\" data-status=\"up\">Healthy</span>\n<span class=\"dui-pill\" data-status=\"down\">Outage</span>",
+    "html": "<div class=\"dui-actions\">\n  <span class=\"dui-pill\" data-status=\"info\">API v2</span>\n  <span class=\"dui-pill\" data-status=\"up\">Healthy</span>\n  <span class=\"dui-pill\" data-status=\"down\">Outage</span>\n</div>",
     "preview": "<div class=\"dui-actions\">\n  <span class=\"dui-pill\" data-status=\"info\">API v2</span>\n  <span class=\"dui-pill\" data-status=\"up\">Healthy</span>\n  <span class=\"dui-pill\" data-status=\"down\">Outage</span>\n</div>"
   },
   {

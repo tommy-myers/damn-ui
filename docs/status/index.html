@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../dist/damn-ui.min.css?v=8c703444" />
   
-  <link rel="stylesheet" href="../../demo/demo.css?v=226205fd" />
+  <link rel="stylesheet" href="../../demo/demo.css?v=425662b3" />
   <script>try{var t=localStorage.getItem("dui-demo-theme");var q=new URLSearchParams(location.search).get("theme");if(q==="caller"||q==="outage")t=q;if(t==="caller")document.documentElement.dataset.theme="caller";}catch(e){}</script>
 </head>
 <body class="dui-bg-grain">
@@ -131,16 +131,20 @@
               <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
             </div>
             
-            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;span class=&quot;dui-stamp&quot; data-status=&quot;up&quot;&gt;Operational / Safe&lt;/span&gt;
-&lt;span class=&quot;dui-stamp&quot; data-status=&quot;degraded&quot;&gt;Degraded / Caution&lt;/span&gt;
-&lt;span class=&quot;dui-stamp&quot; data-status=&quot;possible&quot;&gt;Possible / Elevated&lt;/span&gt;
-&lt;span class=&quot;dui-stamp&quot; data-status=&quot;down&quot; data-live=&quot;true&quot;&gt;Down / Scam&lt;/span&gt;" data-dui-spring-press>Copy</button>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-actions&quot;&gt;
+  &lt;span class=&quot;dui-stamp&quot; data-status=&quot;up&quot;&gt;Operational / Safe&lt;/span&gt;
+  &lt;span class=&quot;dui-stamp&quot; data-status=&quot;degraded&quot;&gt;Degraded / Caution&lt;/span&gt;
+  &lt;span class=&quot;dui-stamp&quot; data-status=&quot;possible&quot;&gt;Possible / Elevated&lt;/span&gt;
+  &lt;span class=&quot;dui-stamp&quot; data-status=&quot;down&quot; data-live=&quot;true&quot;&gt;Down / Scam&lt;/span&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
           </figcaption>
           <div class="dui-code-sources">
-            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Operational / Safe&lt;/<span class="dui-tok-tag">span</span>&gt;
-&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;degraded&quot;</span>&gt;Degraded / Caution&lt;/<span class="dui-tok-tag">span</span>&gt;
-&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;possible&quot;</span>&gt;Possible / Elevated&lt;/<span class="dui-tok-tag">span</span>&gt;
-&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span> <span class="dui-tok-attr">data-live</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Down / Scam&lt;/<span class="dui-tok-tag">span</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Operational / Safe&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;degraded&quot;</span>&gt;Degraded / Caution&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;possible&quot;</span>&gt;Possible / Elevated&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-stamp&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span> <span class="dui-tok-attr">data-live</span>=<span class="dui-tok-string">&quot;true&quot;</span>&gt;Down / Scam&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
           </div>
         </figure>
         <!-- /dui-code:status -->
@@ -165,14 +169,18 @@
               <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
             </div>
             
-            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;span class=&quot;dui-pill&quot; data-status=&quot;info&quot;&gt;API v2&lt;/span&gt;
-&lt;span class=&quot;dui-pill&quot; data-status=&quot;up&quot;&gt;Healthy&lt;/span&gt;
-&lt;span class=&quot;dui-pill&quot; data-status=&quot;down&quot;&gt;Outage&lt;/span&gt;" data-dui-spring-press>Copy</button>
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;div class=&quot;dui-actions&quot;&gt;
+  &lt;span class=&quot;dui-pill&quot; data-status=&quot;info&quot;&gt;API v2&lt;/span&gt;
+  &lt;span class=&quot;dui-pill&quot; data-status=&quot;up&quot;&gt;Healthy&lt;/span&gt;
+  &lt;span class=&quot;dui-pill&quot; data-status=&quot;down&quot;&gt;Outage&lt;/span&gt;
+&lt;/div&gt;" data-dui-spring-press>Copy</button>
           </figcaption>
           <div class="dui-code-sources">
-            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;info&quot;</span>&gt;API v2&lt;/<span class="dui-tok-tag">span</span>&gt;
-&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Healthy&lt;/<span class="dui-tok-tag">span</span>&gt;
-&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">span</span>&gt;</code></pre>
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-actions&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;info&quot;</span>&gt;API v2&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;up&quot;</span>&gt;Healthy&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pill&quot;</span> <span class="dui-tok-attr">data-status</span>=<span class="dui-tok-string">&quot;down&quot;</span>&gt;Outage&lt;/<span class="dui-tok-tag">span</span>&gt;
+&lt;/<span class="dui-tok-tag">div</span>&gt;</code></pre>
           </div>
         </figure>
         <!-- /dui-code:pill -->

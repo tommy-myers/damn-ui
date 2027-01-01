@@ -356,8 +356,10 @@ Frosted glass panel with optional SVG liquid edge refraction.
 
 ```html
 <aside class="dui-glass" data-dui-liquid="true" data-dui-glow>
-  <span class="dui-stamp" data-status="up" data-live="true">Live</span>
-  <strong class="dui-mono" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</strong>
+  <div class="dui-actions">
+    <span class="dui-stamp" data-status="up" data-live="true">Live</span>
+    <strong class="dui-mono" data-dui-number-flow="99.94" data-dui-decimals="2" data-dui-suffix="%">99.94%</strong>
+  </div>
 </aside>
 ```
 
@@ -521,10 +523,12 @@ flipLayout(cards, () => {
 Status labels colored by state, with an optional pulsing live marker.
 
 ```html
-<span class="dui-stamp" data-status="up">Operational / Safe</span>
-<span class="dui-stamp" data-status="degraded">Degraded / Caution</span>
-<span class="dui-stamp" data-status="possible">Possible / Elevated</span>
-<span class="dui-stamp" data-status="down" data-live="true">Down / Scam</span>
+<div class="dui-actions">
+  <span class="dui-stamp" data-status="up">Operational / Safe</span>
+  <span class="dui-stamp" data-status="degraded">Degraded / Caution</span>
+  <span class="dui-stamp" data-status="possible">Possible / Elevated</span>
+  <span class="dui-stamp" data-status="down" data-live="true">Down / Scam</span>
+</div>
 ```
 
 ### Pills
@@ -532,9 +536,11 @@ Status labels colored by state, with an optional pulsing live marker.
 Small inline label for versions, tags and table statuses.
 
 ```html
-<span class="dui-pill" data-status="info">API v2</span>
-<span class="dui-pill" data-status="up">Healthy</span>
-<span class="dui-pill" data-status="down">Outage</span>
+<div class="dui-actions">
+  <span class="dui-pill" data-status="info">API v2</span>
+  <span class="dui-pill" data-status="up">Healthy</span>
+  <span class="dui-pill" data-status="down">Outage</span>
+</div>
 ```
 
 ### Live Dot
