@@ -713,6 +713,35 @@ Pure CSS pie chart drawn with one conic-gradient, with slice shares set by custo
 </figure>
 ```
 
+### Polar Area Chart
+
+Pure CSS polar area chart: every slice has the same angle and its radius shows its value. Each slice is a circle sized by `.dui-polar-slice` `--r`, with rings and spokes behind it, plus a legend with values. Focus a legend item with the keyboard to highlight its slice.
+
+```html
+<figure class="dui-chart-card">
+  <div class="dui-chart-head">
+    <h3>Reports by Region</h3>
+    <span class="dui-meta">Last 24 Hours</span>
+  </div>
+  <div class="dui-pie-layout">
+    <div class="dui-polar" role="img" aria-label="Reports by region: North 1,420, East 980, South 640, West 1,180, Central 760" style="--n: 5;">
+      <span class="dui-polar-slice" style="--i: 0; --r: 1; --c: var(--dui-accent);"></span>
+      <span class="dui-polar-slice" style="--i: 1; --r: 0.69; --c: #c9d8f5;"></span>
+      <span class="dui-polar-slice" style="--i: 2; --r: 0.45; --c: #5f7fb8;"></span>
+      <span class="dui-polar-slice" style="--i: 3; --r: 0.83; --c: #8fa6cc;"></span>
+      <span class="dui-polar-slice" style="--i: 4; --r: 0.54; --c: rgba(255, 255, 255, 0.45);"></span>
+    </div>
+    <ul class="dui-legend dui-pie-legend dui-polar-legend">
+      <li tabindex="0"><span class="dui-swatch" style="background: var(--dui-accent);"></span> North <b>1,420</b></li>
+      <li tabindex="0"><span class="dui-swatch" style="background: #c9d8f5;"></span> East <b>980</b></li>
+      <li tabindex="0"><span class="dui-swatch" style="background: #5f7fb8;"></span> South <b>640</b></li>
+      <li tabindex="0"><span class="dui-swatch" style="background: #8fa6cc;"></span> West <b>1,180</b></li>
+      <li tabindex="0"><span class="dui-swatch" style="background: rgba(255, 255, 255, 0.45);"></span> Central <b>760</b></li>
+    </ul>
+  </div>
+</figure>
+```
+
 ### Tabs
 
 Accessible tabs that switch panels on click and with the Arrow, Home and End keys.

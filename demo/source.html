@@ -1492,6 +1492,65 @@ flipLayout(cards, () =&gt; {
           </div>
         </figure>
         <!-- /dui-code:pie-chart -->
+        <!-- dui-code:polar-area-chart -->
+        <figure class="dui-code" data-dui-code id="code-polar-area-chart">
+          <figcaption class="dui-code-bar">
+            <span class="dui-code-title">Polar Area Chart</span>
+            <div class="dui-segmented dui-code-views" role="group" aria-label="Preview or code" data-dui-segmented>
+              <span class="dui-segmented-indicator" aria-hidden="true"></span>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="preview" aria-pressed="true">Preview</button>
+              <button type="button" class="dui-segmented-btn" data-dui-code-view="code" aria-pressed="false">Code</button>
+            </div>
+            
+            <button type="button" class="dui-btn dui-btn-sm dui-btn-ghost dui-code-copy" data-dui-copy="&lt;figure class=&quot;dui-chart-card&quot;&gt;
+  &lt;div class=&quot;dui-chart-head&quot;&gt;
+    &lt;h3&gt;Reports by Region&lt;/h3&gt;
+    &lt;span class=&quot;dui-meta&quot;&gt;Last 24 Hours&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;dui-pie-layout&quot;&gt;
+    &lt;div class=&quot;dui-polar&quot; role=&quot;img&quot; aria-label=&quot;Reports by region: North 1,420, East 980, South 640, West 1,180, Central 760&quot; style=&quot;--n: 5;&quot;&gt;
+      &lt;span class=&quot;dui-polar-slice&quot; style=&quot;--i: 0; --r: 1; --c: var(--dui-accent);&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;dui-polar-slice&quot; style=&quot;--i: 1; --r: 0.69; --c: #c9d8f5;&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;dui-polar-slice&quot; style=&quot;--i: 2; --r: 0.45; --c: #5f7fb8;&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;dui-polar-slice&quot; style=&quot;--i: 3; --r: 0.83; --c: #8fa6cc;&quot;&gt;&lt;/span&gt;
+      &lt;span class=&quot;dui-polar-slice&quot; style=&quot;--i: 4; --r: 0.54; --c: rgba(255, 255, 255, 0.45);&quot;&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;dui-legend dui-pie-legend dui-polar-legend&quot;&gt;
+      &lt;li tabindex=&quot;0&quot;&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: var(--dui-accent);&quot;&gt;&lt;/span&gt; North &lt;b&gt;1,420&lt;/b&gt;&lt;/li&gt;
+      &lt;li tabindex=&quot;0&quot;&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #c9d8f5;&quot;&gt;&lt;/span&gt; East &lt;b&gt;980&lt;/b&gt;&lt;/li&gt;
+      &lt;li tabindex=&quot;0&quot;&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #5f7fb8;&quot;&gt;&lt;/span&gt; South &lt;b&gt;640&lt;/b&gt;&lt;/li&gt;
+      &lt;li tabindex=&quot;0&quot;&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: #8fa6cc;&quot;&gt;&lt;/span&gt; West &lt;b&gt;1,180&lt;/b&gt;&lt;/li&gt;
+      &lt;li tabindex=&quot;0&quot;&gt;&lt;span class=&quot;dui-swatch&quot; style=&quot;background: rgba(255, 255, 255, 0.45);&quot;&gt;&lt;/span&gt; Central &lt;b&gt;760&lt;/b&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/figure&gt;" data-dui-spring-press>Copy</button>
+          </figcaption>
+          <div class="dui-code-sources">
+            <pre class="dui-code-block" data-lang="html" tabindex="0"><code>&lt;<span class="dui-tok-tag">figure</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-card&quot;</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-chart-head&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">h3</span>&gt;Reports by Region&lt;/<span class="dui-tok-tag">h3</span>&gt;
+    &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-meta&quot;</span>&gt;Last 24 Hours&lt;/<span class="dui-tok-tag">span</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+  &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-pie-layout&quot;</span>&gt;
+    &lt;<span class="dui-tok-tag">div</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-polar&quot;</span> <span class="dui-tok-attr">role</span>=<span class="dui-tok-string">&quot;img&quot;</span> <span class="dui-tok-attr">aria-label</span>=<span class="dui-tok-string">&quot;Reports by region: North 1,420, East 980, South 640, West 1,180, Central 760&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--n: 5;&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-polar-slice&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--i: 0; --r: 1; --c: var(--dui-accent);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-polar-slice&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--i: 1; --r: 0.69; --c: #c9d8f5;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-polar-slice&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--i: 2; --r: 0.45; --c: #5f7fb8;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-polar-slice&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--i: 3; --r: 0.83; --c: #8fa6cc;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+      &lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-polar-slice&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;--i: 4; --r: 0.54; --c: rgba(255, 255, 255, 0.45);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt;
+    &lt;/<span class="dui-tok-tag">div</span>&gt;
+    &lt;<span class="dui-tok-tag">ul</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-legend dui-pie-legend dui-polar-legend&quot;</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">tabindex</span>=<span class="dui-tok-string">&quot;0&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: var(--dui-accent);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; North &lt;<span class="dui-tok-tag">b</span>&gt;1,420&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">tabindex</span>=<span class="dui-tok-string">&quot;0&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #c9d8f5;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; East &lt;<span class="dui-tok-tag">b</span>&gt;980&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">tabindex</span>=<span class="dui-tok-string">&quot;0&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #5f7fb8;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; South &lt;<span class="dui-tok-tag">b</span>&gt;640&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">tabindex</span>=<span class="dui-tok-string">&quot;0&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: #8fa6cc;&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; West &lt;<span class="dui-tok-tag">b</span>&gt;1,180&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+      &lt;<span class="dui-tok-tag">li</span> <span class="dui-tok-attr">tabindex</span>=<span class="dui-tok-string">&quot;0&quot;</span>&gt;&lt;<span class="dui-tok-tag">span</span> <span class="dui-tok-attr">class</span>=<span class="dui-tok-string">&quot;dui-swatch&quot;</span> <span class="dui-tok-attr">style</span>=<span class="dui-tok-string">&quot;background: rgba(255, 255, 255, 0.45);&quot;</span>&gt;&lt;/<span class="dui-tok-tag">span</span>&gt; Central &lt;<span class="dui-tok-tag">b</span>&gt;760&lt;/<span class="dui-tok-tag">b</span>&gt;&lt;/<span class="dui-tok-tag">li</span>&gt;
+    &lt;/<span class="dui-tok-tag">ul</span>&gt;
+  &lt;/<span class="dui-tok-tag">div</span>&gt;
+&lt;/<span class="dui-tok-tag">figure</span>&gt;</code></pre>
+          </div>
+        </figure>
+        <!-- /dui-code:polar-area-chart -->
         <!-- /dui-slot:charts -->
         <div id="tabs" style="margin-top: 24px;" data-dui-reveal>
           <div class="dui-tabs" role="tablist" aria-label="Telemetry views">

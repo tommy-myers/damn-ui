@@ -925,6 +925,80 @@
     min-width: 170px;
   }
 }
+/* Polar Area Chart: every slice has the same angle and its own radius.
+   Each .dui-polar-slice is a circle centered in .dui-polar, with diameter
+   --r (0-1, the value as a fraction of the largest), painted with a
+   conic-gradient that shows only its own wedge: slice --i of --n, starting
+   at 12 o'clock. Rings come from one repeating-radial-gradient on the plot,
+   spokes from one repeating-conic-gradient. Focusing a legend
+   item (.dui-polar-legend li, tabindex="0") dims the other slices. Pointer
+   hover is not used: the transparent part of each slice circle still catches
+   the pointer, and WebKit does not reliably update :has(:hover) on the
+   legend. Shares the pie layout and legend classes. */
+.dui-chart-card:has(.dui-polar) {
+  container-type: inline-size;
+}
+
+.dui-polar {
+  --n: 5;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  --dui-polar-size: 230px;
+  width: min(var(--dui-polar-size), 100%);
+  max-width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, 0.1) 0 0.4deg, transparent 0.4deg calc(360deg / var(--n))),
+    repeating-radial-gradient(circle closest-side, transparent 0 calc(25% - 1px), rgba(255, 255, 255, 0.12) calc(25% - 1px) 25%);
+}
+
+.dui-polar-slice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--r, 1) * 100%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(
+    from calc(var(--i, 0) * 360deg / var(--n)),
+    color-mix(in srgb, var(--c, var(--dui-accent)) 72%, transparent) 0 calc(360deg / var(--n)),
+    transparent 0
+  );
+  transition: opacity var(--dui-dur-fast) ease;
+}
+
+.dui-polar-legend li {
+  cursor: default;
+}
+
+.dui-polar-legend li:focus-visible {
+  outline: 1px solid var(--dui-line-strong);
+  outline-offset: 3px;
+}
+
+.dui-pie-layout:has(.dui-polar-legend li:nth-child(1):focus-visible) .dui-polar-slice:not(:nth-child(1)),
+.dui-pie-layout:has(.dui-polar-legend li:nth-child(2):focus-visible) .dui-polar-slice:not(:nth-child(2)),
+.dui-pie-layout:has(.dui-polar-legend li:nth-child(3):focus-visible) .dui-polar-slice:not(:nth-child(3)),
+.dui-pie-layout:has(.dui-polar-legend li:nth-child(4):focus-visible) .dui-polar-slice:not(:nth-child(4)),
+.dui-pie-layout:has(.dui-polar-legend li:nth-child(5):focus-visible) .dui-polar-slice:not(:nth-child(5)),
+.dui-pie-layout:has(.dui-polar-legend li:nth-child(6):focus-visible) .dui-polar-slice:not(:nth-child(6)) {
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dui-polar-slice {
+    transition: none;
+  }
+}
+
+@container (min-width: 440px) {
+  .dui-polar {
+    --dui-polar-size: 250px;
+  }
+}
 .dui-legend {
   display: flex;
   flex-wrap: wrap;
